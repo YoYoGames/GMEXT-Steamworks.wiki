@@ -4,6 +4,7 @@
 * ### [General](General)
 * ### [Overlay](Overlay)
 * ### [Leaderboards](Leaderboards)
+* ### [Lobbies](Lobbies)
 * ### [Achievements](Achievements)
 * ### [Cloud](Cloud)
 * ### [DLC](DLC)
