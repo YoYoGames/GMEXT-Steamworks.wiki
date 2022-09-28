@@ -403,7 +403,7 @@ if (global.chat_closed)
 
 # steam_net_set_auto_accept_p2p_sessions
 
-  Sets whether to auto-accept session requests coming from players in the same lobby. This is enabled by default for convenience. If you disable it, you will need to handle the async event when someone uses the [steam_lobby_join_id](#steam_lobby_join_id) function.
+  Sets whether to auto-accept session requests coming from players in the same lobby. This is enabled by default for convenience. If you disable it, you will need to handle the async event when someone uses the [steam_lobby_join_id](Lobbies#steam_lobby_join_id) function.
 
 <br>
 
