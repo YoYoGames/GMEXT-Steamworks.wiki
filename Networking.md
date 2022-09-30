@@ -186,7 +186,7 @@ while (steam_net_packet_receive())
 # steam_net_packet_receive
 
   Attempts to get the next packet from Steam API and returns whether successfully done so.
-  Other <tt>steam_net_</tt> functions can then be used to get packet information/contents.
+  Other steam_net_ functions can then be used to get packet information/contents.
 
 <br>
 
@@ -238,8 +238,8 @@ steam_net_packet_send(user_id, buffer, size, packet_type)
 
 |Argument|Type|Description|
 |----|----|----|
-|**user_id**|int64|The target user to send the packet to|
-|**buffer**|real|Buffer that contains the raw byte array for the packet data to send|
+| **user_id** |int64|The target user to send the packet to|
+| **buffer** |real|Buffer that contains the raw byte array for the packet data to send|
 |size|real|The size of data to send (default -1, sends the entire buffer) :eight_pointed_black_star: OPTIONAL|
 |packet_type|[PacketType](#PacketType)|The type of packet to be used :eight_pointed_black_star: OPTIONAL|
 
