@@ -8,7 +8,7 @@
 
   This sections provides a variety of important guides to get you started using the extension:
 
-* [Setup Guide (IDE/Runtime 2022.6+)](Guides/Setup_Guides#Setup_Guide_(IDE_Runtime_2022.6))
+* [Setup Guide (IDE/Runtime 2022.6+)](Guides/Setup_Guides#setup-guide-ideruntime-20226)
 * [Migration Changes](Guides#Migration-Changes) (what changed from the built-in Steam functionality)
 
 ## Management
