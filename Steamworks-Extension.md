@@ -33,6 +33,8 @@
 * [Social](Social#Social) :information_source: NEW
 * [Inventory](Inventory#Inventory) :information_source: NEW
 * [Networking](Networking#Networking) :information_source: NEW
+* [Steam Input](Input#Input) :information_source: NEW
+* [Steam Utilities](Utils#Utilities) :information_source: NEW
 
   <!-- KEYWORDS
 Steam
