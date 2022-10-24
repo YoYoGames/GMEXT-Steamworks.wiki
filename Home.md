@@ -1,7 +1,7 @@
 <a id="top"></a>
 <!--<div class="body-scroll" style="top: 150px;">-->
 
-  <img class="center" width="1041" src="https://github.com/YoYoGames/GMEXT-Steamworks/blob/main/docs/assets/steamworks_banner.png">
+  <img class="center" width="1041" src="https://github.com/YoYoGames/GMEXT-Steamworks/raw/main/docs/assets/steamworks_banner.png">
   This section is for those users that have been given access to the Steam API for publishing your game to that platform. To be able to use these functions you <i>must</i> have been accepted onto Steam previously, either through a publisher or through the self-publishing system.
 
 ## Guides
