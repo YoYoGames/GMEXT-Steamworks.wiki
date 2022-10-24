@@ -5,7 +5,7 @@
 * ### [Overlay](Overlay)
 * ### [Leaderboards](Leaderboards)
 * ### [Lobbies](Lobbies)
-* ### [Achievements](Stats_and_Achievements)
+* ### [Achievements](Stats-and-Achievements)
 * ### [Cloud](Cloud)
 * ### [DLC](DLC)
 * ### [UGC](UGC)
