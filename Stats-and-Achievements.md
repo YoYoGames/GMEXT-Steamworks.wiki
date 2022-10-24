@@ -11,7 +11,7 @@
 
 > **:information_source: NOTE**
 >
-> You must wait until <span style="font-size:1px;">[steam_stats_ready](General#steam_stats_ready) has returned true, before attempting to read or write stats and achievements.
+> You must wait until [steam_stats_ready](General#steam_stats_ready) has returned true, before attempting to read or write stats and achievements.
 
 ## Achievements
 
