@@ -14,11 +14,6 @@ To use the Steam API extension you should follow these steps:
 5. In the bottom section you will see the new extension options, there is everything you will need to configure to use this extension. The build options require the path to the SDK downloaded on step 3 and the application options required your Application ID.<br>
 <img class="center_shadow" src="https://github.com/YoYoGames/GMEXT-Steamworks/raw/main/docs/assets/steamworks_setup_ext_options.png">
 
-> **:information_source: NOTE**
->
-> If you set **Debug Mode** to `false` this will force your app to be launched by the Steam launcher. This should only be used when you are ready to send your app to production.
-
-
 <br><br>
 
 ---
