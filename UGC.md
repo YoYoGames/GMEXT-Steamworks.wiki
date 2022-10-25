@@ -94,7 +94,7 @@
 * [UGCListSortOrder](#UGCListSortOrder)
 * [UGCListType](#UGCListType)
 * [UGCMatchType](#UGCMatchType)
-* [UGCQueryType](#UGCQueryType)
+* [UGCQueryType](#ugcquerytype-sorting--filtering)
 
   <!-- KEYWORDS
 Steam UGC
