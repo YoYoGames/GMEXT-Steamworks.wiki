@@ -7,7 +7,7 @@
 To use the Steam API extension you should follow these steps:
 1. Import this Steamworks extension into your project, if you haven&#39;t done that already.
 2. The Steam app needs to be **installed**, **running** and with an account **logged in** ([official site](https://store.steampowered.com/)).
-3. Download Steamworks SDK (1.53a) from Steam&#39;s [partner site](https://partner.steamgames.com/dashboard) and extract the contents of the zip into a directory of your choice (e.g.: `C:\steamworks\sdk`).<br>
+3. Download Steamworks SDK (1.55) from Steam&#39;s [partner site](https://partner.steamgames.com/dashboard) and extract the contents of the zip into a directory of your choice (e.g.: `C:\steamworks\sdk`).<br>
       <img class="center_shadow" src="https://github.com/YoYoGames/GMEXT-Steamworks/raw/main/docs/assets/steamworks_setup_sdk.jpg">
 4. To set up your AppID and environment status, double click on the Steamworks extension in your Asset Browser in the IDE.<br>
       <img class="center_shadow" src="https://github.com/YoYoGames/GMEXT-Steamworks/raw/main/docs/assets/steamworks_setup_asset_browser.jpg">
