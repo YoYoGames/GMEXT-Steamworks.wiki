@@ -257,9 +257,9 @@ if(array_length(array) > 0)
 steam_inventory_request_eligible_promo_item_defs(user_id);
 ```
 
-|Argument|Description|
-|----|----|
-|user_id|The user ID of the user to request the eligible promo items for.|
+|Argument|Type|Description|
+|----|----|----|
+|user_id|int64|The user ID of the user to request the eligible promo items for.|
 
 <br>
 
