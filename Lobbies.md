@@ -1571,9 +1571,9 @@ if (steam_lobby_list_is_loading)
 steam_lobby_list_join(index);
 ```
 
-|Argument|Description|
-|----|----|
-|index|Position of the lobby in the list|
+|Argument|Type|Description|
+|----|----|----|
+|index|Real|Position of the lobby in the list|
 
 <br>
 
