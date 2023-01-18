@@ -61,19 +61,23 @@ steam_show_floating_gamepad_text_input(mode, text_field_x, text_field_y, text_fi
 
 <br>
 
-**async_load contents:**
-
-|Key|Value|Description|
-|----|----|----|
-|event_type|string|A constant string `"floating_gamepad_text_input_dismissed"`.|
-
-<br>
-
 **Returns:**
 
 ```gml
 Bool
 ```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Steam Event
+```
+
+|Key|Value|Description|
+|----|----|----|
+|event_type|string|A constant string `"floating_gamepad_text_input_dismissed"`.|
 
 <br>
 
