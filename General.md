@@ -583,7 +583,7 @@ steam_set_warning_message_hook();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
