@@ -163,7 +163,7 @@ steam_activate_overlay(overlay_type);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -226,7 +226,7 @@ steam_activate_overlay(url);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -277,7 +277,7 @@ steam_activate_overlay_store(app_id);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -336,7 +336,7 @@ steam_activate_overlay_user(dialog_name, steamid);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -439,7 +439,7 @@ steam_set_overlay_notification_position(position);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
