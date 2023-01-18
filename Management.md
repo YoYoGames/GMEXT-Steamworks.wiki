@@ -23,7 +23,7 @@ steam_init();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 
@@ -55,7 +55,7 @@ steam_update();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -96,7 +96,7 @@ steam_shutdown();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
