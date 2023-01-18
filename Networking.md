@@ -422,7 +422,7 @@ steam_net_set_auto_accept_p2p_sessions(enable);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
