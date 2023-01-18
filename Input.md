@@ -110,7 +110,19 @@ steam_input_init(explicitly_call_run_frame);
 
 <br>
 
-**async_load contents:**
+**Returns:**
+
+```gml
+Bool
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Steam Event
+```
 
 |Key|Value|Description|
 |----|----|----|
@@ -122,14 +134,6 @@ steam_input_init(explicitly_call_run_frame);
 |minor_revision|real|Minor version digit of the mapping.|
 |uses_steam_input_api|bool|Whether this device is using the Action Set and Actions API.|
 |uses_steam_gamepad_api|bool|Whether this device is using the XInput emulation API.|
-
-<br>
-
-**Returns:**
-
-```gml
-Bool
-```
 
 <br>
 
@@ -466,7 +470,19 @@ steam_input_enable_device_callbacks();
 
 <br>
 
-**async_load contents:**
+**Returns:**
+
+```gml
+Bool
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Steam Event
+```
 
 |Key|Value|Description|
 |----|----|----|
@@ -474,13 +490,6 @@ steam_input_enable_device_callbacks();
 |disconnected_device_handle|Real|Only present if `event_type` is `"steam_input_device_disconnected"`|
 |connected_device_handle|Real|Only present if `event_type` is `"steam_input_device_connected"`|
 
-<br>
-
-**Returns:**
-
-```gml
-Bool
-```
 
 <br>
 
@@ -533,7 +542,19 @@ steam_input_enable_action_event_callbacks();
 
 <br>
 
-**async_load contents:**
+**Returns:**
+
+```gml
+Bool
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Steam Event
+```
 
 |Key|Value|Description|
 |----|----|----|
@@ -546,14 +567,6 @@ steam_input_enable_action_event_callbacks();
 |mode|real|**ANALOG ACTIONS ONLY:** A `steam_input_source_mode_` constant.|
 |x|real|**ANALOG ACTIONS ONLY:** X axis of the input|
 |y|real|**ANALOG ACTIONS ONLY:** Y axis of the input|
-
-<br>
-
-**Returns:**
-
-```gml
-Bool
-```
 
 <br>
 
