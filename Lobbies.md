@@ -601,7 +601,7 @@ steam_lobby_join_id(lobby_id);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -670,7 +670,7 @@ steam_lobby_leave();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -1011,7 +1011,7 @@ steam_lobby_set_type(type)
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -1580,7 +1580,7 @@ steam_lobby_list_join(index);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -1641,7 +1641,7 @@ steam_lobby_list_request()
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
