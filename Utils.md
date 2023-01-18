@@ -190,21 +190,25 @@ steam_show_gamepad_text_input(mode,lines_mode,description,chars_max,existing_tex
 
 <br>
 
-**async_load contents:**
+**Returns:**
+
+```gml
+Bool
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Steam Event
+```
 
 |Key|Value|Description|
 |----|----|----|
 |event_type|string|A string `"gamepad_text_input_dismissed"`.|
 |submitted|bool|`true` if the dialog was submitted successfully and `false` if it was cancelled.|
 |submitted_text_raw_byte_length|real|Raw length of the text in bytes.|
-
-<br>
-
-**Returns:**
-
-```gml
-Bool
-```
 
 <br>
 
