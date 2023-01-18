@@ -20,17 +20,17 @@
 
   The following functions are provided to work with user and friends data:
 
-* [steam_user_set_played_with](#steam_user_set_played_with)
-* [steam_get_friends_game_info](#steam_get_friends_game_info)
-* [steam_get_user_avatar](#steam_get_user_avatar)
-* [steam_image_get_size](#steam_image_get_size)
-* [steam_image_get_rgba](#steam_image_get_rgba)
-* [steam_image_get_bgra](#steam_image_get_bgra)
-
-  <!-- KEYWORDS
-Steam API
--->
-  <!-- TAGS
+- [Social](#social)
+  - [Rich Presence](#rich-presence)
+  - [User \& Friends](#user--friends)
+- [steam\_set\_rich\_presence](#steam_set_rich_presence)
+- [steam\_set\_rich\_presence](#steam_set_rich_presence-1)
+- [steam\_user\_set\_played\_with](#steam_user_set_played_with)
+- [steam\_get\_friends\_game\_info](#steam_get_friends_game_info)
+- [steam\_get\_user\_avatar](#steam_get_user_avatar)
+- [steam\_image\_get\_size](#steam_image_get_size)
+- [steam\_image\_get\_rgba](#steam_image_get_rgba)
+- [steam\_image\_get\_bgra](#steam_image_get_bgra)
 api_functions
 -->
 
@@ -213,7 +213,7 @@ steam_get_friends_game_info();
 **Returns:**
 
 ```gml
-array of structs
+Array<Struct>
 ```
 
 |Key|Type|Description|
@@ -465,7 +465,7 @@ steam_image_get_rgba(steam_image_id, buffer, size);
 |Argument|Type|Description|
 |----|----|----|
 |steam_image_id|int64|The steam image identifier|
-|buffer|buffer|The buffer where data will be written|
+|buffer|Id.Buffer|The buffer where data will be written|
 |size|real|The size of the buffer supplied|
 
 <br>
@@ -545,7 +545,7 @@ steam_image_get_bgra(steam_image_id, buffer, size);
 |Argument|Type|Description|
 |----|----|----|
 |steam_image_id|int64|The steam image identifier|
-|buffer|buffer ID|The buffer where data will be written|
+|buffer|Id.Buffer|The buffer where data will be written|
 |size|real|The size of the buffer supplied|
 
 <br>

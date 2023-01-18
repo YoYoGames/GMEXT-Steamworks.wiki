@@ -397,7 +397,7 @@ steam_inventory_start_purchase(array);
 
 |Argument|Type|Description|
 |----|----|----|
-|array|array<[InventoryItemCreationData](#InventoryItemCreationData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be purchased (see [InventoryItemCreationData](#InventoryItemCreationData))|
+|array|Array<[InventoryItemCreationData](#InventoryItemCreationData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be purchased (see [InventoryItemCreationData](#InventoryItemCreationData))|
 
 <br>
 
@@ -518,7 +518,7 @@ steam_inventory_add_promo_items(item_defs)
 
 |Argument|Type|Description|
 |----|----|----|
-|item_defs|array|An array of [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the user with.|
+|item_defs|Array\<Real>|An array of [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the user with.|
 
 <br>
 
@@ -583,8 +583,8 @@ steam_inventory_exchange_items(create_arr, destroy_arr);
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|array<[InventoryItemCreationData](#InventoryItemCreationData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (see [InventoryItemCreationData](#InventoryItemCreationData))|
-|destroy_arr|array<[InventoryItemConsumptionData](#InventoryItemConsumptionData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed (see [InventoryItemConsumptionData](#InventoryItemConsumptionData))|
+|create_arr|Array<[InventoryItemCreationData](#InventoryItemCreationData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (see [InventoryItemCreationData](#InventoryItemCreationData))|
+|destroy_arr|Array<[InventoryItemConsumptionData](#InventoryItemConsumptionData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed (see [InventoryItemConsumptionData](#InventoryItemConsumptionData))|
 
 <br>
 
@@ -688,7 +688,7 @@ steam_inventory_generate_items(create_arr);
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|array<[InventoryItemCreationData](#InventoryItemCreationData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (see [InventoryItemCreationData](#InventoryItemCreationData))|
+|create_arr|Array<[InventoryItemCreationData](#InventoryItemCreationData)>|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (see [InventoryItemCreationData](#InventoryItemCreationData))|
 
 <br>
 
@@ -860,7 +860,7 @@ steam_inventory_get_items_by_id(item_ids);
 
 |Argument|Type|Description|
 |----|----|----|
-|item_ids|array|An array of [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of items to get information of.|
+|item_ids|Array\<Real>|An array of [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of items to get information of.|
 
 <br>
 
@@ -1314,7 +1314,7 @@ steam_inventory_result_get_items(inv_result);
 **Returns:**
 
 ```gml
-array of structs
+Array<Struct>
 ```
 
 |Name|Type|Description|

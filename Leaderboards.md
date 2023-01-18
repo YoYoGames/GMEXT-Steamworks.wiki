@@ -13,14 +13,21 @@
 
   Each leaderboard entry contains a name, a score and a rank for the leaderboard, and this data will be replaced when a new leaderboard entry is created for the user, and the following functions can be used to add and retrieve this data form the leaderboards for your game:
 
-* [steam_create_leaderboard](#steam_create_leaderboard)
-* [steam_upload_score](#steam_upload_score)
-* [steam_upload_score_ext](#steam_upload_score_ext)
-* [steam_upload_score_buffer](#steam_upload_score_buffer)
-* [steam_upload_score_buffer_ext](#steam_upload_score_buffer_ext)
-* [steam_download_scores](#steam_download_scores)
-* [steam_download_scores_around_user](#steam_download_scores_around_user)
-* [steam_download_friends_scores](#steam_download_friends_scores)
+- [Leaderboards](#leaderboards)
+  - [Functions](#functions)
+  - [Data Types](#data-types)
+  - [Constants](#constants)
+- [steam\_create\_leaderboard](#steam_create_leaderboard)
+- [steam\_upload\_score](#steam_upload_score)
+- [steam\_upload\_score\_ext](#steam_upload_score_ext)
+- [steam\_upload\_score\_buffer](#steam_upload_score_buffer)
+- [steam\_upload\_score\_buffer\_ext](#steam_upload_score_buffer_ext)
+- [steam\_download\_scores](#steam_download_scores)
+- [steam\_download\_scores\_around\_user](#steam_download_scores_around_user)
+- [steam\_download\_friends\_scores](#steam_download_friends_scores)
+- [LeaderboardEntry](#leaderboardentry)
+- [LeaderboardDisplayType](#leaderboarddisplaytype)
+- [LeaderboardSortOrder](#leaderboardsortorder)
 
 ## Data Types
 
@@ -361,7 +368,7 @@ steam_upload_score_buffer(lb_name, score, buffer);
 |----|----|----|
 |lb_name|string|The name of the leaderboard that you are uploading the scores to|
 |score|real|The score to upload|
-|buffer|buffer ID|The ID of the buffer to attach|
+|buffer|Id.Buffer|The ID of the buffer to attach|
 
 <br>
 
@@ -474,7 +481,7 @@ steam_upload_score_buffer_ext(lb_name, score, buffer, force_update);
 |----|----|----|
 |lb_name|string|The name of the leaderboard that you are uploading the scores to|
 |score|real|The score to upload|
-|buffer|buffer ID|The ID of the buffer to attach|
+|buffer|Id.Buffer|The ID of the buffer to attach|
 |force_update|bool|Whether or not the value should be replaced|
 
 <br>

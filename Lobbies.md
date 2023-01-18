@@ -202,7 +202,7 @@ steam_lobby_get_chat_message_data(message_index, buffer);
 |Argument|Type|Description|
 |----|----|----|
 |message_index|real|The message unique identifier|
-|buffer|buffer ID|The buffer to write the data to|
+|buffer|Id.Buffer|The buffer to write the data to|
 
 <br>
 
@@ -775,7 +775,7 @@ steam_lobby_send_chat_message_buffer(buffer, size);
 
 |Argument|Type|Description|
 |----|----|----|
-|buffer|buffer ID|The buffer to be sent (up to 4 Kilobytes in size)|
+|buffer|Id.Buffer|The buffer to be sent (up to 4 Kilobytes in size)|
 |size|real|The amount of byte to be sent (there is no offset).|
 
 <br>

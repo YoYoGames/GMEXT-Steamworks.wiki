@@ -66,24 +66,52 @@
 
   There are also a large number of functions available to query the Steam API about the UGC items available:
 
-* [steam_ugc_create_query_user](#steam_ugc_create_query_user)
-* [steam_ugc_create_query_user_ex](#steam_ugc_create_query_user_ex)
-* [steam_ugc_create_query_all](#steam_ugc_create_query_all)
-* [steam_ugc_create_query_all_ex](#steam_ugc_create_query_all_ex)
-* [steam_ugc_query_set_cloud_filename_filter](#steam_ugc_query_set_cloud_filename_filter)
-* [steam_ugc_query_set_match_any_tag](#steam_ugc_query_set_match_any_tag)
-* [steam_ugc_query_set_search_text](#steam_ugc_query_set_search_text)
-* [steam_ugc_query_set_ranked_by_trend_days](#steam_ugc_query_set_ranked_by_trend_days)
-* [steam_ugc_query_add_required_tag](#steam_ugc_query_add_required_tag)
-* [steam_ugc_query_add_excluded_tag](#steam_ugc_query_add_excluded_tag)
-* [steam_ugc_query_set_return_long_description](#steam_ugc_query_set_return_long_description)
-* [steam_ugc_query_set_return_total_only](#steam_ugc_query_set_return_total_only)
-* [steam_ugc_query_set_allow_cached_response](#steam_ugc_query_set_allow_cached_response)
-* [steam_ugc_send_query](#steam_ugc_send_query)
-
-  You can get a preview image of any UGC item from the workshop by using the function [steam_ugc_send_query](#steam_ugc_send_query) to get the preview file handle of the image, and then calling the following function:
-
-* [steam_ugc_download](#steam_ugc_download)
+- [UGC](#ugc)
+  - [Creating And Editing Content](#creating-and-editing-content)
+  - [Consuming Content](#consuming-content)
+  - [Querying Content](#querying-content)
+  - [Constants](#constants)
+- [steam\_is\_screenshot\_requested](#steam_is_screenshot_requested)
+- [steam\_send\_screenshot](#steam_send_screenshot)
+- [steam\_ugc\_create\_item](#steam_ugc_create_item)
+- [steam\_ugc\_delete\_item](#steam_ugc_delete_item)
+- [steam\_ugc\_start\_item\_update](#steam_ugc_start_item_update)
+- [steam\_ugc\_set\_item\_title](#steam_ugc_set_item_title)
+- [steam\_ugc\_set\_item\_description](#steam_ugc_set_item_description)
+- [steam\_ugc\_set\_item\_visibility](#steam_ugc_set_item_visibility)
+- [steam\_ugc\_set\_item\_tags](#steam_ugc_set_item_tags)
+- [steam\_ugc\_set\_item\_content](#steam_ugc_set_item_content)
+- [steam\_ugc\_set\_item\_preview](#steam_ugc_set_item_preview)
+- [steam\_ugc\_submit\_item\_update](#steam_ugc_submit_item_update)
+- [steam\_ugc\_get\_item\_update\_progress](#steam_ugc_get_item_update_progress)
+- [steam\_ugc\_subscribe\_item](#steam_ugc_subscribe_item)
+- [steam\_ugc\_unsubscribe\_item](#steam_ugc_unsubscribe_item)
+- [steam\_ugc\_num\_subscribed\_items](#steam_ugc_num_subscribed_items)
+- [steam\_ugc\_get\_subscribed\_items](#steam_ugc_get_subscribed_items)
+- [steam\_ugc\_get\_item\_install\_info](#steam_ugc_get_item_install_info)
+- [steam\_ugc\_get\_item\_update\_info](#steam_ugc_get_item_update_info)
+- [steam\_ugc\_request\_item\_details](#steam_ugc_request_item_details)
+- [steam\_ugc\_create\_query\_user](#steam_ugc_create_query_user)
+- [steam\_ugc\_create\_query\_user\_ex](#steam_ugc_create_query_user_ex)
+- [steam\_ugc\_create\_query\_all](#steam_ugc_create_query_all)
+- [steam\_ugc\_create\_query\_all\_ex](#steam_ugc_create_query_all_ex)
+- [steam\_ugc\_query\_set\_cloud\_filename\_filter](#steam_ugc_query_set_cloud_filename_filter)
+- [steam\_ugc\_query\_set\_match\_any\_tag](#steam_ugc_query_set_match_any_tag)
+- [steam\_ugc\_query\_set\_search\_text](#steam_ugc_query_set_search_text)
+- [steam\_ugc\_query\_set\_ranked\_by\_trend\_days](#steam_ugc_query_set_ranked_by_trend_days)
+- [steam\_ugc\_query\_add\_required\_tag](#steam_ugc_query_add_required_tag)
+- [steam\_ugc\_query\_add\_excluded\_tag](#steam_ugc_query_add_excluded_tag)
+- [steam\_ugc\_query\_set\_return\_long\_description](#steam_ugc_query_set_return_long_description)
+- [steam\_ugc\_query\_set\_return\_total\_only](#steam_ugc_query_set_return_total_only)
+- [steam\_ugc\_query\_set\_allow\_cached\_response](#steam_ugc_query_set_allow_cached_response)
+- [steam\_ugc\_send\_query](#steam_ugc_send_query)
+- [steam\_ugc\_download](#steam_ugc_download)
+- [UGCFileType](#ugcfiletype)
+- [UGCFileVisibility](#ugcfilevisibility)
+- [UGCListSortOrder](#ugclistsortorder)
+- [UGCListType](#ugclisttype)
+- [UGCMatchType](#ugcmatchtype)
+- [UGCQueryType (Sorting \& Filtering)](#ugcquerytype-sorting--filtering)
 
 ## Constants
 
@@ -1343,7 +1371,7 @@ Asynchronous Steam Event
 |banned|bool|Whether the item has been banned or not|
 |accepted_for_use|bool|Whether the item has been accepted for use or not|
 |tags_truncated|array|Short version of the tags as an array|
-|tags|array|An array of the tags for the item|
+|tags|Array\<String>|An array of the tags for the item|
 |handle_file|int64|The unique file handle for the item|
 |handle_preview_file|int64|The unique handle for the image preview for the item (can be used with [steam_ugc_download](#steam_ugc_download) to download a preview image)|
 |filename|string|The name of the item file|
@@ -2263,7 +2291,7 @@ Asynchronous Steam Event
 |banned|bool|Whether the item has been banned or not|
 |accepted_for_use|bool|Whether the item has been accepted for use or not|
 |tags_truncated|array|Short version of the tags as an array|
-|tags|array|An array of the tags for the item|
+|tags|Array\<String>|An array of the tags for the item|
 |handle_file|int64|The unique file handle for the item|
 |handle_preview_file|int64|The unique handle for the image preview for the item (can be used  with [steam_ugc_download](#steam_ugc_download) to download a preview image)|
 |filename|string|The name of the item file|
