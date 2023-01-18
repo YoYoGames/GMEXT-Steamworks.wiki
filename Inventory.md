@@ -404,7 +404,7 @@ steam_inventory_start_purchase(array);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
