@@ -65,7 +65,7 @@ steam_set_rich_presence(key, value);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -114,7 +114,7 @@ steam_clear_rich_presence()
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
