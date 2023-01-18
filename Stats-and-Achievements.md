@@ -85,7 +85,7 @@ steam_set_achievement(ach_name);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -196,7 +196,7 @@ steam_clear_achievement(ach_name);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -254,7 +254,7 @@ steam_set_stat_int(stat_name, value);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -309,7 +309,7 @@ steam_set_stat_float(stat_name, value);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -361,7 +361,7 @@ steam_set_stat_avg_rate(stat_name, session_count, session_length);
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -579,7 +579,7 @@ steam_reset_all_stats();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
@@ -634,7 +634,7 @@ steam_reset_all_stats_achievements();
 **Returns:**
 
 ```gml
-N/A
+Undefined
 ```
 
 <br>
