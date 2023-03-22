@@ -11,10 +11,6 @@
 
   These functions are provided for handling sending and receiving packets:
 
-- [Networking](#networking)
-  - [Packets IO](#packets-io)
-  - [Session](#session)
-  - [Constants](#constants)
 - [steam\_net\_packet\_get\_data](#steam_net_packet_get_data)
 - [steam\_net\_packet\_get\_sender\_id](#steam_net_packet_get_sender_id)
 - [steam\_net\_packet\_get\_size](#steam_net_packet_get_size)
@@ -24,7 +20,6 @@
 - [steam\_net\_accept\_p2p\_session](#steam_net_accept_p2p_session)
 - [steam\_net\_close\_p2p\_session](#steam_net_close_p2p_session)
 - [steam\_net\_set\_auto\_accept\_p2p\_sessions](#steam_net_set_auto_accept_p2p_sessions)
-- [PacketType](#packettype)
 
 ## Session
 
