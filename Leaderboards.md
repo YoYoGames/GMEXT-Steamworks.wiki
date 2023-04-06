@@ -13,7 +13,7 @@
 
   Each leaderboard entry contains a name, a score and a rank for the leaderboard, and this data will be replaced when a new leaderboard entry is created for the user, and the following functions can be used to add and retrieve this data form the leaderboards for your game:
 
-- [steam_create_leaderboard](Leaderboards#steam_create_leaderboard)
+- [steam_create_leaderboard](#steam_create_leaderboard)
 - [steam_upload_score](#steam_upload_score)
 - [steam_upload_score_ext](#steam_upload_score_ext)
 - [steam_upload_score_buffer](#steam_upload_score_buffer)
