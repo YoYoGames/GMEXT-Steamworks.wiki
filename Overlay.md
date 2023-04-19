@@ -214,7 +214,7 @@ steam_activate_overlay
 **Syntax:**
 
 ```gml
-steam_activate_overlay(url);
+steam_activate_overlay_browser(url);
 ```
 
 |Argument|Type|Description|
