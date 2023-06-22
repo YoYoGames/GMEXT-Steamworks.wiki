@@ -66,11 +66,6 @@
 
   There are also a large number of functions available to query the Steam API about the UGC items available:
 
-- [UGC](#ugc)
-  - [Creating And Editing Content](#creating-and-editing-content)
-  - [Consuming Content](#consuming-content)
-  - [Querying Content](#querying-content)
-  - [Constants](#constants)
 - [steam\_is\_screenshot\_requested](#steam_is_screenshot_requested)
 - [steam\_send\_screenshot](#steam_send_screenshot)
 - [steam\_ugc\_create\_item](#steam_ugc_create_item)
@@ -106,12 +101,6 @@
 - [steam\_ugc\_query\_set\_allow\_cached\_response](#steam_ugc_query_set_allow_cached_response)
 - [steam\_ugc\_send\_query](#steam_ugc_send_query)
 - [steam\_ugc\_download](#steam_ugc_download)
-- [UGCFileType](#ugcfiletype)
-- [UGCFileVisibility](#ugcfilevisibility)
-- [UGCListSortOrder](#ugclistsortorder)
-- [UGCListType](#ugclisttype)
-- [UGCMatchType](#ugcmatchtype)
-- [UGCQueryType (Sorting \& Filtering)](#ugcquerytype-sorting--filtering)
 
 ## Constants
 
