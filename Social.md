@@ -20,9 +20,6 @@
 
   The following functions are provided to work with user and friends data:
 
-- [Social](#social)
-  - [Rich Presence](#rich-presence)
-  - [User \& Friends](#user--friends)
 - [steam\_set\_rich\_presence](#steam_set_rich_presence)
 - [steam\_set\_rich\_presence](#steam_set_rich_presence-1)
 - [steam\_user\_set\_played\_with](#steam_user_set_played_with)
@@ -31,8 +28,6 @@
 - [steam\_image\_get\_size](#steam_image_get_size)
 - [steam\_image\_get\_rgba](#steam_image_get_rgba)
 - [steam\_image\_get\_bgra](#steam_image_get_bgra)
-api_functions
--->
 
 
 <br><br>
