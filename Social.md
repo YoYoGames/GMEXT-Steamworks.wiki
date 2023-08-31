@@ -97,7 +97,7 @@ steam_stats_ready
 <!-- Page HTML do not touch -->
 <a /><p align="right">[Back To Top](#top)</p>
 
-# steam_set_rich_presence
+# steam_clear_rich_presence
 
   Clears all of the current user&#39;s Rich Presence key/values.
 
