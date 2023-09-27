@@ -1,100 +1,84 @@
 <a id="top"></a>
-<a id="top"></a>
-<!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+# **Leaderboards**
 
-# Leaderboards
-
-  The Steam API supports persistent leaderboards with automatically ordered entries. These leaderboards can be used to display global and friend leaderboards in your game and on the community web page for your game. Each game can have up to 10,000 leaderboards, and each leaderboard can be retrieved immediately after a player&#39;s score has been inserted into it, but note that for each leaderboard, a player can have only <i>one</i> entry, although there is no limit on the number of players per leaderboard.
+The Steam API supports persistent leaderboards with automatically ordered entries. These leaderboards can be used to display global and friend leaderboards in your game and on the community web page for your game. Each game can have up to 10,000 leaderboards, and each leaderboard can be retrieved immediately after a player's score has been inserted into it, but note that for each leaderboard, a player can have only **one** entry, although there is no limit on the number of players per leaderboard.
 
 ## Functions
 
-  Each leaderboard entry contains a name, a score and a rank for the leaderboard, and this data will be replaced when a new leaderboard entry is created for the user, and the following functions can be used to add and retrieve this data form the leaderboards for your game:
+Each leaderboard entry contains a name, a score and a rank for the leaderboard, and this data will be replaced when a new leaderboard entry is created for the user, and the following functions can be used to add and retrieve this data form the leaderboards for your game:
 
-- [steam_create_leaderboard](#steam_create_leaderboard)
-- [steam_upload_score](#steam_upload_score)
-- [steam_upload_score_ext](#steam_upload_score_ext)
-- [steam_upload_score_buffer](#steam_upload_score_buffer)
-- [steam_upload_score_buffer_ext](#steam_upload_score_buffer_ext)
-- [steam_download_scores](#steam_download_scores)
-- [steam_download_scores_around_user](#steam_download_scores_around_user)
-- [steam_download_friends_scores](#steam_download_friends_scores)
+* [steam_create_leaderboard](leaderboards#steam_create_leaderboard)
+* [steam_upload_score](leaderboards#steam_upload_score)
+* [steam_upload_score_ext](leaderboards#steam_upload_score_ext)
+* [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer)
+* [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext)
+* [steam_download_scores](leaderboards#steam_download_scores)
+* [steam_download_scores_around_user](leaderboards#steam_download_scores_around_user)
+* [steam_download_friends_scores](leaderboards#steam_download_friends_scores)
 
-## Data Types
+## Structs
 
-  The following data types are used by the leaderboard functions:
+The following data types are used by the leaderboard functions:
 
-* [LeaderboardEntry](#LeaderboardEntry)
+* [LeaderboardEntry](leaderboards#leaderboardentry)
 
 ## Constants
 
-  The following constants are used by the leaderboard functions:
+The following constants are used by the leaderboard functions:
 
-* [LeaderboardDisplayType](#LeaderboardDisplayType)
-* [LeaderboardSortOrder](#LeaderboardSortOrder)
+* [LeaderboardDisplayType](leaderboards#leaderboarddisplaytype)
+* [LeaderboardSortOrder](leaderboards#leaderboardsortorder)
 
-  <!-- KEYWORDS
-Steam Leaderboards
--->
-  <!-- TAGS
-leaderboard_functions
--->
-
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_create_leaderboard
 
-  With this function you can create a new leaderboard for your game. The first argument is a string which defines the name of your leaderboard, and this name should be used in any further function calls relating to the leaderboard being created. You can then define the sort order (see [LeaderboardSortOrder](#LeaderboardSortOrder) constants) as well as the way in which the information is displayed (see [LeaderboardDisplayType](#LeaderboardDisplayType) constants).
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+With this function you can create a new leaderboard for your game. The first argument is a string which defines the name of your leaderboard, and this name should be used in any further function calls relating to the leaderboard being created. You can then define the sort order (see [LeaderboardSortOrder](leaderboards#leaderboardsortorder) constants) as well as the way in which the information is displayed (see [LeaderboardDisplayType](leaderboards#leaderboarddisplaytype) constants).
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:information_source: NOTE**
 >
-> If you have previously created a leaderboard with the same name (either through code or through your Steam page for the game), then this function will not create a new one.
+>  If you have previously created a leaderboard with the same name (either through code or through your Steam page for the game), then this function will not create a new one.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_create_leaderboard(lb_name, sort_order, display_type);
-```
+> ```gml
+> steam_create_leaderboard(lb_name, sort_order, display_type)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|lb_name|string|The name of the leaderboard that you are creating|
-|sort_order|LeaderboardSortOrder constant|The method for sorting the leaderboard entries (see [LeaderboardSortOrder](#LeaderboardSortOrder) constants)|
-|display_type|LeaderboardDisplayType constant|The way to display the leaderboard to the user (see [LeaderboardDisplayType](#LeaderboardDisplayType) constants)|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are creating|
+|sort_order|[LeaderboardSortOrder](leaderboards#leaderboardsortorder)|The method for sorting the leaderboard entries|
+|display_type|[LeaderboardDisplayType](leaderboards#leaderboarddisplaytype)|The way to display the leaderboard to the user|
 
 <br>
 
 **Returns:**
 
-```gml
-Real
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Steam Event
-```
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|real|The asynchronous request ID|
-|event_type|string|The string value `"create_leaderboard"`|
-|status|real|The status code, `0` if the leaderboard was create and `1` if it already existed|
-|lb_name|string|The name of the leaderboard|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"create_leaderboard"`|
+|status|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code, `0` if the leaderboard was created and `1` if it already existed|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 
 <br>
 
@@ -103,83 +87,67 @@ Asynchronous Steam Event
 ```gml
 steam_create_leaderboard("Game Times", lb_sort_ascending, lb_disp_time_sec);
 ```
-  The above code will create a leaderboard called &quot;Game Times&quot;, and set it to display the results in ascending order and with a display in seconds.
+The above code will create a leaderboard called "Game Times", and set it to display the results in ascending order and with a display in seconds.
 
-  <!-- KEYWORDS
-steam_create_leaderboard
-lb_sort_none
-lb_sort_ascending
-lb_sort_descending
-lb_disp_none
-lb_disp_numeric
-lb_disp_time_sec
-lb_disp_time_ms
--->
-  <!-- TAGS
-steam_create_leaderboard
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_upload_score
 
-  This function will send a score to the given leaderboard. The score to be uploaded is a real number, and the leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](#steam_create_leaderboard). 
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This function will send a score to the given leaderboard. The score to be uploaded is a real number, and the leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](leaderboards#steam_create_leaderboard).
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:information_source: NOTE**
 >
-> If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+>  If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_upload_score(lb_name, score);
-```
+> ```gml
+> steam_upload_score(lb_name, score)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|lb_name|string|The name of the leaderboard that you are uploading the scores to|
-|score|real|The score to upload|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are uploading the scores to|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score to upload|
 
 <br>
 
 **Returns:**
 
-```gml
-Real
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Steam Event
-```
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|post_id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_upload"`|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|success|bool|Whether or not the request was successful|
-|updated|bool|Whether or not the leaderboard was updated (ie: the new score was better)|
-|score|real|The score that was posted to the leaderboard|
+|post_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_upload"`|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (ie: the new score was better)|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
 
 <br>
 
-**Extended Example:**
+**Example:**
 
-  In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading:
+In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading:
 
 ```gml
 if (hp <= 0)
@@ -187,25 +155,25 @@ if (hp <= 0)
     upload_ID = steam_upload_score("Game Scores", score);
     if (!upload_ID)
     {
-        alarm[0] = room_speed;
+        alarm[0] = game_get_speed(gamespeed_fps);
     }
 }
 ```
-  Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc... We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
+Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc. We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
 
 ```gml
-var type = ds_map_find_value(async_load, "event_type");
-if (type == "leaderboard_upload")
+var _type = ds_map_find_value(async_load, "event_type");
+if (_type == "leaderboard_upload")
 {
-    var lb_ID = ds_map_find_value(async_load, "post_id");
-    if lb_ID == upload_ID
+    var _lb_ID = ds_map_find_value(async_load, "post_id");
+    if _lb_ID == upload_ID
     {
-        var lb_name = ds_map_find_value(async_load, "lb_name");
-        var lb_done = ds_map_find_value(async_load, "success");
-        var lb_score = ds_map_find_value(async_load, "score");
-        var lb_updated = ds_map_find_value(async_load, "updated");
-        show_debug_message("leaderboard post id:" + string(lb_ID) + " to lb:" + string(lb_name) + " with score:" + string(lb_score) + " updated=" + string(lb_updated));
-        if (lb_done)
+        var _lb_name = ds_map_find_value(async_load, "lb_name");
+        var _lb_done = ds_map_find_value(async_load, "success");
+        var _lb_score = ds_map_find_value(async_load, "score");
+        var _lb_updated = ds_map_find_value(async_load, "updated");
+        show_debug_message("leaderboard post ID:" + string(_lb_ID) + " to lb:" + string(_lb_name) + " with score:" + string(_lb_score) + " updated=" + string(_lb_updated));
+        if (_lb_done)
         {
             show_debug_message("- Succeeded");
         }
@@ -216,77 +184,68 @@ if (type == "leaderboard_upload")
     }
 }
 ```
-  in the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
+In the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
 
-  <!-- KEYWORDS
-steam_upload_score
--->
-  <!-- TAGS
-steam_upload_score
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_upload_score_ext
 
-  This function will send a score to the given leaderboard. It is similar to the function [steam_upload_score](#steam_upload_score)but has an extra argument that will allow you to force the update of the score, as by default Steam only updates the score if it is better than the previous one.
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This function will send a score to the given leaderboard. It is similar to the function [steam_upload_score](leaderboards#steam_upload_score) but has an extra argument that will allow you to force the update of the score, as by default Steam only updates the score if it is better than the previous one.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:information_source: NOTE**
 >
-> If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+>  If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_upload_score_ext(lb_name, score, force_update);
-```
+> ```gml
+> steam_upload_score_ext(lb_name, score, force_update)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|lb_name|string|The name of the leaderboard that you are uploading the scores to|
-|score|real|The score to upload|
-|force_update|bool|Whether or not the value should be replaced|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are uploading the scores to|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score to upload|
+|force_update|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the value should be replaced|
 
 <br>
 
 **Returns:**
 
-```gml
-Real
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Steam Event
-```
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|post_id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_upload"`|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|success|bool|Whether or not the request was successful|
-|updated|bool|Whether or not the leaderboard was updated (ie: the new score was better or `forceUpdate` was set to `true`)|
-|score|real|The score that was posted to the leaderboard|
+|post_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_upload"`|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (ie: the new score was better or `forceUpdate` was set to `true`)|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
 
 <br>
 
-**Extended Example:**
+**Example:**
 
-  In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading:
+In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading:
 
 ```gml
 if (hp <= 0)
@@ -294,25 +253,25 @@ if (hp <= 0)
     upload_ID = steam_upload_score_ext("Game Scores", score, true);
     if (!upload_ID)
     {
-        alarm[0] = room_speed;
+        alarm[0] = game_get_speed(gamespeed_fps);
     }
 }
 ```
-  Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc... We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)  for the instance controlling the scores:
+Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc. We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
 
 ```gml
-var type = ds_map_find_value(async_load, "event_type");
-if (type == "leaderboard_upload")
+var _type = ds_map_find_value(async_load, "event_type");
+if (_type == "leaderboard_upload")
 {
-    var lb_ID = ds_map_find_value(async_load, "post_id");
-    if lb_ID == upload_ID
+    var _lb_ID = ds_map_find_value(async_load, "post_id");
+    if _lb_ID == upload_ID
     {
-        var lb_name = ds_map_find_value(async_load, "lb_name");
-        var lb_done = ds_map_find_value(async_load, "success");
-        var lb_score = ds_map_find_value(async_load, "score");
-        var lb_updated = ds_map_find_value(async_load, "updated");
-        show_debug_message("leaderboard post id:" + string(lb_ID) + " to lb:" + string(lb_name) + " with score:" + string(lb_score) + " updated=" + string(lb_updated));
-        if (lb_done)
+        var _lb_name = ds_map_find_value(async_load, "lb_name");
+        var _lb_done = ds_map_find_value(async_load, "success");
+        var _lb_score = ds_map_find_value(async_load, "score");
+        var _lb_updated = ds_map_find_value(async_load, "updated");
+        show_debug_message("leaderboard post id:" + string(_lb_ID) + " to lb:" + string(_lb_name) + " with score:" + string(_lb_score) + " updated=" + string(_lb_updated));
+        if (_lb_done)
         {
             show_debug_message("- Succeeded");
         }
@@ -323,473 +282,424 @@ if (type == "leaderboard_upload")
     }
 }
 ```
-  in the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
+In the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
 
-  <!-- KEYWORDS
-steam_upload_score
--->
-  <!-- TAGS
-steam_upload_score
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_upload_score_buffer
 
-  This function will send a score to the given leaderboard along with a data package created from a buffer. The buffer should be no more than 256 bytes in size - anything beyond that will be chopped off - and can contain any data you require. The score to be uploaded should be a real number, and the leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](#steam_create_leaderboard).
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This function will send a score to the given leaderboard along with a data package created from a buffer. The buffer should be no more than 256 bytes in size - anything beyond that will be chopped off - and can contain any data you require. The score to be uploaded should be a real number, and the leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](leaderboards#steam_create_leaderboard).
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:information_source: NOTE**
 >
-> If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+>  If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_upload_score_buffer(lb_name, score, buffer);
-```
+> ```gml
+> steam_upload_score_buffer(lb_name, score, buffer)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|lb_name|string|The name of the leaderboard that you are uploading the scores to|
-|score|real|The score to upload|
-|buffer|Id.Buffer|The ID of the buffer to attach|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are uploading the scores to|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score to upload|
+|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The ID of the buffer to attach|
 
 <br>
 
 **Returns:**
 
-```gml
-Real
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Steam Event
-```
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|post_id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_upload"`|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|success|bool|Whether or not the request was successful|
-|updated|bool|Whether or not the leaderboard was updated (ie: the new score was better). Note that if you score was not updated neither will be the data buffer.|
-|score|real|The score that was posted to the leaderboard|
-
-<br>
-
-**Extended Example:**
-
-  In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading, with a buffer being created to hold a string telling us which level the score was uploaded from:
-
-```gml
-if (hp <= 0)
-{
-    var buff = buffer_create(256, buffer_fixed, 1 );
-    buffer_write(buff, buffer_string, "Uploaded on level " + string(global.Level));
-    upload_ID = steam_upload_score("Game Scores", score, buff);
-
-    if (!upload_ID)
-    {
-        alarm[0] = room_speed;
-    }
-
-    buffer_delete(buff);
-}
-
-```
-  Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc... Also note that we immediately delete the buffer, since it is no longer required for the function. We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
-
-```gml
-var type = ds_map_find_value(async_load, "event_type");
-if (type == "leaderboard_upload")
-{
-    var lb_ID = ds_map_find_value(async_load, "post_id");
-    if lb_ID == upload_ID
-    {
-        var lb_name = ds_map_find_value(async_load, "lb_name");
-        var lb_done = ds_map_find_value(async_load, "success");
-        var lb_score = ds_map_find_value(async_load, "score");
-        var lb_updated = ds_map_find_value(async_load, "updated");
-        show_debug_message("leaderboard post id:" + string(lb_ID) + " to lb:" + string(lb_name) + " with score:" + string(lb_score) + " updated=" + string(lb_updated));
-        if (lb_done)
-        {
-            show_debug_message("- Succeeded");
-        }
-        else
-        {
-            show_debug_message("- Failed");
-        }
-    }
-}
-```
-  In the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
-
-  <!-- KEYWORDS
-steam_upload_score_buffer
--->
-  <!-- TAGS
-steam_upload_score_buffer
--->
-
-<br><br>
-
----
-  <!--<div class="body-scroll" style="top: 150px;">-->
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# steam_upload_score_buffer_ext
-
-  This function will send a score to the given leaderboard along with a data package created from a buffer. The buffer should be no more than 256 bytes in size - anything beyond that will be chopped off - and can contain any data you require. This function is similar to [steam_upload_score_buffer](#steam_upload_score_buffer) but has an extra argument that will allow you to force the update of the score, as by default Steam only updates the score if it is better than the previous one.
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
-
-> **:information_source: NOTE**
->
-> If the function call fails for any reason it will return -1 and the Async event will not be triggered.
-
-<br>
-
-**Syntax:**
-
-```gml
-steam_upload_score_buffer_ext(lb_name, score, buffer, force_update);
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|lb_name|string|The name of the leaderboard that you are uploading the scores to|
-|score|real|The score to upload|
-|buffer|Id.Buffer|The ID of the buffer to attach|
-|force_update|bool|Whether or not the value should be replaced|
-
-<br>
-
-**Returns:**
-
-```gml
-Real
-```
-
-<br>
-
-**Triggers:**
-
-```gml
-Asynchronous Steam Event
-```
-
-|Key|Type|Description|
-|----|----|----|
-|post_id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_upload"`|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|success|bool|Whether or not the request was successful|
-|updated|bool|Whether or not the leaderboard was updated (ie: the new score was better or `forceUpdate` was set to `true`). Note that if you score was not updated neither will be the data buffer.|
-|score|real|The score that was posted to the leaderboard|
-
-<br>
-
-**Extended Example:**
-
-  In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading, with a buffer being created to hold a string telling us which level the score was uploaded from:
-
-```gml
-if (hp <= 0)
-{
-    var buff = buffer_create(256, buffer_fixed, 1 );
-    buffer_write(buff, buffer_string, "Uploaded on level " + string(global.Level));
-    upload_ID = steam_upload_score_buffer_ext("Game Scores", score, buff, true);
-
-    if (!upload_ID)
-    {
-        alarm[0] = room_speed;
-    }
-
-    buffer_delete(buff);
-}
-
-```
-  Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc... Also note that we immediately delete the buffer, since it is no longer required for the function. We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
-
-```gml
-var type = ds_map_find_value(async_load, "event_type");
-if (type == "leaderboard_upload")
-{
-    var lb_ID = ds_map_find_value(async_load, "post_id");
-    if lb_ID == upload_ID
-    {
-        var lb_name = ds_map_find_value(async_load, "lb_name");
-        var lb_done = ds_map_find_value(async_load, "success");
-        var lb_score = ds_map_find_value(async_load, "score");
-        var lb_updated = ds_map_find_value(async_load, "updated");
-        show_debug_message("leaderboard post id:" + string(lb_ID) + " to lb:" + string(lb_name) + " with score:" + string(lb_score) + " updated=" + string(lb_updated));
-        if (lb_done)
-        {
-            show_debug_message("- Succeeded");
-        }
-        else
-        {
-            show_debug_message("- Failed");
-        }
-    }
-}
-```
-  In the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
-
-  <!-- KEYWORDS
-steam_upload_score_buffer
--->
-  <!-- TAGS
-steam_upload_score_buffer
--->
-
-<br><br>
-
----
-  <!--<div class="body-scroll" style="top: 150px;">-->
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# steam_download_scores
-
-  This function is used retrieve a sequential range of leaderboard entries by leaderboard ranking. The `start_idx` and `end_idx` parameters control the requested range of ranks, for example, you can display the top 10 on a leaderboard for your game by setting the start value to 1 and the end value to 10. The leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](#steam_create_leaderboard).
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
-
-> **:information_source: NOTE**
->
-> If the function call fails for any reason it will return -1 and the async event will not be triggered.
-
-<br>
-
-**Syntax:**
-
-```gml
-steam_download_scores(lb_name, start_idx, end_idx);
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|lb_name|string|The name of the leaderboard that you are downloading the scores from|
-|start_idx|integer|The start position within the leaderboard|
-|end_idx|integer|The end position within the leaderboard|
-
-<br>
-
-**Returns:**
-
-```gml
-Real
-```
-
-<br>
-
-**Triggers:**
-
-```gml
-Asynchronous Steam Event
-```
-
-|Key|Type|Description|
-|----|----|----|
-|id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_download"`|
-|status|int64|The status code if download fails|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|entries|string|A json formatted string with all the downloaded entries (see  [LeaderboardEntry](#LeaderboardEntry) for details)|
-
-<br>
-
-**Extended Example:**
-
-  In this extended example we will request the top ten ranking for the given leaderboard and parse its results in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). to start with we need to request the scores with the following code:
-
-```gml
-score_get = steam_download_scores("Game Scores", 1, 10);
-```
-  This will send off a request to the Steam Server for the scores from the leaderboard &quot;Game Scores&quot;, storing the async id of the request in the variable &quot;score_get&quot;. this will then be handled in the Steam Async Event in the following way:
-
-```gml
-var async_id = ds_map_find_value(async_load, "id");
-if async_id == score_get
-{
-    var entries = ds_map_find_value(async_load, "entries");
-    var map = json_decode(entries);
-    if ds_map_exists(map, "default")
-    {
-        ds_map_destroy(map);
-        exit;
-    }
-    else
-    {
-        var list = ds_map_find_value(map, "entries");
-        var len = ds_list_size(list);
-        var entry;
-        for(var i = 0; i < len; i++;)
-        {
-            entry = ds_list_find_value(list, i );
-            steam_name[i] = ds_map_find_value(entry, "name");
-            steam_score[i] = ds_map_find_value(entry, "score");
-            steam_rank[i] = ds_map_find_value(entry, "rank");
-            steam_data[i] = ds_map_find_value(entry, "data");
-        }
-    }
-    ds_map_destroy(map)
-}
-```
-  What we do here is first check the &quot;id&quot; key of the special [async_load](https://manual-en.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map. If this value is the same as the value of the original call-back function (stored in the &quot;score_get&quot; variable) we then continue to process the data. The first thing we do is parse the `async_load` DS map for the key &quot;entries&quot; which will contain a JSON formatted string containing the leaderboard data. This JSON object is then decoded (see [json_decode](https://manual-en.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm)) as another [DS map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm), and this new map id is stored in the variable &quot;map&quot;.
-  This map is checked for the key &quot;default&quot; and if that is found then the map is destroyed and the event is exited. If no &quot;default&quot; key is found, the code will then parse the map to extract the necessary information about the leaderboard, by first extracting a DS list from the &quot;entries&quot; key of the DS map, and then looping through each entry of the list to get <i>another</i> DS map with the name, score and rank of each entry. These values are then stored to arrays.
-  Once the loop has finished, the JSON [DS map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) is destroyed (which in turn destroys all the internal maps and lists). There is no need to destroy the [async_load](https://manual-en.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map as this is handled for you by GameMaker Studio 2.
-
-  <!-- KEYWORDS
-steam_download_scores
--->
-  <!-- TAGS
-steam_download_scores
--->
-
-<br><br>
-
----
-  <!--<div class="body-scroll" style="top: 150px;">-->
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# steam_download_scores_around_user
-
-  This function is used to retrieve leaderboard entries relative the current users entry. The `range_start` parameter is the number of entries to retrieve <i>before</i> the current users entry, and the `range_end` parameter is the number of entries after the current user&#39;s entry, and the current user&#39;s entry is <i>always</i> included in the results. For example, if the current user is number 5 on a given leaderboard, then setting the start range to -2 and the end range to 2 will return 5 entries: 3 through 7. If there are not enough entries in the leaderboard before or after the user&#39;s entry, Steam will adjust the range start and end points trying to maintained the range size. For example, if the user is #1 on the leaderboard, start is set to -2, and end is set to 2, Steam will return the first 5 entries in the leaderboard.
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
-
-> **:information_source: NOTE**
->
-> If the function call fails for any reason it will return -1 and the async event will not be triggered.
-
-<br>
-
-**Syntax:**
-
-```gml
-steam_download_scores_around_user(lb_name, range_start, range_end);
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|lb_name|string|The name of the leaderboard that you are downloading the scores from|
-|range_start|integer|The start position within the leaderboard|
-|range_end|integer|The end position within the leaderboard|
-
-<br>
-
-**Returns:**
-
-```gml
-Real
-```
-
-<br>
-
-**Triggers:**
-
-```gml
-Asynchronous Steam Event
-```
-
-|Key|Type|Description|
-|----|----|----|
-|id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_download"`|
-|status|int64|The status code if download fails|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|entries|string|A json formatted string with all the downloaded entries (see  [LeaderboardEntry](#LeaderboardEntry) for details)|
+|post_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_upload"`|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (ie: the new score was better). Note that if you score was not updated neither will be the data buffer.|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
 
 <br>
 
 **Example:**
 
+In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading, with a buffer being created to hold a string telling us which level the score was uploaded from:
+
 ```gml
-request_id = steam_download_scores_around_user("Game Scores", -4, 5);
+if (hp <= 0)
+{
+    var _buff = buffer_create(256, buffer_fixed, 1);
+    buffer_write(_buff, buffer_string, "Uploaded on level " + string(global.Level));
+    upload_ID = steam_upload_score("Game Scores", score, _buff);
+
+    if (!upload_ID)
+    {
+        alarm[0] = game_get_speed(gamespeed_fps);
+    }
+
+    buffer_delete(_buff);
+}
+
 ```
-  This will send off a request to the Steam Server for a range of 10 scores from the leaderboard `&quot;Game Scores&quot;`, centered on the player and will store the async id of the request in the variable `request_id`. This will then be handled in the [Steam Async Event](E:\Source\YoYoExtensionDocumentation\The_Asset_Editors\Object_Properties\Async_Events\Steam.htm), as shown in the Extended Example for [steam_download_scores](#steam_download_scores).
+Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc. Also note that we immediately delete the buffer, since it is no longer required for the function. We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
 
-  <!-- KEYWORDS
-steam_download_scores_around_user
--->
-  <!-- TAGS
-steam_download_scores_around_user
--->
+```gml
+var _type = ds_map_find_value(async_load, "event_type");
+if (_type == "leaderboard_upload")
+{
+    var _lb_ID = ds_map_find_value(async_load, "post_id");
+    if _lb_ID == upload_ID
+    {
+        var _lb_name = ds_map_find_value(async_load, "lb_name");
+        var _lb_done = ds_map_find_value(async_load, "success");
+        var _lb_score = ds_map_find_value(async_load, "score");
+        var _lb_updated = ds_map_find_value(async_load, "updated");
+        show_debug_message("leaderboard post ID:" + string(_lb_ID) + " to lb:" + string(_lb_name) + " with score:" + string(_lb_score) + " updated=" + string(_lb_updated));
+        if (_lb_done)
+        {
+            show_debug_message("- Succeeded");
+        }
+        else
+        {
+            show_debug_message("- Failed");
+        }
+    }
+}
+```
+In the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
 
-<br><br>
+<br>
+
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_download_friends_scores
+# steam_upload_score_buffer_ext
 
-  With this function you can retrieve <i>only</i> the scores on the leaderboard that belong to those people that are marked as &quot;friends&quot; in the Steam client. So, if your leaderboard has 200 entries, and 50 of them are your friends, this function will retrieve only those 50 results. The leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](#steam_create_leaderboard).
-  This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This function will send a score to the given leaderboard along with a data package created from a buffer. The buffer should be no more than 256 bytes in size - anything beyond that will be chopped off - and can contain any data you require. This function is similar to [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) but has an extra argument that will allow you to force the update of the score, as by default Steam only updates the score if it is better than the previous one.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:information_source: NOTE**
 >
-> If the function call fails for any reason it will return -1 and the async event will not be triggered.
+>  If the function call fails for any reason it will return -1 and the Async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_download_friends_scores(lb_name);
-```
+> ```gml
+> steam_upload_score_buffer_ext(lb_name, score, buffer, force_update)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|lb_name|string|The name of the leaderboard that you are downloading the scores from|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are uploading the scores to|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score to upload|
+|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The ID of the buffer to attach|
+|force_update|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the value should be replaced|
 
 <br>
 
 **Returns:**
 
-```gml
-Real
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Steam Event
-```
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|real|The asynchronous request ID|
-|event_type|string|The string value `"leaderboard_download"`|
-|status|int64|The status code if download fails|
-|lb_name|string|The name of the leaderboard|
-|num_entries|real|The number of returned entries|
-|entries|string|A json formatted string with all the downloaded entries (see  [LeaderboardEntry](#LeaderboardEntry) for details)|
+|post_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_upload"`|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (i.e.: the new score was better or `forceUpdate` was set to `true`). Note that if you score was not updated neither will be the data buffer.|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
+
+<br>
+
+**Example:**
+
+In this example, we first upload a score and then parse the `async_load` map returned if successful. The code below shows a typical example for uploading, with a buffer being created to hold a string telling us which level the score was uploaded from:
+
+```gml
+if (hp <= 0)
+{
+    var _buff = buffer_create(256, buffer_fixed, 1 );
+    buffer_write(_buff, buffer_string, "Uploaded on level " + string(global.Level));
+    upload_ID = steam_upload_score_buffer_ext("Game Scores", score, _buff, true);
+
+    if (!upload_ID)
+    {
+        alarm[0] = game_get_speed(gamespeed_fps);
+    }
+
+    buffer_delete(_buff);
+}
+
+```
+Note that we have set an alarm if the call fails. This would be used to try the upload again at a later time and you can add extra code there to retry the upload or to save the score to a text file should it continue to fail, etc. Also note that we immediately delete the buffer, since it is no longer required for the function. We now add the following into the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) for the instance controlling the scores:
+
+```gml
+var _type = ds_map_find_value(async_load, "event_type");
+if (_type == "leaderboard_upload")
+{
+    var _lb_ID = ds_map_find_value(async_load, "post_id");
+    if _lb_ID == upload_ID
+    {
+        var _lb_name = ds_map_find_value(async_load, "lb_name");
+        var _lb_done = ds_map_find_value(async_load, "success");
+        var _lb_score = ds_map_find_value(async_load, "score");
+        var _lb_updated = ds_map_find_value(async_load, "updated");
+        show_debug_message("leaderboard post ID:" + string(_lb_ID) + " to lb:" + string(_lb_name) + " with score:" + string(_lb_score) + " updated=" + string(_lb_updated));
+        if (_lb_done)
+        {
+            show_debug_message("- Succeeded");
+        }
+        else
+        {
+            show_debug_message("- Failed");
+        }
+    }
+}
+```
+In the example we are simply outputting the return values to the compiler window as debug messages, but you can use this event to deal with the information in any way you choose.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_download_scores
+
+This function is used to retrieve a sequential range of leaderboard entries by leaderboard ranking. The `start_idx` and `end_idx` parameters control the requested range of ranks, for example, you can display the top 10 on a leaderboard for your game by setting the start value to 1 and the end value to 10. The leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](leaderboards#steam_create_leaderboard).
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+
+> **:information_source: NOTE**
+>
+>  If the function call fails for any reason it will return -1 and the async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_download_scores(lb_name, start_idx, end_idx)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are downloading the scores from|
+|start_idx|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The start position within the leaderboard|
+|end_idx|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The end position within the leaderboard|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_download"`|
+|status|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code if download fails|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|entries|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
+
+<br>
+
+**Example:**
+
+In this extended example we will request the top ten ranking for the given leaderboard and parse its results in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). To start with we need to request the scores with the following code:
+
+```gml
+score_get = steam_download_scores("Game Scores", 1, 10);
+```
+This will send off a request to the Steam Server for the scores from the leaderboard "Game Scores", storing the async id of the request in the variable "score_get". this will then be handled in the Steam Async Event in the following way:
+
+```gml
+var _async_id = ds_map_find_value(async_load, "id");
+if _async_id == score_get
+{
+    var _entries = ds_map_find_value(async_load, "entries");
+    var _map = json_decode(_entries);
+    if ds_map_exists(_map, "default")
+    {
+        ds_map_destroy(_map);
+        exit;
+    }
+    else
+    {
+        var _list = ds_map_find_value(_map, "entries");
+        var _len = ds_list_size(_list);
+        var _entry;
+        for(var i = 0; i < _len; i++;)
+        {
+            _entry = ds_list_find_value(_list, i );
+            steam_name[i] = ds_map_find_value(_entry, "name");
+            steam_score[i] = ds_map_find_value(_entry, "score");
+            steam_rank[i] = ds_map_find_value(_entry, "rank");
+            steam_data[i] = ds_map_find_value(_entry, "data");
+        }
+    }
+    ds_map_destroy(map);
+}
+```
+What we do here is first check the "id" key of the special [async_load](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map. If this value is the same as the value of the original call-back function (stored in the "score_get" variable) we then continue to process the data. The first thing we do is parse the `async_load` DS map for the key "entries" which will contain a JSON formatted string containing the leaderboard data. This JSON object is then decoded (see [json_decode](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm)) as another [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm), and this new map ID is stored in the variable "map".
+This map is checked for the key "default" and if that is found then the map is destroyed and the event is exited. If no "default" key is found, the code will then parse the map to extract the necessary information about the leaderboard, by first extracting a DS list from the "entries" key of the DS map, and then looping through each entry of the list to get **another** DS map with the name, score and rank of each entry. These values are then stored to arrays.
+Once the loop has finished, the JSON [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) is destroyed (which in turn destroys all the internal maps and lists). There is no need to destroy the [async_load](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map as this is handled for you by GameMaker.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_download_scores_around_user
+
+This function is used to retrieve leaderboard entries relative to the current user's entry. The `range_start` parameter is the number of entries to retrieve **before** the current users entry, and the `range_end` parameter is the number of entries after the current user's entry, and the current user's entry is **always** included in the results. For example, if the current user is number 5 on a given leaderboard, then setting the start range to -2 and the end range to 2 will return 5 entries: 3 through 7. If there are not enough entries in the leaderboard before or after the user's entry, Steam will adjust the range start and end points trying to maintained the range size. For example, if the user is #1 on the leaderboard, start is set to -2, and end is set to 2, Steam will return the first 5 entries in the leaderboard.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+
+> **:information_source: NOTE**
+>
+>  If the function call fails for any reason it will return -1 and the async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_download_scores_around_user(lb_name, range_start, range_end)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are downloading the scores from|
+|range_start|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The start position within the leaderboard|
+|range_end|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The end position within the leaderboard|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_download"`|
+|status|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code if download fails|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|entries|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
+
+```gml
+request_id = steam_download_scores_around_user("Game Scores", -4, 5);
+```
+This will send off a request to the Steam Server for a range of 10 scores from the leaderboard `"Game Scores"`, centered on the player and will store the async ID of the request in the variable `request_id`. This will then be handled in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), as shown in the example for [steam_download_scores](leaderboards#steam_download_scores).
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_download_friends_scores
+
+With this function you can retrieve *only* the scores on the leaderboard that belong to those people that are marked as "friends" in the Steam client. So, if your leaderboard has 200 entries, and 50 of them are your friends, this function will retrieve only those 50 results. The leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](leaderboards#steam_create_leaderboard).
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+
+> **:information_source: NOTE**
+>
+>  If the function call fails for any reason it will return -1 and the async event will not be triggered.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_download_friends_scores(lb_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that you are downloading the scores from|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_download"`|
+|status|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code if download fails|
+|lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
+|num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
+|entries|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
 
 <br>
 
@@ -798,82 +708,75 @@ Asynchronous Steam Event
 ```gml
 request_id = steam_download_friends_scores("Game Scores");
 ```
-  This will send off a request to the Steam Server for the users friends scores from the given leaderboard and will store the async id of the request in the variable `request_id`. This will then be handled in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), as shown in the Extended Example for [steam_download_scores](#steam_download_scores).
+This will send off a request to the Steam Server for the users friends scores from the given leaderboard and will store the async id of the request in the variable `request_id`. This will then be handled in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), as shown in the example for [steam_download_scores](leaderboards#steam_download_scores).
 
-  <!-- KEYWORDS
-steam_download_friends_scores
--->
-  <!-- TAGS
-steam_download_friends_scores
--->
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# LeaderboardEntry
-
-  A leaderboard entry is represented by a json formatted string that can be returned by the async callback event of the following functions:
-
-* [steam_download_scores](#steam_download_scores)
-* [steam_download_scores_around_user](#steam_download_scores_around_user)
-* [steam_download_friends_scores](#steam_download_friends_scores)
-
-  This string can be decoded into a [DS map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) (see [json_decode](https://manual-en.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm), needs to be destroyed afterwards) or into a [struct](https://manual-en.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) (see [json_parse](https://manual-en.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm), recommended) and will provide the following members.
-
-|Key|Type|Description|
-|----|----|----|
-|rank|real|The rank of the entry on the specified leaderboard|
-|data|string|The base64 encoded string with the data provided when uploading scores using the [steam_upload_score_buffer](#steam_upload_score_buffer) or <br> [steam_upload_score_buffer_ext](#steam_upload_score_buffer_ext) functions :eight_pointed_black_star: OPTIONAL|
-|score|real|The score attributed to this entry|
-|name|string|The display name of the player for this entry|
-|userID|int64|The unique user id of the player for this entry|
-
-> **:information_source: NOTE**
->
-> If [steam_upload_score_buffer](#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `&quot;data&quot;` key so you can retrieve the data of the uploaded buffer (see the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) extended code example for further details). This data will be base64 encoded and so you will need to use the function [buffer_base64_decode](https://manual-en.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # LeaderboardDisplayType
 
-  These constants specify the display type of a leaderboard and should be used with the function [steam_create_leaderboard](#steam_create_leaderboard).
+These constants specify the display type of a leaderboard.
 
-|Leaderboard Display Type Constant|Description|
+These constants are referenced by the following functions:
+
+* [steam_create_leaderboard](leaderboards#steam_create_leaderboard)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`lb_disp_none`|Show the leaderboard "as is".|
 |`lb_disp_numeric`|Show the leaderboard as a numeric display.|
 |`lb_disp_time_sec`|Show the leaderboard values as times, with the base value being seconds.|
 |`lb_disp_time_ms`|Show the leaderboard values as times, with the base value being milliseconds|
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # LeaderboardSortOrder
 
-  These constants specify the sort order of a leaderboard and should be used with the function [steam_create_leaderboard](#steam_create_leaderboard).
+These constants specify the sort order of a leaderboard.
 
-|Leaderboard Sort Order Constant|Description|
+These constants are referenced by the following functions:
+
+* [steam_create_leaderboard](leaderboards#steam_create_leaderboard)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`lb_sort_none`|No sorting. The information will be displayed "as is".|
 |`lb_sort_ascending`|Sort the leaderboard in ascending order.|
 |`lb_sort_descending`|Sort the leaderboard in descending order.|
 
-
-<br><br>
+<br>
 
 ---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# LeaderboardEntry
+
+A leaderboard entry is represented by a JSON formatted string that can be returned by the async callback event of a couple of functions.
+
+This string can be decoded into a [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) (see [json_decode](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm), needs to be destroyed afterwards) or into a [Struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) (see [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm), recommended) and will provide the following members.
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|rank|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The rank of the entry on the specified leaderboard|
+|data|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The base64 encoded string with the data provided when uploading scores using the [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) functions :eight_pointed_black_star: OPTIONAL|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score attributed to this entry|
+|name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player for this entry|
+|userID|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user id of the player for this entry<br><br>[[NOTE: If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) extended code example for further details). This data will be base64 encoded and so you will need to use the function [buffer_base64_decode](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
+
+<br>

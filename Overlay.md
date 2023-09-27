@@ -1,68 +1,52 @@
 <a id="top"></a>
-<a id="top"></a>
-<!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+# **Overlay**
 
-# Overlay
-
-  The Steam Overlay is the visual display that can be brought up to display the Steam interface to the user. This is normally done by the user themselves using a combination of keys, but you also have the possibility of doing it from within your game, so that you can map a button or an event to show the overlay.
+The Steam Overlay is the visual display that can be brought up to display the Steam interface to the user. This is normally done by the user themselves using a combination of keys, but you also have the possibility of doing it from within your game, so that you can map a button or an event to show the overlay.
 
 ## Functions
 
-  The extension provides you with the following functions:
+The extension provides you with the following functions:
 
-* [steam_is_overlay_enabled](#steam_is_overlay_enabled)
-* [steam_is_overlay_activated](#steam_is_overlay_activated)
-* [steam_activate_overlay](#steam_activate_overlay)
-* [steam_activate_overlay_browser](#steam_activate_overlay_browser)
-* [steam_activate_overlay_store](#steam_activate_overlay_store)
-* [steam_activate_overlay_user](#steam_activate_overlay_user)
-* [steam_set_overlay_notification_inset](#steam_set_overlay_notification_inset)
-* [steam_set_overlay_notification_position](#steam_set_overlay_notification_position)
+* [steam_is_overlay_enabled](overlay#steam_is_overlay_enabled)
+* [steam_is_overlay_activated](overlay#steam_is_overlay_activated)
+* [steam_activate_overlay](overlay#steam_activate_overlay)
+* [steam_activate_overlay_browser](overlay#steam_activate_overlay_browser)
+* [steam_activate_overlay_store](overlay#steam_activate_overlay_store)
+* [steam_activate_overlay_user](overlay#steam_activate_overlay_user)
+* [steam_set_overlay_notification_inset](overlay#steam_set_overlay_notification_inset)
+* [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position)
 
 ## Constants
 
-  This section also provides the following constants to use with the functions:
+This section also provides the following constants to use with the functions:
 
-* [OverlayType](#OverlayType)
-* [OverlayNotificationPosition](#OverlayNotificationPosition)
+* [OverlayType](overlay#overlaytype)
+* [OverlayNotificationPosition](overlay#overlaynotificationposition)
 
-  <!-- KEYWORDS
-Steam Overlay
--->
-  <!-- TAGS
-overlay_functions
--->
-
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_is_overlay_enabled
 
-  When using the Steam API, this function can be called to check that the Steam client API has the overlay functionality enabled.
+When using the Steam API, this function can be called to check if the Steam client API has the overlay functionality enabled.
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_is_overlay_enabled();
-```
+> ```gml
+> steam_is_overlay_enabled()
+> ```
 
 <br>
 
 **Returns:**
 
-```gml
-Bool
-```
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -78,42 +62,33 @@ if steam_initialised()
     }
 }
 ```
-  The above code will set a global variable to `true` if the Steam client API is correctly initialized, along with the Steam statistics and overlay functionality, or it will set the variable to `false` otherwise.
+The above code will set a global variable to `true` if the Steam client API is correctly initialized, along with the Steam statistics and overlay functionality, or it will set the variable to `false` otherwise.
 
-  <!-- KEYWORDS
-steam_is_overlay_enabled
--->
-  <!-- TAGS
-steam_is_overlay_enabled
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_is_overlay_activated
 
-  This function can be used to find out if the user has the Steam Overlay active or not. If the overlay is active and visible to the user the function will return `true`, and if it is not, then it will return `false`. An example of what this function can be used for would be for polling the Steam API for the overlay so that you can pause your game while the overlay is being shown.
+This function can be used to find out if the user has the Steam Overlay active or not. If the overlay is active and visible to the user the function will return `true`, and if it is not, then it will return `false`. An example of what this function can be used for would be for polling the Steam API for the overlay so that you can pause your game while the overlay is being shown.
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_is_overlay_activated();
-```
+> ```gml
+> steam_is_overlay_activated()
+> ```
 
 <br>
 
 **Returns:**
 
-```gml
-Bool
-```
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -125,54 +100,45 @@ if steam_is_overlay_activated()
     global.Pause = true;
 }
 ```
-  The above code will check to see if the Steam overlay is active and if it is it will set the global variable &quot;Pause&quot; to true.
+The above code will check to see if the Steam overlay is active and if it is it will set the global variable "Pause" to `true`.
 
-  <!-- KEYWORDS
-steam_is_overlay_enabled
--->
-  <!-- TAGS
-steam_is_overlay_enabled
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_activate_overlay
 
-  The Steam overlay is a piece of the Steam user interface that can be activated over the top of almost any game launched through Steam. It lets the user access their friends list, web browser, chat, and in-game DLC purchasing. The default key for a user to access the overlay while in a game is SHIFT + TAB, but you can also bring up any page of the overlay using this function. It takes one of six constants that are listed below:
+The Steam overlay is a piece of the Steam user interface that can be activated over the top of almost any game launched through Steam. It lets the user access their friends list, web browser, chat, and in-game DLC purchasing. The default key for a user to access the overlay while in a game is SHIFT + TAB, but you can also bring up any page of the overlay using this function. It takes one of six constants that are listed below:
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_activate_overlay(overlay_type);
-```
+> ```gml
+> steam_activate_overlay(overlay_type)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|overlay_type|constant.OverlayType|The page index of the Steam API UI to show (see [OverlayType](#OverlayType) constants).|
+|overlay_type|[OverlayType](overlay#overlaytype)|The page index of the Steam API UI to show|
 
 <br>
 
 **Returns:**
 
-```gml
-Undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-var key = keyboard_lastkey;
-switch (key)
+var _key = keyboard_lastkey;
+switch (_key)
 {
     case vk_f1: steam_activate_overlay(ov_friends); break;
     case vk_f2: steam_activate_overlay(ov_community); break;
@@ -182,103 +148,67 @@ switch (key)
     case vk_f6: steam_activate_overlay(ov_achievements); break;
 }
 ```
-  The above code polls the last keyboard key pressed and if it is any of the function keys from 1 to 6 it will open the corresponding page of the Steam overlay.
+The above code polls the last keyboard key pressed. If it is any of the function keys from 1 to 6 it will open the corresponding page of the Steam overlay.
 
-  <!-- KEYWORDS
-steam_activate_overlay
-ov_friends
-ov_community
-ov_players
-ov_settings
-ov_gamegroup
-ov_achievements
--->
-  <!-- TAGS
-steam_activate_overlay
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_activate_overlay_browser
 
-  With this function you can open the Steam game overlay to its web browser and then have it load the specified URL. you need to use the full URL as a string for this to resolve correctly, for example: `&quot;http://www.steamgames.com/&quot;`.
+With this function you can open the Steam game overlay to its web browser and then have it load the specified URL. You need to use the full URL as a string for this to resolve correctly, for example: `"http://www.steamgames.com/"`.
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_activate_overlay_browser(url);
-```
+> ```gml
+> steam_activate_overlay_browser(url)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|url|string|The (full) URL for the overlay to open.|
+|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.<br><br>```gml<br>if keyboard_check_pressed(vk_f1)<br>{<br>    steam_activate_overlay_browser("http://www.steamgames.com/");<br>}<br>```<br>The above code polls the keyboard for the F1 key. If it was pressed then Steam overlay will be opened and resolve to the given URL.|
 
 <br>
 
 **Returns:**
 
-```gml
-Undefined
-```
+> N/A
 
 <br>
 
-**Example:**
-
-```gml
-if keyboard_check_pressed(vk_f1)
-{
-    steam_activate_overlay_browser("http://www.steamgames.com/");
-}
-```
-  The above code polls the keyboard for the F1 key and if it is then Steam overlay will be opened and resolve to the given URL.
-
-  <!-- KEYWORDS
-steam_activate_overlay_browser
--->
-  <!-- TAGS
-steam_activate_overlay_browser
--->
-
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_activate_overlay_store
 
-  With this function you can open the Steam overlay on the store page for a game so that users can buy or download DLC (for example). You need to supply the unique App ID for the game or DLC which you would get from the Steam dashboard when you set it up.
+With this function you can open the Steam overlay on the store page for a game so that users can buy or download DLC (for example). You need to supply the unique App ID for the game or DLC which you would get from the Steam dashboard when you set it up.
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_activate_overlay_store(app_id);
-```
+> ```gml
+> steam_activate_overlay_store(app_id)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|app_id|integer|The unique App ID for your game.|
+|app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game.|
 
 <br>
 
 **Returns:**
 
-```gml
-Undefined
-```
+> N/A
 
 <br>
 
@@ -290,41 +220,20 @@ if keyboard_check_pressed(vk_f1)
     steam_activate_overlay_store(global.DLC_id);
 }
 ```
-  The above code polls the keyboard for the F1 key and if it is then Steam overlay will be opened on the page for the game content using the app ID stored in the global variable.
-
-  <!-- KEYWORDS
-steam_activate_overlay_store
--->
-  <!-- TAGS
-steam_activate_overlay_store
--->
-
-
-<br><br>
-
----
-  <!--<div class="body-scroll" style="top: 150px;">-->
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# steam_activate_overlay_user
-
-  This function will open the Steam overlay to one of the chosen dialogues relating to the user ID given.
-  Note that Steam IDs can be large numbers and so you may need to cast your ID value as an [int64()](E:\Source\YoYoExtensionDocumentation\YoYoExtensionDocumentation_RoboHelp\contents\Variable_Functions\int64.htm) before supplying it to the function.
+The above code polls the keyboard for the F1 key and if it is then Steam overlay will be opened on the page for the game content using the app ID stored in the global variable.
 
 <br>
 
-**Syntax:**
+<br>
 
-```gml
-steam_activate_overlay_user(dialog_name, steamid);
-```
+---
 
-|Argument|Type|Description|
-|----|----|----|
-|dialog_name|string|The dialogue to open the overlay on (see below).|
-|steamid|int64|The Steam user ID or group ID to use.|
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_activate_overlay_user
+
+This function will open the Steam overlay to one of the chosen dialogues relating to the user ID given.
+Note that Steam IDs can be large numbers and so you may need to cast your ID value as an [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) before supplying it to the function.
 
 |Dialog Names|Description|
 |----|----|
@@ -333,66 +242,67 @@ steam_activate_overlay_user(dialog_name, steamid);
 
 <br>
 
+**Syntax:**
+
+> ```gml
+> steam_activate_overlay_user(dialog_name, steamid)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|dialog_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dialogue to open the overlay on (see below).|
+|steamid|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID or group ID to use.|
+
+<br>
+
 **Returns:**
 
-```gml
-Undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-var key = keyboard_lastkey;
-switch (key)
+var _key = keyboard_lastkey;
+switch (_key)
 {
     case vk_f1: steam_activate_overlay_user("steamid", global.GameGroupID); break;
     case vk_f2: steam_activate_overlay_user("chat", global.FriendID); break;
 }
 ```
-  The above code polls the last keyboard key pressed and if it is function key 1 or function key 2, it will open the Steam overlay to either see the Steam group stored in the global variable &quot;GamegroupID&quot;, or it will open the chat window to chat with the user stored in the global &quot;FriendID&quot; variable.
+The above code polls the last keyboard key pressed. If it is function key 1 or function key 2, it will open the Steam overlay to either see the Steam group stored in the global variable "GamegroupID", or it will open the chat window to chat with the user stored in the global "FriendID" variable.
 
-  <!-- KEYWORDS
-steam_activate_overlay_user
--->
-  <!-- TAGS
-steam_activate_overlay_user
--->
+<br>
 
-
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_set_overlay_notification_inset
 
-  Sets the inset of the overlay notification from the corner specified by [steam_set_overlay_notification_position](#steam_set_overlay_notification_position)
+This function sets the inset of the overlay notification from the corner specified by [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position).
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_set_overlay_notification_inset(hor_inset, vert_inset);
-```
+> ```gml
+> steam_set_overlay_notification_inset(hor_inset, vert_inset)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|hor_inset|real|The horizontal (left-right) distance in pixels from the corner.|
-|vert_inset|real|The vertical (up-down) distance in pixels from the corner.|
+|hor_inset|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The horizontal (left-right) distance in pixels from the corner.|
+|vert_inset|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The vertical (up-down) distance in pixels from the corner.|
 
 <br>
 
 **Returns:**
 
-```gml
-Bool
-```
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -401,46 +311,37 @@ Bool
 ```gml
 steam_set_overlay_notification_inset(10, 10);
 ```
-  The code above will inset the over lay 10px on the horizontal axis and 10px in the vertical axis.
+The code above will inset the overlay 10px on the horizontal axis and 10px on the vertical axis.
 
-  <!-- KEYWORDS
-steam_stats_ready
--->
-  <!-- TAGS
-steam_stats_ready
--->
+<br>
 
-<br><br>
+<br>
 
 ---
-  <!--<div class="body-scroll" style="top: 150px;">-->
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_set_overlay_notification_position
 
-  Changes the corner in which the overlay notifications will appear.
+This function changes the corner in which the overlay notifications will appear.
 
 <br>
 
 **Syntax:**
 
-```gml
-steam_set_overlay_notification_position(position);
-```
+> ```gml
+> steam_set_overlay_notification_position(position)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|position|[OverlayNotificationPosition](#OverlayNotificationPosition)|A constant that indicates the position where the notification overlay should render|
+|position|[OverlayNotificationPosition](overlay#overlaynotificationposition)|A constant that indicates the position where the notification overlay should render|
 
 <br>
 
 **Returns:**
 
-```gml
-Undefined
-```
+> N/A
 
 <br>
 
@@ -449,27 +350,27 @@ Undefined
 ```gml
 steam_set_overlay_notification_position(steam_overlay_notification_position_bottom_right);
 ```
-  The above code will change the notification position to the bottom right corner.
+The above code will change the notification position to the bottom right corner.
 
-  <!-- KEYWORDS
-steam_stats_ready
--->
-  <!-- TAGS
-steam_stats_ready
--->
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # OverlayType
 
-  These constants specify the type of overlay to be activated when using the function [steam_activate_overlay](#steam_activate_overlay).
+These constants specify the type of overlay to be activated.
 
-|Overlay Type Constant|Description|
+These constants are referenced by the following functions:
+
+* [steam_activate_overlay](overlay#steam_activate_overlay)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`ov_friends`|The friends page for the current user|
 |`ov_community`|The community page for your game|
@@ -478,26 +379,27 @@ steam_stats_ready
 |`ov_gamegroup`|Opens the Steam Community web browser to the official game group for this game|
 |`ov_achievements`|The achievements page for your game|
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
 # OverlayNotificationPosition
 
-  These constants specify the position of the notification overlay onscreen an should be used with the function [steam_set_overlay_notification_position](#steam_set_overlay_notification_position).
+These constants specify the position of the notification overlay onscreen.
 
-|Overlay Notification Position Constant|Description|
+These constants are referenced by the following functions:
+
+* [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`steam_overlay_notification_position_top_left`|Point to the top left position|
 |`steam_overlay_notification_position_top_right`|Point to the top right position|
 |`steam_overlay_notification_position_bottom_left`|Point to the bottom left position|
 |`steam_overlay_notification_position_bottom_right`|Point to the bottom right position|
 
-
-<br><br>
-
----
+<br>
