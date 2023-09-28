@@ -2379,9 +2379,9 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`steam_input_glyph_size_small`||
-|`steam_input_glyph_size_medium`||
-|`steam_input_glyph_size_large`||
+|`steam_input_glyph_size_small`|Small glyph|
+|`steam_input_glyph_size_medium`|Medium glyph|
+|`steam_input_glyph_size_large`|Large glyph|
 
 <br>
 
@@ -2423,8 +2423,8 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`steam_input_steam_controller_pad_left`||
-|`steam_input_steam_controller_pad_right`||
+|`steam_input_steam_controller_pad_left`|Left controller pad|
+|`steam_input_steam_controller_pad_right`|Right controller pad|
 
 <br>
 

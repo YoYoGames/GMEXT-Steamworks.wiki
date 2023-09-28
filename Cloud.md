@@ -212,7 +212,7 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 # steam_file_exists
 
-With this function you can check to see if a file from the Steam Cloud exists or not, with a return value of true if it exists, or false otherwise.
+With this function you can check to see if a file from the Steam Cloud exists or not, with a return value of `true` if it exists, or `false` otherwise.
 
 <br>
 
@@ -335,7 +335,7 @@ The above code will check to see if a file has been stored to the Steam Cloud, a
 
 # steam_file_write
 
-You can use this function to write data to a file, which will then be synchronized with the Steam Cloud when the user exits the game. if the file does not exist, this function will create it for you, and if it does already exists, it will overwrite any data that is already stored within the file with the new data string. The function will return a value of 0 if it fails for whatever reason and a value greater than 0 if it succeeds.
+You can use this function to write data to a file, which will then be synchronized with the Steam Cloud when the user exits the game. if the file does not exist, this function will create it for you, and if it does already exist, it will overwrite any data that is already stored within the file with the new data string. The function will return a value of 0 if it fails for whatever reason and a value greater than 0 if it succeeds.
 
 <br>
 

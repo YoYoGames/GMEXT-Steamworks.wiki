@@ -156,7 +156,7 @@ This function operates asynchronously, which means that it does not immediately 
 |mode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_gamepad_text_input_mode_` constant.|
 |lines_mode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_gamepad_text_input_line_mode_` constant.|
 |description|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the window.|
-|chars_max|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum amount of characters the player can enter.|
+|chars_max|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum nupber of characters the player can enter.|
 |existing_text|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Some existing text to put into the text field or an empty string.|
 
 <br>
@@ -331,7 +331,7 @@ The above code will print a message to debug output if the game is running on th
 
 # steam_utils_is_steam_in_big_picture_mode
 
-This function returns if Steam is running in [Big Picture mode](https://help.steampowered.com/en/faqs/view/3725-76D3-3F31-FB63)
+This function returns if Steam is running in [Big Picture mode](https://help.steampowered.com/en/faqs/view/3725-76D3-3F31-FB63).
 
 <br>
 
@@ -367,7 +367,7 @@ if (steam_utils_is_steam_in_big_picture_mode()) {
 
 # steam_utils_set_game_launcher_mode
 
-This function can be used to set your game to "launcher mode" if your launcher is written with GameMaker
+This function can be used to set your game to "launcher mode" if your launcher is written with GameMaker.
 
 <br>
 

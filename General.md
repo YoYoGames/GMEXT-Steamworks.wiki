@@ -115,7 +115,7 @@ The above code will set a global variable to `true` if the Steam client API is c
 
 # steam_get_app_id
 
-This function is used retrieve the unique app ID that Steam assigns for your game, which is required for using some of the User Generated Content functions.
+This function is used retrieve the unique app ID that Steam assigns to your game, which is required for using some of the [UGC](UGC) functions.
 
 <br>
 
@@ -419,7 +419,7 @@ This function operates asynchronously, which means that it does not immediately 
 |event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ticket_response"`|
 |result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult) code|
 |success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether `result` is equal to the value `k_EResultOK`|
-|auth_ticket_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the handle of the auth ticket, can be passed to `steam_user_cancel_auth_ticket`|
+|auth_ticket_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the auth ticket, can be passed to `steam_user_cancel_auth_ticket`|
 
 <br>
 
@@ -543,7 +543,7 @@ The above code will check to see if the user is subscribed and shows a debug mes
 
 # steam_set_warning_message_hook
 
-This function sets a warning message hook to receive SteamAPI warnings and info messages in the console.
+This function sets a warning message hook to receive Steam API warnings and info messages in the console.
 
 <br>
 

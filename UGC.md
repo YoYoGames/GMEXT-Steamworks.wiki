@@ -7,7 +7,7 @@ This section is for those users that have been given access to the Steam API for
 * [steam_is_screenshot_requested](UGC#steam_is_screenshot_requested)
 * [steam_send_screenshot](UGC#steam_send_screenshot)
 
-Before using any of the built in functions for the Steam UGC (**U**ser **G**enerated **C**ontent) API you need to have set up your game correctly from the Steam dashboard and you should have read through the required documentation found here:
+Before using any of the built-in functions for the Steam UGC (**U**ser **G**enerated **C**ontent) API you need to have set up your game correctly from the Steam dashboard and you should have read through the required documentation found here:
 
 * [Sharing User-Generated Content](https://partner.steamgames.com/documentation/ugc#Tech)
 
@@ -19,7 +19,7 @@ All subscribed UGC items will be downloaded by the Steam client automatically, a
 
 > **:warning: WARNING**
 >
->  IMPORTANT Steam UGC IDs can be huge numbers This means that sometimes you may need to store these as a string rather than try and store them as a real value, especially if working with buffers or trying to write the value to a text file (since this will convert it to a simplified standard format like "6.6624e+003" which will cause issues being read back).
+>  IMPORTANT Steam UGC IDs can be huge numbers. This means that sometimes you may need to store these as a string rather than try and store them as a real value, especially if working with buffers or trying to write the value to a text file (since this will convert it to a simplified standard format like "6.6624e+003" which will cause issues being read back).
 
 The normal workflow for getting UGC into your game would be as follows:
 
@@ -243,7 +243,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
 |event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_create_item"`|
-|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the[Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
 |legal_agreement_required|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` (see the [Steam docs](https://partner.steamgames.com/documentation/ugc#Legal) for more details)|
 |published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) function).|
 
@@ -1383,12 +1383,12 @@ The function will return `true` if the query filter was correctly set, or `false
 **Example:**
 
 ```gml
-var query_handle = steam_ugc_create_query_all(ugc_query_RankedByVote, ugc_match_Items, 1);
-steam_ugc_query_set_match_any_tag(query_handle, false);
-steam_ugc_query_add_excluded_tag(query_handle, "walking simulator");
-steam_ugc_query_set_return_long_description(query_handle, true);
-steam_ugc_query_set_allow_cached_response(query_handle, true);
-query_ID = steam_ugc_send_query(query_handle);
+var _query_handle = steam_ugc_create_query_all(ugc_query_RankedByVote, ugc_match_Items, 1);
+steam_ugc_query_set_match_any_tag(_query_handle, false);
+steam_ugc_query_add_excluded_tag(_query_handle, "walking simulator");
+steam_ugc_query_set_return_long_description(_query_handle, true);
+steam_ugc_query_set_allow_cached_response(_query_handle, true);
+query_ID = steam_ugc_send_query(_query_handle);
 ```
 The above code creates a query request and stores its handle in a local variable for future use in the rest of the functions which further define the query request before sending the query.
 
@@ -1973,22 +1973,24 @@ These constants specify the type of published UGC list to obtain.
 >
 >  See [Steam UGC Docs](https://partner.steamgames.com/doc/api/ISteamUGC#EUserUGCList) for more details.
 
-ugc_list_Published List of files the user has published
-ugc_list_VotedOn List of files the user has voted on. Includes both VotedUp and VotedDown
-ugc_list_VotedUp List of files the user has voted up (restricted to the current user only)
-ugc_list_VotedDown List of files the user has voted down (restricted to the current user only)
-ugc_list_WillVoteLater :warning: DEPRECATED
-ugc_list_Favorited List of files the user has favorited
-ugc_list_Subscribed List of files the user has subscribed to (restricted to the current user only)
-ugc_list_UsedOrPlayed List of files the user has spent time in game with
-ugc_list_Followed List of files the user is following updates for
-
 These constants are referenced by the following functions:
 
 * [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)
 * [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex)
 
 <br>
+
+|Member|Description|
+|----|----|
+|`ugc_list_Published`|List of files the user has published|
+|`ugc_list_VotedOn`|List of files the user has voted on. Includes both VotedUp and VotedDown|
+|`ugc_list_VotedUp`|List of files the user has voted up (restricted to the current user only)|
+|`ugc_list_VotedDown`|List of files the user has voted down (restricted to the current user only)|
+|`ugc_list_WillVoteLater`|:warning: DEPRECATED|
+|`ugc_list_Favorited`|List of files the user has favorited|
+|`ugc_list_Subscribed`|List of files the user has subscribed to (restricted to the current user only)|
+|`ugc_list_UsedOrPlayed`|List of files the user has spent time in game with|
+|`ugc_list_Followed`|List of files the user is following updates for|
 
 <br>
 

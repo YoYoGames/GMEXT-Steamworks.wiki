@@ -99,7 +99,7 @@ This event is triggered when a local file changes. You can use the functions [st
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[Any](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm#variable)|The string value `"remote_storage_local_file_change"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"remote_storage_local_file_change"`|
 
 <br>
 

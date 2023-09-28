@@ -140,7 +140,7 @@ This function operates asynchronously, which means that it does not immediately 
 |lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 |num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
 |success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
-|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (ie: the new score was better)|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (i.e.: the new score was better)|
 |score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
 
 <br>
@@ -238,7 +238,7 @@ This function operates asynchronously, which means that it does not immediately 
 |lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 |num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
 |success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
-|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (ie: the new score was better or `forceUpdate` was set to `true`)|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (i.e.: the new score was better or `forceUpdate` was set to `true`)|
 |score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
 
 <br>
@@ -336,7 +336,7 @@ This function operates asynchronously, which means that it does not immediately 
 |lb_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 |num_entries|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
 |success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
-|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (ie: the new score was better). Note that if you score was not updated neither will be the data buffer.|
+|updated|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the leaderboard was updated (i.e.: the new score was better). Note that if you score was not updated neither will the data buffer.|
 |score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was posted to the leaderboard|
 
 <br>
@@ -600,7 +600,7 @@ Once the loop has finished, the JSON [DS Map](https://manual.yoyogames.com/GameM
 
 # steam_download_scores_around_user
 
-This function is used to retrieve leaderboard entries relative to the current user's entry. The `range_start` parameter is the number of entries to retrieve **before** the current users entry, and the `range_end` parameter is the number of entries after the current user's entry, and the current user's entry is **always** included in the results. For example, if the current user is number 5 on a given leaderboard, then setting the start range to -2 and the end range to 2 will return 5 entries: 3 through 7. If there are not enough entries in the leaderboard before or after the user's entry, Steam will adjust the range start and end points trying to maintained the range size. For example, if the user is #1 on the leaderboard, start is set to -2, and end is set to 2, Steam will return the first 5 entries in the leaderboard.
+This function is used to retrieve leaderboard entries relative to the current user's entry. The `range_start` parameter is the number of entries to retrieve **before** the current user's entry, and the `range_end` parameter is the number of entries after the current user's entry, and the current user's entry is **always** included in the results. For example, if the current user is number 5 on a given leaderboard, then setting the start range to -2 and the end range to 2 will return 5 entries: 3 through 7. If there are not enough entries in the leaderboard before or after the user's entry, Steam will adjust the range start and end points trying to maintained the range size. For example, if the user is #1 on the leaderboard, start is set to -2, and end is set to 2, Steam will return the first 5 entries in the leaderboard.
 This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:information_source: NOTE**
@@ -708,7 +708,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 request_id = steam_download_friends_scores("Game Scores");
 ```
-This will send off a request to the Steam Server for the users friends scores from the given leaderboard and will store the async id of the request in the variable `request_id`. This will then be handled in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), as shown in the example for [steam_download_scores](leaderboards#steam_download_scores).
+This will send off a request to the Steam Server for the users friends scores from the given leaderboard and will store the async ID of the request in the variable `request_id`. This will then be handled in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), as shown in the example for [steam_download_scores](leaderboards#steam_download_scores).
 
 <br>
 
@@ -777,6 +777,6 @@ This string can be decoded into a [DS Map](https://manual.yoyogames.com/GameMake
 |data|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The base64 encoded string with the data provided when uploading scores using the [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) functions :eight_pointed_black_star: OPTIONAL|
 |score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score attributed to this entry|
 |name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player for this entry|
-|userID|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user id of the player for this entry<br><br>[[NOTE: If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) extended code example for further details). This data will be base64 encoded and so you will need to use the function [buffer_base64_decode](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
+|userID|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user ID of the player for this entry<br><br>> **:information_source: NOTE**<br>><br>>  If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) extended code example for further details). This data will be base64 encoded and so you will need to use the function [buffer_base64_decode](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
 
 <br>

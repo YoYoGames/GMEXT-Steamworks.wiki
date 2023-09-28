@@ -62,7 +62,7 @@ if steam_initialised()
     }
 }
 ```
-The above code will set a global variable to `true` if the Steam client API is correctly initialized, along with the Steam statistics and overlay functionality, or it will set the variable to `false` otherwise.
+The above code will set a global variable to `true` if the Steam client API is correctly initialised, along with the Steam statistics and overlay functionality, or it will set the variable to `false` otherwise.
 
 <br>
 
@@ -112,7 +112,7 @@ The above code will check to see if the Steam overlay is active and if it is it 
 
 # steam_activate_overlay
 
-The Steam overlay is a piece of the Steam user interface that can be activated over the top of almost any game launched through Steam. It lets the user access their friends list, web browser, chat, and in-game DLC purchasing. The default key for a user to access the overlay while in a game is SHIFT + TAB, but you can also bring up any page of the overlay using this function. It takes one of six constants that are listed below:
+The Steam overlay is a piece of the Steam user interface that can be activated over the top of almost any game launched through Steam. It lets the user access their friends list, web browser, chat, and in-game DLC purchasing. The default key for a user to access the overlay while in a game is SHIFT + TAB, but you can also bring up any page of the overlay using this function. It takes one of the [OverlayType](overlay#overlaytype) constants.
 
 <br>
 
@@ -172,13 +172,25 @@ With this function you can open the Steam game overlay to its web browser and th
 
 |Argument|Type|Description|
 |----|----|----|
-|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.<br><br>```gml<br>if keyboard_check_pressed(vk_f1)<br>{<br>    steam_activate_overlay_browser("http://www.steamgames.com/");<br>}<br>```<br>The above code polls the keyboard for the F1 key. If it was pressed then Steam overlay will be opened and resolve to the given URL.|
+|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.|
 
 <br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+**Example:**
+
+```gml
+if keyboard_check_pressed(vk_f1)
+{
+    steam_activate_overlay_browser("http://www.steamgames.com/");
+}
+```
+The above code polls the keyboard for the F1 key. If it was pressed then Steam overlay will be opened and resolve to the given URL.
 
 <br>
 

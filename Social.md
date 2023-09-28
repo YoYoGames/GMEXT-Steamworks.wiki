@@ -70,7 +70,7 @@ This function sets a Rich Presence key/value for the current user that is automa
 ```gml
 steam_set_rich_presence("game", "MyAwesomeGame");
 steam_set_rich_presence("level", "Last");
-steam_set_rich_presence("Mood", "Happy");
+steam_set_rich_presence("mood", "Happy");
 
 steam_clear_rich_presence();
 ```
@@ -113,7 +113,7 @@ steam_set_rich_presence("Mood","Happy");
 
 steam_clear_rich_presence();
 ```
-The code sample above uses [steam_set_rich_presence](social#steam_set_rich_presence) to set a couple values for the local user rich presence and after that clears this values meaning those will no longer show.
+The code sample above uses [steam_set_rich_presence](social#steam_set_rich_presence) to set a couple values for the local user rich presence and after that clears these values meaning those will no longer show.
 
 <br>
 
@@ -200,8 +200,8 @@ for (var i = 0; i < _info_num; i++)
         // has an open lobby!
         if (_lobby_id != 0)
         {
-            var _user_id = info.friendId;
-            var _name = info.name;
+            var _user_id = _info.friendId;
+            var _name = _info.name;
             // Use steam_lobby_join_id(_lobby_id); to join the lobby when asked
         }
     }
@@ -534,9 +534,9 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`steam_user_avatar_size_small`||
-|`steam_user_avatar_size_medium`||
-|`steam_user_avatar_size_large`||
+|`steam_user_avatar_size_small`|Small avatar size|
+|`steam_user_avatar_size_medium`|Medium avatar size|
+|`steam_user_avatar_size_large`|Large avatar size|
 
 <br>
 

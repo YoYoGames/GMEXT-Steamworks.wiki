@@ -166,7 +166,7 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 **Example:**
 
 ```gml
-var price = steam_inventory_get_item_price(item);
+var _price = steam_inventory_get_item_price(item);
 ```
 The code sample above will return you the price for the specified item definition. For a more detailed example on using the function check [steam_inventory_request_prices](inventory#steam_inventory_request_prices).
 
@@ -350,7 +350,7 @@ if (async_load[? "success"])
 {
     show_debug_message("The currency being used is: " + async_load[? "currency"]);
 
-    var price = steam_inventory_get_item_price(global.swordId);
+    _var price = steam_inventory_get_item_price(global.swordId);
 }
 
 ```
@@ -396,7 +396,7 @@ The user will be prompted in the Steam Overlay to complete the purchase in their
 **Example:**
 
 ```gml
-var arrayCreate = [
+var _arrayCreate = [
               {item_def: item1, quantity: 3},
               {item_def: item2, quantity: 5},
        ];
@@ -464,7 +464,7 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-steam_inventory_add_promo_item(item)
+steam_inventory_add_promo_item(item);
 ```
 The above code will grant the user with a specific item. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
@@ -781,26 +781,25 @@ if (async_load[? "handle"] != handle) exit;
 // Early exit if handle doesn't match
 if (async_load[? "success"])
 {
-    var items = steam_inventory_result_get_items(handle);
+    var _items = steam_inventory_result_get_items(handle);
 
-    for (var i = 0; i < array_length(items); i++)
+    for (var i = 0; i < array_length(_items); i++)
     {
-        var item = items[i];
+        var _item = _items[i];
         // access item data for each entry
         //
-        // item.item_id
-        // item.item_def
-        // item.quantity
-        // item.flags
+        // _item.item_id
+        // _item.item_def
+        // _item.quantity
+        // _item.flags
     }
 }
 
 // Don't forget to clean the ununsed handle
 steam_inventory_result_destroy(handle);
 handle = undefined;
-
 ```
-The code above matches the event type and checks if the handle id matches the one that initialized the request and if so gets the items from the result using the function [steam_inventory_result_get_items](inventory#steam_inventory_result_get_items) and loops through them. In the end we also use a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
+The code above matches the event type and checks if the handle ID matches the one that initialized the request and if so gets the items from the result using the function [steam_inventory_result_get_items](inventory#steam_inventory_result_get_items) and loops through them. In the end we also use a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
 
 <br>
 
@@ -1280,10 +1279,10 @@ This function gets the items associated with an inventory result handle.
 var _array = steam_inventory_result_get_items(inv_result);
 for(var i = 0 ; i < array_length(_array) ; i++)
 {
-     var struct = _array[i];
-     var item_id = struct.item_id;
-     var item_def = struct.item_def;
-     var quantity = struct.quantity;
+     var _struct = _array[i];
+     var _item_id = _struct.item_id;
+     var _item_def = _struct.item_def;
+     var _quantity = _struct.quantity;
 }
 ```
 For a more detailed implementation sample please refer to the [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) function.
@@ -1515,7 +1514,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 # steam_inventory_set_property_bool
 
-This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the boolean given item
+This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the boolean given item.
 
 > **:eight_pointed_black_star: EXTERNAL**
 >
@@ -1577,7 +1576,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 # steam_inventory_set_property_float
 
-This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the float given item
+This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the float given item.
 
 > **:eight_pointed_black_star: EXTERNAL**
 >
