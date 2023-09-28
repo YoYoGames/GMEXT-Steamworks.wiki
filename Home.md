@@ -14,6 +14,19 @@ This section doesn't have a description, yet.
 
 There are a great number of different functions related to the Steam API. We've split them up into the following sections to make it easier to navigate:
 
+* [General](general)
+* [Overlay](overlay)
+* [Leaderboards](leaderboards)
+* [Stats and Achievements](achievements)
+* [Cloud](cloud)
+* [DLC](DLC)
+* [UGC](UGC)
+* [Social](social)
+* [Inventory](inventory)
+* [Networking](networking)
+* [Input](input)
+* [Utilities](utilities)
+
 <br>
 
 ---
