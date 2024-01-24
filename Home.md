@@ -21,11 +21,13 @@ There are a great number of different functions related to the Steam API. We've 
 * [Cloud](cloud)
 * [DLC](DLC)
 * [UGC](UGC)
+* [Lobbies and Matchmaking](lobbies)
 * [Social](social)
 * [Inventory](inventory)
 * [Networking](networking)
 * [Input](input)
 * [Utilities](utilities)
+* [Music](music)
 
 <br>
 

@@ -207,7 +207,7 @@ for (var i = 0; i < _info_num; i++)
     }
 }
 ```
-The above code will check all your friends to see if anyone of them is playing the same game as you ([steam_get_app_id](general#steam_get_app_id)) and check if they have any open lobbies. If so, we can request to join the lobby they're in using [steam_lobby_join_id](lobbies_matchmaking#steam_lobby_join_id).
+The above code will check all your friends to see if anyone of them is playing the same game as you ([steam_get_app_id](general#steam_get_app_id)) and check if they have any open lobbies. If so, we can request to join the lobby they're in using [steam_lobby_join_id](lobbies#steam_lobby_join_id).
 
 <br>
 

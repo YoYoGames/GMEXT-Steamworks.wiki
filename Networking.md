@@ -384,7 +384,7 @@ The code above check to see if a global variable (`chat_closed`) is true and if 
 
 # steam_net_set_auto_accept_p2p_sessions
 
-This function sets whether to auto-accept session requests coming from players in the same lobby. This is enabled by default for convenience. If you disable it, you'll need to handle the async event when someone uses the [steam_lobby_join_id](lobbies_matchmaking#steam_lobby_join_id) function.
+This function sets whether to auto-accept session requests coming from players in the same lobby. This is enabled by default for convenience. If you disable it, you'll need to handle the async event when someone uses the [steam_lobby_join_id](lobbies#steam_lobby_join_id) function.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 

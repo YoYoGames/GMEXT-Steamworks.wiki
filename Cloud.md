@@ -26,12 +26,14 @@ The following functions can be used to access the Steam Cloud from within GameMa
 * [steam_file_delete](cloud#steam_file_delete)
 * [steam_get_local_file_change](cloud#steam_get_local_file_change)
 * [steam_get_local_file_change_count](cloud#steam_get_local_file_change_count)
+* [steam_file_get_list](cloud#steam_file_get_list)
 
 ## Structs
 
 This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
 * [SteamLocalFileChange](cloud#steamlocalfilechange)
+* [SteamCloudFileEntry](cloud#steamcloudfileentry)
 
 ## Constants
 
@@ -595,6 +597,48 @@ This function gets the number of changes in a local file change event.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_file_get_list
+
+This function returns a list of all currently stored files in the user's cloud storage as an array, an empty array is returned on failure.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_file_get_list()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamCloudFileEntry](cloud#steamcloudfileentry)
+
+<br>
+
+**Example:**
+
+```gml
+var _i = 0;
+var files = steam_file_get_list();
+for (var i = 0, len = array_length(files); i < len; ++i)
+{
+	var file = files[i];
+	draw_text(50, 100 + _i++ * 30, file.file_name + " size is " + string(file.file_size));
+	// steam_file_delete(file.file_name); // etc...
+}
+```
+The above code will enumerate through all cloud files and draw their information on the screen.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_local_file_change
 
 These constants are referenced by the following structs:
@@ -650,5 +694,26 @@ This struct is referenced by the following functions:
 |local_file_change|[steam_local_file_change](cloud#steam_local_file_change)|The type of change that happened to the file|
 |file_path_type|[steam_local_file_path_type](cloud#steam_local_file_path_type)|The type of file path|
 |name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is either a full path or an API filename.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamCloudFileEntry
+
+This struct provides information about a file in a file list returned by the [steam_file_get_list](cloud#steam_file_get_list) function
+
+This struct is referenced by the following functions:
+
+* [steam_file_get_list](cloud#steam_file_get_list)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|file_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full name of the file|
+|file_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the file in bytes|
 
 <br>
