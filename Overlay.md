@@ -46,7 +46,7 @@ When using the Steam API, this function can be called to check if the Steam clie
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -88,7 +88,7 @@ This function can be used to find out if the user has the Steam Overlay active o
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -172,7 +172,7 @@ With this function you can open the Steam game overlay to its web browser and th
 
 |Argument|Type|Description|
 |----|----|----|
-|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.|
+|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.|
 
 <br>
 
@@ -214,7 +214,7 @@ With this function you can open the Steam overlay on the store page for a game s
 
 |Argument|Type|Description|
 |----|----|----|
-|app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game.|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game.|
 
 <br>
 
@@ -245,7 +245,7 @@ The above code polls the keyboard for the F1 key and if it is then Steam overlay
 # steam_activate_overlay_user
 
 This function will open the Steam overlay to one of the chosen dialogues relating to the user ID given.
-Note that Steam IDs can be large numbers and so you may need to cast your ID value as an [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) before supplying it to the function.
+Note that Steam IDs can be large numbers and so you may need to cast your ID value as an [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) before supplying it to the function.
 
 |Dialog Names|Description|
 |----|----|
@@ -262,8 +262,8 @@ Note that Steam IDs can be large numbers and so you may need to cast your ID val
 
 |Argument|Type|Description|
 |----|----|----|
-|dialog_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dialogue to open the overlay on (see below).|
-|steamid|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID or group ID to use.|
+|dialog_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dialogue to open the overlay on (see below).|
+|steamid|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID or group ID to use.|
 
 <br>
 
@@ -307,14 +307,14 @@ This function sets the inset of the overlay notification from the corner specifi
 
 |Argument|Type|Description|
 |----|----|----|
-|hor_inset|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The horizontal (left-right) distance in pixels from the corner.|
-|vert_inset|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The vertical (up-down) distance in pixels from the corner.|
+|hor_inset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The horizontal (left-right) distance in pixels from the corner.|
+|vert_inset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The vertical (up-down) distance in pixels from the corner.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 

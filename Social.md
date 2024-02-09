@@ -54,8 +54,8 @@ This function sets a Rich Presence key/value for the current user that is automa
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The rich presence 'key' to set|
-|value|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The rich presence 'value' to associate|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The rich presence 'key' to set|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The rich presence 'value' to associate|
 
 <br>
 
@@ -138,13 +138,13 @@ This is usually something to do on session start for all remote users.
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Other player user ID|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Other player user ID|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -180,7 +180,7 @@ Equivalent to what can be seen in Steam Friends UI.
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [FriendsGameInfo](social#friendsgameinfo)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [FriendsGameInfo](social#friendsgameinfo)
 
 <br>
 
@@ -221,14 +221,14 @@ The above code will check all your friends to see if anyone of them is playing t
 
 This function fetches an avatar for the specified user ID.
 It returns `0` if no avatar is set for the user;
-      it returns `-1` if the request is pending, in which case a [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) will be triggered.
+      it returns `-1` if the request is pending, in which case a [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) will be triggered.
 Returns positive ID's if the avatar is ready, this ID is to be used with the following functions:
 
 * [steam_image_get_bgra](social#steam_image_get_bgra)
 * [steam_image_get_rgba](social#steam_image_get_rgba)
 * [steam_image_get_size](social#steam_image_get_size)
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -240,29 +240,29 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
+|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
 |avatar_size|[AvatarSize](social#avatarsize)|The size of the avatar to be requested|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"avatar_image_loaded"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated user's ID|
-|image|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The image ID that would otherwise be returned by the function|
-|width|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The image width, in pixels|
-|height|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The image height, in pixels|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"avatar_image_loaded"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated user's ID|
+|image|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The image ID that would otherwise be returned by the function|
+|width|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The image width, in pixels|
+|height|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The image height, in pixels|
 
 <br>
 
@@ -300,7 +300,7 @@ In the code above we query for the current user's [steam_get_user_steam_id](gene
 
 * the handle to the function (return value greater than zero): in this case we follow by getting size information ([steam_image_get_size](social#steam_image_get_size)), creating a buffer and getting the avatar image RBGA data into the buffer ([steam_image_get_rgba](social#steam_image_get_rgba)) and lastly creating a sprite from said buffer.
 * no handle at all (return value equal to zero): in this case there is no avatar image for the specified user.
-* a value of -1: in this last case it means that the request is pending and you can catch the output with a [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), using the following code:
+* a value of -1: in this last case it means that the request is pending and you can catch the output with a [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm), using the following code:
 
 ```gml
 // Early exit if event type doesn't match
@@ -341,13 +341,13 @@ If the call succeeds, the return value is a two-element array containing the wid
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_image_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Steam identifier of the image|
+|steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Steam identifier of the image|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)
 
 <br>
 
@@ -385,7 +385,7 @@ The above code shows a code example.
 This function grabs the RGBA data of the specified Steam image ID into a GameMaker buffer.
 Returns whether successful.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  The buffer should be appropriately sized in accordance with [steam_image_get_size](social#steam_image_get_size) (width * height * 4).
 
@@ -399,15 +399,15 @@ Returns whether successful.
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_image_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
-|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
-|size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
+|steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
+|buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -457,7 +457,7 @@ For a more extensive example refer to the [steam_get_user_avatar](social#steam_g
 This function grabs the BGRA data of the specified Steam image ID into a GameMaker buffer.
 Returns whether successful.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  The buffer should be appropriately sized in accordance with [steam_image_get_size](social#steam_image_get_size) (width * height * 4).
 
@@ -471,15 +471,15 @@ Returns whether successful.
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_image_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
-|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
-|size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
+|steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
+|buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -554,9 +554,9 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|friendId|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID|
-|gameId|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam game ID|
-|lobbyId|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam lobby ID (if hosting a lobby that is open for friends to join - otherwise `0`)|
-|name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The friend's user name|
+|friendId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID|
+|gameId|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam game ID|
+|lobbyId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam lobby ID (if hosting a lobby that is open for friends to join - otherwise `0`)|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The friend's user name|
 
 <br>

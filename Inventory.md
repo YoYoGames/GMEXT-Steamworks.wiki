@@ -74,9 +74,9 @@ These are the structures used by this API:
 # steam_inventory_consume_item
 
 This function consumes items from a user's inventory. If the quantity of the given item goes to zero, it is permanently removed.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -84,7 +84,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [ConsumeItem](http://partner.steamgames.com/doc/api/ISteamInventory#ConsumeItem).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -96,27 +96,27 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|item_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to consume.|
-|quantity|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items in that stack to consume.|
+|item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to consume.|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items in that stack to consume.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -153,13 +153,13 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 
 |Argument|Type|Description|
 |----|----|----|
-|item|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to get the price of.|
+|item|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to get the price of.|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -196,15 +196,15 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 
 |Argument|Type|Description|
 |----|----|----|
-|item_def|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
-|price|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The price of the item definition|
-|base_price|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The base price of the item definition :eight_pointed_black_star: WINDOWS ONLY|
+|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
+|price|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The price of the item definition|
+|base_price|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The base price of the item definition :eight_pointed_black_star: WINDOWS ONLY|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
 
 <br>
 
@@ -233,13 +233,13 @@ The code above will get items with prices and if the returning array size is gre
 # steam_inventory_request_eligible_promo_item_defs
 
 This function requests the list of "eligible" promo items that can be manually granted to the given user.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > **:eight_pointed_black_star: EXTERNAL**
 >
 > A wrapper around [RequestEligiblePromoItemDefinitionsIDs](https://partner.steamgames.com/doc/api/ISteamInventory#RequestEligiblePromoItemDefinitionsIDs).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -251,27 +251,27 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID of the user to request the eligible promo items for.|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID of the user to request the eligible promo items for.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_request_eligible_promo_item_defs"`|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The user's unique identifier|
-|item_def_count|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items|
-|item_def_json|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON array of items identifiers (must be parsed using [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm) or [json_decode](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm))|
-|is_cached_data|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the data was retrieved from the cache and not from the server|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_request_eligible_promo_item_defs"`|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user's unique identifier|
+|item_def_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items|
+|item_def_json|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON array of items identifiers (must be parsed using [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm) or [json_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm))|
+|is_cached_data|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the data was retrieved from the cache and not from the server|
 
 <br>
 
@@ -294,7 +294,7 @@ For more information on this function call please refer to the official manual.
 
 This function requests prices for all item definitions that can be purchased in the user's local currency.
 
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished, after which you can use the following functions:
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished, after which you can use the following functions:
 
 * [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
 * [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
@@ -303,7 +303,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [RequestPrices](https://partner.steamgames.com/doc/api/ISteamInventory#RequestPrices).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -317,20 +317,20 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_request_prices"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_request_prices"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|currency|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string representing the user's [local currency](https://partner.steamgames.com/doc/store/pricing/currencies) code.|
+|currency|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string representing the user's [local currency](https://partner.steamgames.com/doc/store/pricing/currencies) code.|
 
 <br>
 
@@ -339,7 +339,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 steam_inventory_request_prices();
 ```
-The code above will request for price information. The result for this task can be caught inside the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
+The code above will request for price information. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
 
 ```gml
 // Early exit if event type doesn't match
@@ -383,7 +383,7 @@ The user will be prompted in the Steam Overlay to complete the purchase in their
 
 |Argument|Type|Description|
 |----|----|----|
-|array|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be purchased (see [InventoryItemCreationData](inventory#inventoryitemcreationdata))|
+|array|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be purchased (see [InventoryItemCreationData](inventory#inventoryitemcreationdata))|
 
 <br>
 
@@ -416,9 +416,9 @@ The code above will initialize a purchase intent that will be finalized in the S
 # steam_inventory_add_promo_item
 
 This function takes an Item Definition and grants the user the promo item. Item Definitions are integer numbers ranging from 1 to 999999999. Values below the range are invalid and values above the range are reserved.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -426,7 +426,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [AddPromoItem](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItem).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -438,26 +438,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|item_def|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the player (number between 1 and 999999999)|
+|item_def|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the player (number between 1 and 999999999)|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -466,7 +466,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 steam_inventory_add_promo_item(item);
 ```
-The above code will grant the user with a specific item. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+The above code will grant the user with a specific item. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -479,9 +479,9 @@ The above code will grant the user with a specific item. For an example on how t
 # steam_inventory_add_promo_items
 
 This function takes an array of Item Definitions and grants the user multiple items. Item Definitions are integer numbers ranging from 1 to 999999999. Values below the range are invalid and values above the range are reserved.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -489,7 +489,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [AddPromoItems](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItems).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -501,26 +501,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|item_defs|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm)|An array of [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the user with.|
+|item_defs|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|An array of [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the user with.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -529,7 +529,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 steam_inventory_add_promo_items([item1, item2, item3]);
 ```
-The above code will grant the user with an multiple items specified in an array format. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+The above code will grant the user with an multiple items specified in an array format. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -542,9 +542,9 @@ The above code will grant the user with an multiple items specified in an array 
 # steam_inventory_exchange_items
 
 This function grants one item in exchange for a set of other items.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -552,7 +552,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [ExchangeItems](https://partner.steamgames.com/doc/api/ISteamInventory#ExchangeItems).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -564,27 +564,27 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created|
-|destroy_arr|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemConsumptionData](inventory#inventoryitemconsumptiondata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed|
+|create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created|
+|destroy_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemConsumptionData](inventory#inventoryitemconsumptiondata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -603,7 +603,7 @@ var _arrayCreate = [
 
 steam_inventory_exchange_items(_arrayCreate, _arrayDestroy);
 ```
-Given the provided items to be destroyed and the items to be create the code above will perform an exchange removing the current items (`arrayDestroy`) from the inventory and adding the new (`arrayCreate`) in their place. The result for this task can be caught inside the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
+Given the provided items to be destroyed and the items to be create the code above will perform an exchange removing the current items (`arrayDestroy`) from the inventory and adding the new (`arrayCreate`) in their place. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
 
 ```gml
 // Early exit if event type doesn't match
@@ -639,13 +639,13 @@ The code above matches the event type and checks if the handle ID matches the on
 # steam_inventory_generate_items
 
 This function generates specific items for the current user.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This is only usable by Steam accounts that belong to the publisher group for your game.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -653,7 +653,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [GenerateItems](https://partner.steamgames.com/doc/api/ISteamInventory#GenerateItems).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -665,26 +665,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created|
+|create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |The|[InventoryResultStatus](inventory#inventoryresultstatus)|status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -698,7 +698,7 @@ var _arrayCreate = [
 
 steam_inventory_generate_items(_arrayCreate);
 ```
-The code above will grant the specific items to the current user. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+The code above will grant the specific items to the current user. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -711,9 +711,9 @@ The code above will grant the specific items to the current user. For an example
 # steam_inventory_get_all_items
 
 This function starts retrieving all items in the current user's inventory.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -721,7 +721,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [GetAllItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetAllItems).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -735,20 +735,20 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |The|[InventoryResultStatus](inventory#inventoryresultstatus)|status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -758,9 +758,9 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_full_update"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_full_update"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -769,7 +769,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 handle = steam_inventory_get_all_items();
 ```
-The code above will start a query for all the items in current users inventory. The result for this task can be caught inside the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
+The code above will start a query for all the items in current users inventory. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
 
 ```gml
 // Early exit if event type doesn't match
@@ -813,7 +813,7 @@ The code above matches the event type and checks if the handle ID matches the on
 
 This function requests information about a subset of the current user's inventory.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -821,7 +821,7 @@ This function requests information about a subset of the current user's inventor
 >
 > A wrapper around [GetItemsByID](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsByID).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -833,26 +833,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|item_ids|[Any](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm#variable)|{array} An array of [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of items to get information of.|
+|item_ids|[Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|{array} An array of [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of items to get information of.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -861,7 +861,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 handle = steam_inventory_get_items_by_id([item1, item2]);
 ```
-Similar to [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) but you can specify an array of items to query information instead of querying all of them. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+Similar to [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) but you can specify an array of items to query information instead of querying all of them. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -875,7 +875,7 @@ Similar to [steam_inventory_get_all_items](inventory#steam_inventory_get_all_ite
 
 Submits the transaction request to modify [dynamic properties](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) on items for the current user. See [StartUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#StartUpdateProperties).
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -883,7 +883,7 @@ Submits the transaction request to modify [dynamic properties](https://partner.s
 >
 > A wrapper around [SubmitUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#SubmitUpdateProperties).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -895,26 +895,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -940,7 +940,7 @@ Starting with a [steam_inventory_start_update_properties](inventory#steam_invent
 * [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
 * [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
 
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties). For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties). For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -954,7 +954,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 This function transfers items between stacks within a user's inventory.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -962,7 +962,7 @@ This function transfers items between stacks within a user's inventory.
 >
 > A wrapper around [TransferItemQuantity](https://partner.steamgames.com/doc/api/ISteamInventory#TransferItemQuantity).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -974,28 +974,28 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|source_item_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The source [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer from|
-|quantity|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of the item that will be transferred|
-|dest_item_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer to|
+|source_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The source [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer from|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of the item that will be transferred|
+|dest_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer to|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -1004,7 +1004,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 handle = steam_inventory_transfer_item_quantity(global.apple, 2, global.oranges);
 ```
-The above code will trigger a transfer between two items owned by the user the amount to be transferred in the example, the user will lose 2 apples and receive 2 oranges. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+The above code will trigger a transfer between two items owned by the user the amount to be transferred in the example, the user will lose 2 apples and receive 2 oranges. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -1024,9 +1024,9 @@ This period can be customized in two places:
 
 Only item definitions which are marked as "playtime item generators" can be spawned.
 
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
@@ -1034,7 +1034,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 >
 > A wrapper around [TriggerItemDrop](https://partner.steamgames.com/doc/api/ISteamInventory#TriggerItemDrop).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -1046,26 +1046,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|item_def|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This must refer to an item definition of the type "playtimegenerator". See the [inventory schema](https://partner.steamgames.com/doc/features/inventory/schema) for more details.|
+|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This must refer to an item definition of the type "playtimegenerator". See the [inventory schema](https://partner.steamgames.com/doc/features/inventory/schema) for more details.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
 |result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
 
@@ -1074,7 +1074,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 handle = steam_inventory_trigger_item_drop(item_def);
 ```
-For more information on this function call please refer to the official manual. For an example on how to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+For more information on this function call please refer to the official manual. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
@@ -1100,7 +1100,7 @@ This handle is returned by the following functions:
 * [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity)
 * [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
@@ -1118,13 +1118,13 @@ This handle is returned by the following functions:
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to destroy|
+|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to destroy|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1166,7 +1166,7 @@ In the code above we have an example of a asynchronous callback that generates a
 This function gets the dynamic properties from an item in an inventory result set.
 Property names are always composed of ASCII letters, numbers, and/or underscores.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
@@ -1184,15 +1184,15 @@ Property names are always composed of ASCII letters, numbers, and/or underscores
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
-|item_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the item in the result set|
-|prop_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for|
+|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
+|item_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the item in the result set|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1201,7 +1201,7 @@ Property names are always composed of ASCII letters, numbers, and/or underscores
 ```gml
 handle = steam_inventory_get_all_items();
 ```
-The code above will start a query for all the items in the current user's inventory. The result for this task can be caught inside the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
+The code above will start a query for all the items in the current user's inventory. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
 
 ```gml
 // Early exit if event type doesn't match
@@ -1245,7 +1245,7 @@ The code above matches the event type and checks if the handle ID matches the on
 
 This function gets the items associated with an inventory result handle.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
@@ -1263,13 +1263,13 @@ This function gets the items associated with an inventory result handle.
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
+|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [ResultItem](inventory#resultitem)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [ResultItem](inventory#resultitem)
 
 <br>
 
@@ -1299,7 +1299,7 @@ For a more detailed implementation sample please refer to the [steam_inventory_g
 
 This function returns the status code of a result.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
@@ -1317,7 +1317,7 @@ This function returns the status code of a result.
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
+|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
 
 <br>
 
@@ -1347,7 +1347,7 @@ For a more detailed implementation sample please refer to the [steam_inventory_r
 
 This function returns a Unix timestamp for the server time at which the result was generated.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
@@ -1365,13 +1365,13 @@ This function returns a Unix timestamp for the server time at which the result w
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
+|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1417,7 +1417,7 @@ It returns a steam_inventory_update_handle that can be used with the following f
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1468,15 +1468,15 @@ This function removes a [dynamic property](https://partner.steamgames.com/doc/fe
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle returned by [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)|
-|item_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of the item being modified|
-|prop_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being removed|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle returned by [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)|
+|item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of the item being modified|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being removed|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1530,15 +1530,15 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|val|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1592,15 +1592,15 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|val|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1654,15 +1654,15 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|val|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1716,15 +1716,15 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|value being set.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|val|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|value being set.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1810,8 +1810,8 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|item_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of an item to be consumed|
-|quantity|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|How much of the said item is to be consumed|
+|item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of an item to be consumed|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How much of the said item is to be consumed|
 
 <br>
 
@@ -1833,8 +1833,8 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|item_def|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
-|quantity|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of items of type to be created|
+|item_def|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of items of type to be created|
 
 <br>
 
@@ -1852,9 +1852,9 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|item_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A representing the item instance|
-|item_def|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A representing the item type|
-|quantity|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|How many of the said item there is in the slot|
-|flags|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This is a bit-masked collection of [ESteamItemFlags](https://partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)|
+|item_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A representing the item instance|
+|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A representing the item type|
+|quantity|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How many of the said item there is in the slot|
+|flags|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This is a bit-masked collection of [ESteamItemFlags](https://partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)|
 
 <br>

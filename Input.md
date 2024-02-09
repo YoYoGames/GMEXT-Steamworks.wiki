@@ -10,7 +10,7 @@ The Steam Input API is designed to allow you to easily enable *full support* for
 
 Before proceeding, please read [this page](https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_devs) about the Steam Input API for developers before reading this page to have a good understanding of what are Input Handles, Action Sets, Action Set Layers, Digital Actions, Analog Actions, Action Origins, the Steam Input Configurator, and bindings.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This API is designed for **advanced users only**, if you don't know why you need it, please use the native GML `gamepad_` functions instead.
 
@@ -97,11 +97,11 @@ This module includes a set of predefined constants that can be utilized for vari
 
 With this function you can initialize the Steam Input API. It will return `true` if initialization was successful and `false` otherwise. If argument `explicitly_call_run_frame` is `true`, then you must manually call [steam_input_run_frame](input#steam_input_run_frame) to poll for input data and async events, otherwise that will be performed by the [steam_update](management#steam_update) function. After you initialize the Steam Input API, configuration events will be dispatched for any controllers connected while your game is running, they can be used to detect gamepad connection and when bindings have been updated so you need to refresh the sprites, input hints, etc.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT This function must be called ONLY if you **REALLY wish to use** the Steam Input API, or some other extensions in your project rely on Steam Input, otherwise calling it _may_ make native GameMaker `gamepad_` functions not see any controllers plugged in!
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -113,30 +113,30 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|explicitly_call_run_frame|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Are you going to call [steam_input_run_frame](input#steam_input_run_frame) manually or not?|
+|explicitly_call_run_frame|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Are you going to call [steam_input_run_frame](input#steam_input_run_frame) manually or not?|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A constant string `"steam_input_configuration_loaded"`.|
-|app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Your game's app ID.|
-|device_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the device this event refers to.|
-|mapping_creator|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Steam ID of the user that created the loaded input mapping or `0` if none.|
-|major_revision|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Major version digit of the mapping.|
-|minor_revision|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Minor version digit of the mapping.|
-|uses_steam_input_api|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this device is using the Action Set and Actions API.|
-|uses_steam_gamepad_api|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this device is using the XInput emulation API.|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A constant string `"steam_input_configuration_loaded"`.|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Your game's app ID.|
+|device_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the device this event refers to.|
+|mapping_creator|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Steam ID of the user that created the loaded input mapping or `0` if none.|
+|major_revision|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Major version digit of the mapping.|
+|minor_revision|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Minor version digit of the mapping.|
+|uses_steam_input_api|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this device is using the Action Set and Actions API.|
+|uses_steam_gamepad_api|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this device is using the XInput emulation API.|
 
 <br>
 
@@ -182,7 +182,7 @@ With this function you can tell Steam that you are done using the Steam Input AP
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -215,13 +215,13 @@ This function can be used to set the absolute path to the input action manifest,
 
 |Argument|Type|Description|
 |----|----|----|
-|absolute_path|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Absolute path to the input action manifest file|
+|absolute_path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Absolute path to the input action manifest file|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -256,7 +256,7 @@ With this function you can poll for new input data from Steam Input if it is ava
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -289,14 +289,14 @@ With this function you can freeze the game until new input data had arrived, ret
 
 |Argument|Type|Description|
 |----|----|----|
-|wait_forever|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to wait for data to arrive forever.|
-|timeout|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Data arrival timeout.|
+|wait_forever|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to wait for data to arrive forever.|
+|timeout|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Data arrival timeout.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -331,7 +331,7 @@ With this function you can check if there is new input data available since last
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -369,7 +369,7 @@ With this function you can get an array of currently connected controller handle
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -394,13 +394,13 @@ The above code will poll the current connected controllers array, and throw an e
 
 # steam_input_enable_device_callbacks
 
-This function enables `Async - Steam` device connection and disconnection events, similar to `Async - System` type `gamepad connected` and `gamepad lost` events. The contents of [async_load](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) are described below. Returns `true` if the operation was successful, and `false` otherwise. This can be used as an alternative to [steam_input_get_connected_controllers](input#steam_input_get_connected_controllers) since in that case you don't need to iterate through the entire array, which may be faster depending on how your game is coded. Both methods can be used simultaneously without issues. This function needs to be called only once and cannot be undone.
+This function enables `Async - Steam` device connection and disconnection events, similar to `Async - System` type `gamepad connected` and `gamepad lost` events. The contents of [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) are described below. Returns `true` if the operation was successful, and `false` otherwise. This can be used as an alternative to [steam_input_get_connected_controllers](input#steam_input_get_connected_controllers) since in that case you don't need to iterate through the entire array, which may be faster depending on how your game is coded. Both methods can be used simultaneously without issues. This function needs to be called only once and cannot be undone.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT Depending on the type of the controller, multiple connection or disconnection events may be sent for one handle, be sure to handle that in your code, e.g. don't show a disconnection pop-up if the controller was already lost, and don't show a connection pop-up if this controller was already connected (and is not lost).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -414,19 +414,19 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"steam_input_device_connected"` or `"steam_input_device_disconnected"`|
-|disconnected_device_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Only present if `event_type` is `"steam_input_device_disconnected"`|
-|connected_device_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Only present if `event_type` is `"steam_input_device_connected"`|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"steam_input_device_connected"` or `"steam_input_device_disconnected"`|
+|disconnected_device_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Only present if `event_type` is `"steam_input_device_disconnected"`|
+|connected_device_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Only present if `event_type` is `"steam_input_device_connected"`|
 
 <br>
 
@@ -460,9 +460,9 @@ The above code will enable device connection and disconnection events, then it w
 
 # steam_input_enable_action_event_callbacks
 
-This function enables `Async - Steam` action events, this event will be called only when some digital or analog action will change its state, in case of digital actions that means a button is held or released, in case of analog actions that means the analog stick had moved, or the stick type had changed. The contents of [async_load](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) are described below. This is similar to [steam_input_get_digital_action_data](input#steam_input_get_digital_action_data) and [steam_input_get_analog_action_data](input#steam_input_get_analog_action_data), only here you don't have to poll for the actions manually, but you still need to obtain the handles via [steam_input_get_digital_action_handle](input#steam_input_get_digital_action_handle) and [steam_input_get_analog_action_handle](input#steam_input_get_analog_action_handle) respectively, otherwise Steam will think you don't care about these actions. This function needs to be called only once and cannot be undone.
+This function enables `Async - Steam` action events, this event will be called only when some digital or analog action will change its state, in case of digital actions that means a button is held or released, in case of analog actions that means the analog stick had moved, or the stick type had changed. The contents of [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) are described below. This is similar to [steam_input_get_digital_action_data](input#steam_input_get_digital_action_data) and [steam_input_get_analog_action_data](input#steam_input_get_analog_action_data), only here you don't have to poll for the actions manually, but you still need to obtain the handles via [steam_input_get_digital_action_handle](input#steam_input_get_digital_action_handle) and [steam_input_get_analog_action_handle](input#steam_input_get_analog_action_handle) respectively, otherwise Steam will think you don't care about these actions. This function needs to be called only once and cannot be undone.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -476,25 +476,25 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"steam_input_action_event"`|
-|controller_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller this event is for.|
-|action_event_type|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_action_event_type_` constant|
-|action_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital or analog action, depending on the type|
-|active|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this action is currently available to be bound in the active action set. If it is not available, OR does not belong to the active action set, this will be false.|
-|state|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|**DIGITAL ACTIONS ONLY:** state of the digital action, `true` or `false`.|
-|mode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|**ANALOG ACTIONS ONLY:** A `steam_input_source_mode_` constant.|
-|x|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|**ANALOG ACTIONS ONLY:** X axis of the input|
-|y|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|**ANALOG ACTIONS ONLY:** Y axis of the input|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"steam_input_action_event"`|
+|controller_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller this event is for.|
+|action_event_type|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_action_event_type_` constant|
+|action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital or analog action, depending on the type|
+|active|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this action is currently available to be bound in the active action set. If it is not available, OR does not belong to the active action set, this will be false.|
+|state|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|**DIGITAL ACTIONS ONLY:** state of the digital action, `true` or `false`.|
+|mode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|**ANALOG ACTIONS ONLY:** A `steam_input_source_mode_` constant.|
+|x|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|**ANALOG ACTIONS ONLY:** X axis of the input|
+|y|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|**ANALOG ACTIONS ONLY:** Y axis of the input|
 
 <br>
 
@@ -542,7 +542,7 @@ The above code will activate action input async events, and handle them correctl
 
 This function will try to resolve an action set by name, returning the handle of that action set.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT Due to a bug in the Steam Input API, if the game was launched without any controllers connected, all action set and action handle resolver functions will return 0, an invalid handle, as such it is required that you try to obtain handles every frame until at least one controller gets connected and you succeed.
 
@@ -556,13 +556,13 @@ This function will try to resolve an action set by name, returning the handle of
 
 |Argument|Type|Description|
 |----|----|----|
-|action_set_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the action set.|
+|action_set_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the action set.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -609,14 +609,14 @@ With this function you can activate an action set on a specific controller, or a
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The input handle of the controller.|
-|action_set|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set, cannot be zero.|
+|controller|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The input handle of the controller.|
+|action_set|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set, cannot be zero.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -661,13 +661,13 @@ This function will return the handle of the currently activated action set on a 
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The input handle of the controller.|
+|controller|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The input handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -702,14 +702,14 @@ This function will activate an action set layer on top of the current action set
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
-|action_set_layer|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set layer.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
+|action_set_layer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set layer.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -742,14 +742,14 @@ This function will deactivate a specific action set layer from the specified con
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
-|action_set_layer|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set layer.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
+|action_set_layer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set layer.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -782,13 +782,13 @@ This function will deactivate all action set layers on a specified controller. R
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -821,13 +821,13 @@ This function will return an array of currently active action set layer handles 
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -853,7 +853,7 @@ The above code will retrieve all currently active action set layers for `player_
 
 This function will resolve a digital action by name, and return that action's handle. Keep in mind that no two actions can have the same name, even if they are defined in different action sets, since Steam does not differentiate action names for each set.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT Due to a bug in the Steam Input API, if the game was launched without any controllers connected, all action set and action handle resolver functions will return 0, an invalid handle, as such it is required that you try to obtain handles every frame until at least one controller gets connected and you succeed.
 
@@ -867,13 +867,13 @@ This function will resolve a digital action by name, and return that action's ha
 
 |Argument|Type|Description|
 |----|----|----|
-|digital_action_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the digital action.|
+|digital_action_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the digital action.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -916,14 +916,14 @@ This function will return current input data for a given digital action on a giv
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
-|action_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action to poll for.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
+|action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action to poll for.|
 
 <br>
 
 **Returns:**
 
-> [ActionData](input#actiondata) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [ActionData](input#actiondata) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -959,15 +959,15 @@ This function will retrieve an array of input origins for a specified action and
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
-|action_set|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set.|
-|digital_action|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action inside the action set.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
+|action_set|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set.|
+|digital_action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action inside the action set.|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1033,13 +1033,13 @@ This function will return the localized name of a digital action as specified by
 
 |Argument|Type|Description|
 |----|----|----|
-|digital_action|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action.|
+|digital_action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1062,7 +1062,7 @@ The above code will get the localized name for the shoot action, and store it in
 
 This function will resolve an analog action by name, and return that action's handle. Keep in mind that no two actions can have the same name, even if they are defined in different action sets, since Steam does not differentiate action names for each set.
 
-> **:warning: WARNING**
+> [!WARNING]
 >
 >  IMPORTANT Due to a bug in the Steam Input API, if the game was launched without any controllers connected, all action set and action handle resolver functions will return 0, an invalid handle, as such it is required that you try to obtain handles every frame until at least one controller gets connected and you succeed.
 
@@ -1076,13 +1076,13 @@ This function will resolve an analog action by name, and return that action's ha
 
 |Argument|Type|Description|
 |----|----|----|
-|analog_action_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the analog action.|
+|analog_action_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the analog action.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1125,8 +1125,8 @@ This function will return the current input data for a given analog action on a 
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
-|action_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action to poll for.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
+|action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action to poll for.|
 
 <br>
 
@@ -1174,15 +1174,15 @@ This function will retrieve an array of input origins for a specified action and
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
-|action_set|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set.|
-|action|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action inside the action set.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
+|action_set|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set.|
+|action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action inside the action set.|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1236,7 +1236,7 @@ The above code defines an example of how to turn action origins into a sprite th
 
 # steam_input_get_glyph_png_for_action_origin
 
-This function will return a full path to a PNG file of the glyph image of an action origin. The path is automatically added into the GameMaker's filesystem sandbox list, so that you can use the returned path in [sprite_add](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) or [buffer_load](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) no matter if you have the sandbox enabled or disabled.
+This function will return a full path to a PNG file of the glyph image of an action origin. The path is automatically added into the GameMaker's filesystem sandbox list, so that you can use the returned path in [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) or [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) no matter if you have the sandbox enabled or disabled.
 
 <br>
 
@@ -1248,7 +1248,7 @@ This function will return a full path to a PNG file of the glyph image of an act
 
 |Argument|Type|Description|
 |----|----|----|
-|origin|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the PNG of.|
+|origin|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the PNG of.|
 |size|[steam_input_glyph_size](input#steam_input_glyph_size)|A `steam_input_glyph_size_` constant.|
 |flags|[steam_input_glyph_style](input#steam_input_glyph_style)|A `steam_input_glyph_style_` bit flags constant.|
 
@@ -1256,7 +1256,7 @@ This function will return a full path to a PNG file of the glyph image of an act
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1278,7 +1278,7 @@ The above code will get a PNG representing an action origin and load it as a spr
 
 # steam_input_get_glyph_svg_for_action_origin
 
-This function will return a full path to an SVG file of the glyph image of an action origin. The path is automatically added into the GameMaker's filesystem sandbox list, so that you can use the returned path in [buffer_load](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) no matter if you have the sandbox enabled or disabled. As for now GameMaker has no native capabilities to draw SVG files, but such ability may be added in the future. If you have your own SVG renderer then this function might be useful for you. Since SVGs do not have a fixed size and can be freely scaled, there is no `size` argument like in [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin).
+This function will return a full path to an SVG file of the glyph image of an action origin. The path is automatically added into the GameMaker's filesystem sandbox list, so that you can use the returned path in [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) no matter if you have the sandbox enabled or disabled. As for now GameMaker has no native capabilities to draw SVG files, but such ability may be added in the future. If you have your own SVG renderer then this function might be useful for you. Since SVGs do not have a fixed size and can be freely scaled, there is no `size` argument like in [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin).
 
 <br>
 
@@ -1290,14 +1290,14 @@ This function will return a full path to an SVG file of the glyph image of an ac
 
 |Argument|Type|Description|
 |----|----|----|
-|origin|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the SVG of.|
+|origin|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the SVG of.|
 |flags|[steam_input_glyph_style](input#steam_input_glyph_style)|A `steam_input_glyph_style_` bit flags constant.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1319,7 +1319,7 @@ The above code will get the path to an SVG representing an action origin and sto
 
 # steam_input_get_glyph_for_action_origin_legacy
 
-This function will return a full path to a PNG file of the glyph image of an action origin. The path is automatically added into the GameMaker's filesystem sandbox list, so that you can use the returned path in [sprite_add](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) or [buffer_load](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) no matter if you have the sandbox enabled or disabled. The image will be in legacy Steam Big Picture design style, if you wish to use the new Steam Deck styled glyphs (also called Knockout glyphs in Valve's documentation), please use the function [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin) instead.
+This function will return a full path to a PNG file of the glyph image of an action origin. The path is automatically added into the GameMaker's filesystem sandbox list, so that you can use the returned path in [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) or [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) no matter if you have the sandbox enabled or disabled. The image will be in legacy Steam Big Picture design style, if you wish to use the new Steam Deck styled glyphs (also called Knockout glyphs in Valve's documentation), please use the function [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin) instead.
 
 <br>
 
@@ -1331,13 +1331,13 @@ This function will return a full path to a PNG file of the glyph image of an act
 
 |Argument|Type|Description|
 |----|----|----|
-|origin|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the PNG of.|
+|origin|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the PNG of.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1371,13 +1371,13 @@ This function will return a localized name of an action origin, for example `"Y 
 
 |Argument|Type|Description|
 |----|----|----|
-|origin|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the localized name of.|
+|origin|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Action origin to get the localized name of.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1410,13 +1410,13 @@ This function will return the localized name of an analog action as specified by
 
 |Argument|Type|Description|
 |----|----|----|
-|action|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action.|
+|action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1449,14 +1449,14 @@ This function will stop the momentum of an analog action if the input device is,
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-|action|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1489,13 +1489,13 @@ This function will obtain raw gyroscope and accelerometer data in the controller
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [MotionData](input#motiondata) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [MotionData](input#motiondata) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1536,15 +1536,15 @@ This function will trigger a vibration effect on the target controller. Keep in 
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-|left_speed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the left motor from 0 to 65535.|
-|right_speed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the right motor from 0 to 65535.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|left_speed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the left motor from 0 to 65535.|
+|right_speed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the right motor from 0 to 65535.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1577,17 +1577,17 @@ This function will trigger an extended vibration effect on the target controller
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-|left_speed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the left motor from 0 to 65535.|
-|right_speed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the right motor from 0 to 65535.|
-|left_trigger_speed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the left trigger from 0 to 65535.|
-|right_trigger_speed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the right trigger from 0 to 65535.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|left_speed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the left motor from 0 to 65535.|
+|right_speed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the right motor from 0 to 65535.|
+|left_trigger_speed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the left trigger from 0 to 65535.|
+|right_trigger_speed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Speed of the right trigger from 0 to 65535.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1620,18 +1620,18 @@ This function will trigger a simple haptic event if the target controller suppor
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-|location|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_controller_haptic_location_` constant.|
-|intensity|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Intensity of the first motor from 0 to 255.|
-|gain_db|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Gain in dB units, can be negative, from -127 to 128.|
-|other_intensity|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Intensity of the second motor from 0 to 255.|
-|other_gain_db|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Gain of the second motor in dB units, can be negative, from -127 to 128.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|location|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_controller_haptic_location_` constant.|
+|intensity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Intensity of the first motor from 0 to 255.|
+|gain_db|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Gain in dB units, can be negative, from -127 to 128.|
+|other_intensity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Intensity of the second motor from 0 to 255.|
+|other_gain_db|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Gain of the second motor in dB units, can be negative, from -127 to 128.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1664,15 +1664,15 @@ This function will set or reset the color of the LED on the controller. Keep in 
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-|color|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Color value to use.|
-|flags|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_led_flag_` constant.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|color|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Color value to use.|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_led_flag_` constant.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1709,15 +1709,15 @@ This function runs a haptic pulse through the legacy API, this is only useful if
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
 |pad|[steam_input_steam_controller_pad](input#steam_input_steam_controller_pad)|A `steam_input_steam_controller_pad_` constant.|
-|duration_in_ms|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Duration of the pulse in milliseconds.|
+|duration_in_ms|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Duration of the pulse in milliseconds.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1750,18 +1750,18 @@ This function runs a repeated haptic pulse through the legacy API, this is only 
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
 |pad|[steam_input_steam_controller_pad](input#steam_input_steam_controller_pad)|A `steam_input_steam_controller_pad_` constant.|
-|duration_in_ms|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Duration of the pulse in milliseconds.|
-|offset_in_ms|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset from which to start looping in milliseconds.|
-|repeat_times|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of times to repeat the loop|
-|flags|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Repeated haptic pulse flags|
+|duration_in_ms|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Duration of the pulse in milliseconds.|
+|offset_in_ms|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset from which to start looping in milliseconds.|
+|repeat_times|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of times to repeat the loop|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Repeated haptic pulse flags|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1794,13 +1794,13 @@ This function opens the Steam Input Configurator for the target controller which
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1833,13 +1833,13 @@ This function returns the type of the target controller. Useful if you want to k
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1891,13 +1891,13 @@ This function returns the input handle for an XInput gamepad slot, or 0 if that 
 
 |Argument|Type|Description|
 |----|----|----|
-|index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|XInput slot from 0 to 3 included.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|XInput slot from 0 to 3 included.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1933,13 +1933,13 @@ This function is the reverse of [steam_input_get_controller_for_gamepad_index](i
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1981,7 +1981,7 @@ This function turns a [steam_input_xbox_origin](input#steam_input_xbox_origin) c
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -2002,7 +2002,7 @@ The above code prints the localized name of the Xbox 360 A button origin.
 
 # steam_input_get_glyph_for_xbox_origin
 
-This returns a path to a PNG associated with a [steam_input_xbox_origin](input#steam_input_xbox_origin) constant. The returned path will be automatically added into the GameMaker filesystem sandbox list so it can be used with [buffer_load](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or [sprite_add](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) no matter whether you have sandbox enabled or not.
+This returns a path to a PNG associated with a [steam_input_xbox_origin](input#steam_input_xbox_origin) constant. The returned path will be automatically added into the GameMaker filesystem sandbox list so it can be used with [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) no matter whether you have sandbox enabled or not.
 
 <br>
 
@@ -2020,7 +2020,7 @@ This returns a path to a PNG associated with a [steam_input_xbox_origin](input#s
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -2057,14 +2057,14 @@ This function returns the closest origin that maps to the [steam_input_xbox_orig
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Target controller handle to use.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Target controller handle to use.|
 |origin|[steam_input_xbox_origin](input#steam_input_xbox_origin)|A `steam_input_xbox_origin_` constant.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2107,13 +2107,13 @@ This function allows to translate an action origin for a new unknown controller 
 |Argument|Type|Description|
 |----|----|----|
 |type|[steam_input_type](input#steam_input_type)|`steam_input_type_` you would like to map to, or `steam_input_type_unknown` to let Steam do a best guess.|
-|origin|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|An unknown input action origin you would like to translate.|
+|origin|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An unknown input action origin you would like to translate.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2153,13 +2153,13 @@ This function returns the current action bindings revision as a struct, or `unde
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input controller handle to use.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input controller handle to use.|
 
 <br>
 
 **Returns:**
 
-> [BindingRevision](input#bindingrevision) or [Undefined](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [BindingRevision](input#bindingrevision) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2193,13 +2193,13 @@ This function returns the current Steam Remote Play session ID associated with t
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The input controller handle to use.|
+|controller|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The input controller handle to use.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2235,7 +2235,7 @@ This function returns the Steam Remote Play session opted-in gamepad types bitma
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2273,14 +2273,14 @@ This function is for input handles of DualSense controllers only, allows to appl
 
 |Argument|Type|Description|
 |----|----|----|
-|controller|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Input controller handle to use.|
-|param|[Struct](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm)|Trigger effect parameter struct, see the example.|
+|controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input controller handle to use.|
+|param|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|Trigger effect parameter struct, see the example.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2538,16 +2538,16 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|rot_quat_x|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|X component of the orientation quaternion.|
-|rot_quat_y|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Y component of the orientation quaternion.|
-|rot_quat_z|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Z component of the orientation quaternion.|
-|rot_quat_w|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|W component of the orientation quaternion.|
-|pos_accel_x|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|X component of the acceleration.|
-|pos_accel_y|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Y component of the acceleration.|
-|pos_accel_z|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Z component of the acceleration.|
-|rot_vel_x|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|X component of the angular velocity.|
-|rot_vel_y|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Y component of the angular velocity.|
-|rot_vel_z|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Z component of the angular velocity.|
+|rot_quat_x|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|X component of the orientation quaternion.|
+|rot_quat_y|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Y component of the orientation quaternion.|
+|rot_quat_z|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Z component of the orientation quaternion.|
+|rot_quat_w|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|W component of the orientation quaternion.|
+|pos_accel_x|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|X component of the acceleration.|
+|pos_accel_y|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Y component of the acceleration.|
+|pos_accel_z|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Z component of the acceleration.|
+|rot_vel_x|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|X component of the angular velocity.|
+|rot_vel_y|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Y component of the angular velocity.|
+|rot_vel_z|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Z component of the angular velocity.|
 
 <br>
 
@@ -2565,8 +2565,8 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|active|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the action is bound to any button|
-|state|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the action is currently held or not|
+|active|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the action is bound to any button|
+|state|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the action is currently held or not|
 
 <br>
 
@@ -2584,10 +2584,10 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|active|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this action is bound to any input element.|
-|mode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_source_mode_` constant.|
-|x|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|X axis of the input.|
-|y|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Y axis of the input, **inverted by default**. See example code.|
+|active|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this action is bound to any input element.|
+|mode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_input_source_mode_` constant.|
+|x|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|X axis of the input.|
+|y|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Y axis of the input, **inverted by default**. See example code.|
 
 <br>
 
@@ -2605,7 +2605,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|major|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Major version digit.|
-|minor|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Minor version digit.|
+|major|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Major version digit.|
+|minor|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Minor version digit.|
 
 <br>
