@@ -8,26 +8,26 @@ This section is for those users that have been given access to the Steam API for
 
 This section doesn't have a description, yet.
 
-* [Setup Guide (IDE/Runtime 2022.6+)](guides.md)
+* [Setup Guide (IDE/Runtime 2022.6+)](guides)
 
 ## Modules
 
 There are a great number of different functions related to the Steam API. We've split them up into the following sections to make it easier to navigate:
 
-* [General](general.md)
-* [Overlay](overlay.md)
-* [Leaderboards](leaderboards.md)
-* [Stats and Achievements](achievements.md)
-* [Cloud](cloud.md)
-* [DLC](dlc.md)
-* [UGC](ugc.md)
-* [Lobbies and Matchmaking](lobbies.md)
-* [Social](social.md)
-* [Inventory](inventory.md)
-* [Networking](networking.md)
-* [Input](input.md)
-* [Utilities](utilities.md)
-* [Music](music.md)
+* [General](general)
+* [Overlay](overlay)
+* [Leaderboards](leaderboards)
+* [Stats and Achievements](achievements)
+* [Cloud](cloud)
+* [DLC](DLC)
+* [UGC](UGC)
+* [Lobbies and Matchmaking](lobbies)
+* [Social](social)
+* [Inventory](inventory)
+* [Networking](networking)
+* [Input](input)
+* [Utilities](utilities)
+* [Music](music)
 
 <br>
 

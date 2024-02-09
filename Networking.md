@@ -8,29 +8,29 @@ The following functions and constants allow you to use Steam's Networking functi
 
 These functions are provided for handling sending and receiving packets:
 
-* [steam_net_packet_get_data](networking.md#steam_net_packet_get_data)
-* [steam_net_packet_get_sender_id](networking.md#steam_net_packet_get_sender_id)
-* [steam_net_packet_get_size](networking.md#steam_net_packet_get_size)
-* [steam_net_packet_receive](networking.md#steam_net_packet_receive)
-* [steam_net_packet_send](networking.md#steam_net_packet_send)
-* [steam_net_packet_set_type](networking.md#steam_net_packet_set_type)
-* [steam_net_accept_p2p_session](networking.md#steam_net_accept_p2p_session)
-* [steam_net_close_p2p_session](networking.md#steam_net_close_p2p_session)
-* [steam_net_set_auto_accept_p2p_sessions](networking.md#steam_net_set_auto_accept_p2p_sessions)
+* [steam_net_packet_get_data](networking#steam_net_packet_get_data)
+* [steam_net_packet_get_sender_id](networking#steam_net_packet_get_sender_id)
+* [steam_net_packet_get_size](networking#steam_net_packet_get_size)
+* [steam_net_packet_receive](networking#steam_net_packet_receive)
+* [steam_net_packet_send](networking#steam_net_packet_send)
+* [steam_net_packet_set_type](networking#steam_net_packet_set_type)
+* [steam_net_accept_p2p_session](networking#steam_net_accept_p2p_session)
+* [steam_net_close_p2p_session](networking#steam_net_close_p2p_session)
+* [steam_net_set_auto_accept_p2p_sessions](networking#steam_net_set_auto_accept_p2p_sessions)
 
 ## Session
 
 The following functions allow handling P2P sessions:
 
-* [steam_net_accept_p2p_session](networking.md#steam_net_accept_p2p_session)
-* [steam_net_close_p2p_session](networking.md#steam_net_close_p2p_session)
-* [steam_net_set_auto_accept_p2p_sessions](networking.md#steam_net_set_auto_accept_p2p_sessions)
+* [steam_net_accept_p2p_session](networking#steam_net_accept_p2p_session)
+* [steam_net_close_p2p_session](networking#steam_net_close_p2p_session)
+* [steam_net_set_auto_accept_p2p_sessions](networking#steam_net_set_auto_accept_p2p_sessions)
 
 ## Constants
 
 These are the constants used by this API:
 
-* [PacketType](networking.md#packettype)
+* [PacketType](networking#packettype)
 
 <br>
 
@@ -42,7 +42,7 @@ These are the constants used by this API:
 
 This function copies the contents of the last received packet to the given buffer. Data is copied to the start of the buffer (position remains unaffected), meaning that if you reuse the same buffer, you should "rewind" it prior to reading.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  If the buffer is not big enough to fit data, it will be resized automatically (the buffer needs to be created using the `buffer_grow` type).
 
@@ -56,13 +56,13 @@ This function copies the contents of the last received packet to the given buffe
 
 |Argument|Type|Description|
 |----|----|----|
-|buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to write the incoming data to.|
+|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to write the incoming data to.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -94,7 +94,7 @@ The code above will check for an incoming packet and get its data into a buffer 
 # steam_net_packet_get_sender_id
 
 This function returns the Steam ID of the user that sent the last received packet.
-It can be used in conjunction with [steam_net_packet_send](networking.md#steam_net_packet_send) to send something back and for just telling the senders apart.
+It can be used in conjunction with [steam_net_packet_send](networking#steam_net_packet_send) to send something back and for just telling the senders apart.
 
 <br>
 
@@ -108,7 +108,7 @@ It can be used in conjunction with [steam_net_packet_send](networking.md#steam_n
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -151,7 +151,7 @@ This function returns the size of the last received packet, in bytes.
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -191,7 +191,7 @@ Other steam_net_ functions can then be used to get packet information/contents.
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -215,7 +215,7 @@ The code above will attempt to get the next packet from Steam API. This would be
 
 # steam_net_packet_send
 
-This function sends a packet to the given endpoint and returns whether successful (as opposed to incorrect arguments/invalid ID). If no packet type is passed in then the default value will be used. The default value can be set using the [steam_net_packet_set_type](networking.md#steam_net_packet_set_type) function. The function returns whether or not the packet was successfully sent.
+This function sends a packet to the given endpoint and returns whether successful (as opposed to incorrect arguments/invalid ID). If no packet type is passed in then the default value will be used. The default value can be set using the [steam_net_packet_set_type](networking#steam_net_packet_set_type) function. The function returns whether or not the packet was successfully sent.
 
 <br>
 
@@ -227,16 +227,16 @@ This function sends a packet to the given endpoint and returns whether successfu
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The target user to send the packet to|
-|buffer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Buffer that contains the raw byte array for the packet data to send|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer) :eight_pointed_black_star: OPTIONAL|
-|packet_type|[PacketType](networking.md#packettype)|The type of packet to be used :eight_pointed_black_star: OPTIONAL|
+|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The target user to send the packet to|
+|buffer|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Buffer that contains the raw byte array for the packet data to send|
+|size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer) :eight_pointed_black_star: OPTIONAL|
+|packet_type|[PacketType](networking#packettype)|The type of packet to be used :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -260,7 +260,7 @@ The code sample will create a buffer and write to it, sending the total length o
 
 # steam_net_packet_set_type
 
-This function sets the default connection protocol used when sending the data packets (using the [steam_net_packet_send](networking.md#steam_net_packet_send) function). It returns whether or not the default protocol was successfully set.
+This function sets the default connection protocol used when sending the data packets (using the [steam_net_packet_send](networking#steam_net_packet_send) function). It returns whether or not the default protocol was successfully set.
 
 <br>
 
@@ -272,13 +272,13 @@ This function sets the default connection protocol used when sending the data pa
 
 |Argument|Type|Description|
 |----|----|----|
-|protocol|[PacketType](networking.md#packettype)|The default connection protocol to be used|
+|protocol|[PacketType](networking#packettype)|The default connection protocol to be used|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -311,13 +311,13 @@ This function accepts a P2P session request from the specified user. Returns whe
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The User ID of the user that sent the initial packet to us.|
+|userID|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The User ID of the user that sent the initial packet to us.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -354,13 +354,13 @@ Steam will automatically close sessions after a period of inactivity, but you co
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID of the user to close the connection with.|
+|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID of the user to close the connection with.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -384,9 +384,9 @@ The code above check to see if a global variable (`chat_closed`) is true and if 
 
 # steam_net_set_auto_accept_p2p_sessions
 
-This function sets whether to auto-accept session requests coming from players in the same lobby. This is enabled by default for convenience. If you disable it, you'll need to handle the async event when someone uses the [steam_lobby_join_id](lobbies.md#steam_lobby_join_id) function.
+This function sets whether to auto-accept session requests coming from players in the same lobby. This is enabled by default for convenience. If you disable it, you'll need to handle the async event when someone uses the [steam_lobby_join_id](lobbies#steam_lobby_join_id) function.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -398,7 +398,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|enable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|disable/enable auto accept sessions|
+|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|disable/enable auto accept sessions|
 
 <br>
 
@@ -410,13 +410,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_join_requested"`|
-|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|friend_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The friend unique identifier|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_join_requested"`|
+|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
+|friend_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The friend unique identifier|
 
 <br>
 
@@ -425,7 +425,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 steam_net_set_auto_accept_p2p_sessions(false);
 ```
-The code above will disable the auto accept P2P sessions functionality meaning we  should deal with the requests manually. In order to do so we need to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to catch the callback:
+The code above will disable the auto accept P2P sessions functionality meaning we  should deal with the requests manually. In order to do so we need to use the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to catch the callback:
 
 ```gml
 if (async_load[?"event_type"] == "lobby_join_requested")
@@ -448,8 +448,8 @@ These constants specify the type of a Steam packet.
 
 These constants are referenced by the following functions:
 
-* [steam_net_packet_send](networking.md#steam_net_packet_send)
-* [steam_net_packet_set_type](networking.md#steam_net_packet_set_type)
+* [steam_net_packet_send](networking#steam_net_packet_send)
+* [steam_net_packet_set_type](networking#steam_net_packet_set_type)
 
 <br>
 

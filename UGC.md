@@ -4,28 +4,28 @@
 
 This section is for those users that have been given access to the Steam API for publishing your game to that platform and that want to use the possibilities that the Steam Workshop and Community gives you for adding and generating user content in your projects. The simplest form of user-generated content is the ability for the user to take and share screenshots, which is facilitated using the following two functions:
 
-* [steam_is_screenshot_requested](ugc.md#steam_is_screenshot_requested)
-* [steam_send_screenshot](ugc.md#steam_send_screenshot)
+* [steam_is_screenshot_requested](UGC#steam_is_screenshot_requested)
+* [steam_send_screenshot](UGC#steam_send_screenshot)
 
 Before using any of the built-in functions for the Steam UGC (**U**ser **G**enerated **C**ontent) API you need to have set up your game correctly from the Steam dashboard and you should have read through the required documentation found here:
 
 * [Sharing User-Generated Content](https://partner.steamgames.com/documentation/ugc#Tech)
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  You need to have your game accepted for the Steam online store and have access to the developer areas of the Steam API documentation.
 
-All subscribed UGC items will be downloaded by the Steam client automatically, and you should have code in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to catch this and store the ID of the UGC that has been downloaded for use in the other UGC functions.
+All subscribed UGC items will be downloaded by the Steam client automatically, and you should have code in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to catch this and store the ID of the UGC that has been downloaded for use in the other UGC functions.
 
-> [!WARNING]
+> **:warning: WARNING**
 >
 >  IMPORTANT Steam UGC IDs can be huge numbers. This means that sometimes you may need to store these as a string rather than try and store them as a real value, especially if working with buffers or trying to write the value to a text file (since this will convert it to a simplified standard format like "6.6624e+003" which will cause issues being read back).
 
 The normal workflow for getting UGC into your game would be as follows:
 
-1. The user would subscribe to an item (either from your game using [steam_ugc_subscribe_item](ugc.md#steam_ugc_subscribe_item) or from the client/browser). If done from the game you are able to "listen" to the callback from the Steam Async Event.
-2. When you get a successful subscription callback this means that your game is now downloading the UGC. You would then check if the item is installed (i.e.: download completed) with [steam_ugc_get_item_install_info](ugc.md#steam_ugc_get_item_install_info).
-3. If the item is not completely installed, you can use [steam_ugc_get_item_update_info](ugc.md#steam_ugc_get_item_update_info) to track the download progress.
+1. The user would subscribe to an item (either from your game using [steam_ugc_subscribe_item](UGC#steam_ugc_subscribe_item) or from the client/browser). If done from the game you are able to "listen" to the callback from the Steam Async Event.
+2. When you get a successful subscription callback this means that your game is now downloading the UGC. You would then check if the item is installed (i.e.: download completed) with [steam_ugc_get_item_install_info](UGC#steam_ugc_get_item_install_info).
+3. If the item is not completely installed, you can use [steam_ugc_get_item_update_info](UGC#steam_ugc_get_item_update_info) to track the download progress.
 
 The following sections explain all the functions required to get UGC functioning in GameMaker:
 
@@ -33,80 +33,80 @@ The following sections explain all the functions required to get UGC functioning
 
 The following functions are essentially "wrapper" functions for those supplied in the Steam API for creating and uploading content to their servers. As such, we recommend that you read over the linked Steam documentation before using them to gain a greater understanding of how they work: [Creating And Uploading Content](https://partner.steamgames.com/documentation/ugc#CreateUploadContent).
 
-* [steam_ugc_create_item](ugc.md#steam_ugc_create_item)
-* [steam_ugc_delete_item](ugc.md#steam_ugc_delete_item)
-* [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update)
-* [steam_ugc_set_item_title](ugc.md#steam_ugc_set_item_title)
-* [steam_ugc_set_item_description](ugc.md#steam_ugc_set_item_description)
-* [steam_ugc_set_item_visibility](ugc.md#steam_ugc_set_item_visibility)
-* [steam_ugc_set_item_tags](ugc.md#steam_ugc_set_item_tags)
-* [steam_ugc_set_item_content](ugc.md#steam_ugc_set_item_content)
-* [steam_ugc_set_item_preview](ugc.md#steam_ugc_set_item_preview)
-* [steam_ugc_submit_item_update](ugc.md#steam_ugc_submit_item_update)
-* [steam_ugc_get_item_update_progress](ugc.md#steam_ugc_get_item_update_progress)
+* [steam_ugc_create_item](UGC#steam_ugc_create_item)
+* [steam_ugc_delete_item](UGC#steam_ugc_delete_item)
+* [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update)
+* [steam_ugc_set_item_title](UGC#steam_ugc_set_item_title)
+* [steam_ugc_set_item_description](UGC#steam_ugc_set_item_description)
+* [steam_ugc_set_item_visibility](UGC#steam_ugc_set_item_visibility)
+* [steam_ugc_set_item_tags](UGC#steam_ugc_set_item_tags)
+* [steam_ugc_set_item_content](UGC#steam_ugc_set_item_content)
+* [steam_ugc_set_item_preview](UGC#steam_ugc_set_item_preview)
+* [steam_ugc_submit_item_update](UGC#steam_ugc_submit_item_update)
+* [steam_ugc_get_item_update_progress](UGC#steam_ugc_get_item_update_progress)
 
 ## Consuming Content
 
 Once your user content has been created and the workshop has it available for download, people can subscribe to it through the Steam App or through the Web portal. However GameMaker also includes the following functions to use the Steam API for creating and canceling subscriptions as well as for getting information about what the user is subscribed to currently:
 
-* [steam_ugc_subscribe_item](ugc.md#steam_ugc_subscribe_item)
-* [steam_ugc_unsubscribe_item](ugc.md#steam_ugc_unsubscribe_item)
-* [steam_ugc_num_subscribed_items](ugc.md#steam_ugc_num_subscribed_items)
-* [steam_ugc_get_subscribed_items](ugc.md#steam_ugc_get_subscribed_items)
-* [steam_ugc_get_item_install_info](ugc.md#steam_ugc_get_item_install_info)
-* [steam_ugc_get_item_update_info](ugc.md#steam_ugc_get_item_update_info)
-* [steam_ugc_request_item_details](ugc.md#steam_ugc_request_item_details)
+* [steam_ugc_subscribe_item](UGC#steam_ugc_subscribe_item)
+* [steam_ugc_unsubscribe_item](UGC#steam_ugc_unsubscribe_item)
+* [steam_ugc_num_subscribed_items](UGC#steam_ugc_num_subscribed_items)
+* [steam_ugc_get_subscribed_items](UGC#steam_ugc_get_subscribed_items)
+* [steam_ugc_get_item_install_info](UGC#steam_ugc_get_item_install_info)
+* [steam_ugc_get_item_update_info](UGC#steam_ugc_get_item_update_info)
+* [steam_ugc_request_item_details](UGC#steam_ugc_request_item_details)
 
 ## Querying Content
 
 There are also a large number of functions available to query the Steam API about the UGC items available:
 
-* [steam_is_screenshot_requested](ugc.md#steam_is_screenshot_requested)
-* [steam_send_screenshot](ugc.md#steam_send_screenshot)
-* [steam_ugc_create_item](ugc.md#steam_ugc_create_item)
-* [steam_ugc_delete_item](ugc.md#steam_ugc_delete_item)
-* [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update)
-* [steam_ugc_set_item_title](ugc.md#steam_ugc_set_item_title)
-* [steam_ugc_set_item_description](ugc.md#steam_ugc_set_item_description)
-* [steam_ugc_set_item_visibility](ugc.md#steam_ugc_set_item_visibility)
-* [steam_ugc_set_item_tags](ugc.md#steam_ugc_set_item_tags)
-* [steam_ugc_set_item_content](ugc.md#steam_ugc_set_item_content)
-* [steam_ugc_set_item_preview](ugc.md#steam_ugc_set_item_preview)
-* [steam_ugc_submit_item_update](ugc.md#steam_ugc_submit_item_update)
-* [steam_ugc_get_item_update_progress](ugc.md#steam_ugc_get_item_update_progress)
-* [steam_ugc_subscribe_item](ugc.md#steam_ugc_subscribe_item)
-* [steam_ugc_unsubscribe_item](ugc.md#steam_ugc_unsubscribe_item)
-* [steam_ugc_num_subscribed_items](ugc.md#steam_ugc_num_subscribed_items)
-* [steam_ugc_get_subscribed_items](ugc.md#steam_ugc_get_subscribed_items)
-* [steam_ugc_get_item_install_info](ugc.md#steam_ugc_get_item_install_info)
-* [steam_ugc_get_item_update_info](ugc.md#steam_ugc_get_item_update_info)
-* [steam_ugc_request_item_details](ugc.md#steam_ugc_request_item_details)
-* [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)
-* [steam_ugc_create_query_user_ex](ugc.md#steam_ugc_create_query_user_ex)
-* [steam_ugc_create_query_all](ugc.md#steam_ugc_create_query_all)
-* [steam_ugc_create_query_all_ex](ugc.md#steam_ugc_create_query_all_ex)
-* [steam_ugc_query_set_cloud_filename_filter](ugc.md#steam_ugc_query_set_cloud_filename_filter)
-* [steam_ugc_query_set_match_any_tag](ugc.md#steam_ugc_query_set_match_any_tag)
-* [steam_ugc_query_set_search_text](ugc.md#steam_ugc_query_set_search_text)
-* [steam_ugc_query_set_ranked_by_trend_days](ugc.md#steam_ugc_query_set_ranked_by_trend_days)
-* [steam_ugc_query_add_required_tag](ugc.md#steam_ugc_query_add_required_tag)
-* [steam_ugc_query_add_excluded_tag](ugc.md#steam_ugc_query_add_excluded_tag)
-* [steam_ugc_query_set_return_long_description](ugc.md#steam_ugc_query_set_return_long_description)
-* [steam_ugc_query_set_return_total_only](ugc.md#steam_ugc_query_set_return_total_only)
-* [steam_ugc_query_set_allow_cached_response](ugc.md#steam_ugc_query_set_allow_cached_response)
-* [steam_ugc_send_query](ugc.md#steam_ugc_send_query)
-* [steam_ugc_download](ugc.md#steam_ugc_download)
+* [steam_is_screenshot_requested](UGC#steam_is_screenshot_requested)
+* [steam_send_screenshot](UGC#steam_send_screenshot)
+* [steam_ugc_create_item](UGC#steam_ugc_create_item)
+* [steam_ugc_delete_item](UGC#steam_ugc_delete_item)
+* [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update)
+* [steam_ugc_set_item_title](UGC#steam_ugc_set_item_title)
+* [steam_ugc_set_item_description](UGC#steam_ugc_set_item_description)
+* [steam_ugc_set_item_visibility](UGC#steam_ugc_set_item_visibility)
+* [steam_ugc_set_item_tags](UGC#steam_ugc_set_item_tags)
+* [steam_ugc_set_item_content](UGC#steam_ugc_set_item_content)
+* [steam_ugc_set_item_preview](UGC#steam_ugc_set_item_preview)
+* [steam_ugc_submit_item_update](UGC#steam_ugc_submit_item_update)
+* [steam_ugc_get_item_update_progress](UGC#steam_ugc_get_item_update_progress)
+* [steam_ugc_subscribe_item](UGC#steam_ugc_subscribe_item)
+* [steam_ugc_unsubscribe_item](UGC#steam_ugc_unsubscribe_item)
+* [steam_ugc_num_subscribed_items](UGC#steam_ugc_num_subscribed_items)
+* [steam_ugc_get_subscribed_items](UGC#steam_ugc_get_subscribed_items)
+* [steam_ugc_get_item_install_info](UGC#steam_ugc_get_item_install_info)
+* [steam_ugc_get_item_update_info](UGC#steam_ugc_get_item_update_info)
+* [steam_ugc_request_item_details](UGC#steam_ugc_request_item_details)
+* [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)
+* [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex)
+* [steam_ugc_create_query_all](UGC#steam_ugc_create_query_all)
+* [steam_ugc_create_query_all_ex](UGC#steam_ugc_create_query_all_ex)
+* [steam_ugc_query_set_cloud_filename_filter](UGC#steam_ugc_query_set_cloud_filename_filter)
+* [steam_ugc_query_set_match_any_tag](UGC#steam_ugc_query_set_match_any_tag)
+* [steam_ugc_query_set_search_text](UGC#steam_ugc_query_set_search_text)
+* [steam_ugc_query_set_ranked_by_trend_days](UGC#steam_ugc_query_set_ranked_by_trend_days)
+* [steam_ugc_query_add_required_tag](UGC#steam_ugc_query_add_required_tag)
+* [steam_ugc_query_add_excluded_tag](UGC#steam_ugc_query_add_excluded_tag)
+* [steam_ugc_query_set_return_long_description](UGC#steam_ugc_query_set_return_long_description)
+* [steam_ugc_query_set_return_total_only](UGC#steam_ugc_query_set_return_total_only)
+* [steam_ugc_query_set_allow_cached_response](UGC#steam_ugc_query_set_allow_cached_response)
+* [steam_ugc_send_query](UGC#steam_ugc_send_query)
+* [steam_ugc_download](UGC#steam_ugc_download)
 
 ## Constants
 
 This section also provides a set of constants to be used along side the functions provided above:
 
-* [UGCFileType](ugc.md#ugcfiletype)
-* [UGCFileVisibility](ugc.md#ugcfilevisibility)
-* [UGCListSortOrder](ugc.md#ugclistsortorder)
-* [UGCListType](ugc.md#ugclisttype)
-* [UGCMatchType](ugc.md#ugcmatchtype)
-* [UGCQueryType](ugc.md#ugcquerytype)
+* [UGCFileType](UGC#ugcfiletype)
+* [UGCFileVisibility](UGC#ugcfilevisibility)
+* [UGCListSortOrder](UGC#ugclistsortorder)
+* [UGCListType](UGC#ugclisttype)
+* [UGCMatchType](UGC#ugcmatchtype)
+* [UGCQueryType](UGC#ugcquerytype)
 
 <br>
 
@@ -117,11 +117,11 @@ This section also provides a set of constants to be used along side the function
 # steam_is_screenshot_requested
 
 This function will poll the Steam API to see if the key for taking a screenshot of the game has been pressed. The function will only return `true` for one step (game tick) when the key is pressed, and will return `false` at all other times.
-Please note that if the screenshot key is pressed, this function will only return `true` once for each step that it is pressed, and return `false` for any subsequent calls *within the same step* . For example, if a screenshot is requested in the current frame and you call this function in the Step event to find that out, you will get `true`; however, if you call it again in Draw GUI to check whether a screenshot was requested, you will get `false` as the function had already been "used up" in the [Step Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm). To use the function's return value multiple times within the same frame, it is recommended to store it in a variable and read that instead of calling the function again.
+Please note that if the screenshot key is pressed, this function will only return `true` once for each step that it is pressed, and return `false` for any subsequent calls *within the same step* . For example, if a screenshot is requested in the current frame and you call this function in the Step event to find that out, you will get `true`; however, if you call it again in Draw GUI to check whether a screenshot was requested, you will get `false` as the function had already been "used up" in the [Step Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Object_Events.htm). To use the function's return value multiple times within the same frame, it is recommended to store it in a variable and read that instead of calling the function again.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
->  This function does not take a screenshot for you. This only signals that the key has been pressed and you must use the GameMaker functions [screen_save](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save.htm) or [screen_save_part](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save_part.htm) to save a local copy of the file to be uploaded.
+>  This function does not take a screenshot for you. This only signals that the key has been pressed and you must use the GameMaker functions [screen_save](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save.htm) or [screen_save_part](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save_part.htm) to save a local copy of the file to be uploaded.
 
 <br>
 
@@ -135,7 +135,7 @@ Please note that if the screenshot key is pressed, this function will only retur
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -162,7 +162,7 @@ The above code will poll the Steam API for a screenshot request. If there is one
 
 # steam_send_screenshot
 
-With this function you can upload a screenshot to the Steam Community profile page of the currently logged in user. The filename you supply is the name of the local file that was created when you took the screenshot using the GameMaker functions [screen_save](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save.htm) or [screen_save_part](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save_part.htm). The width and height define the image size, and the function will return a value of 0 if it fails for whatever reason and a value greater than 0 if it succeeds.
+With this function you can upload a screenshot to the Steam Community profile page of the currently logged in user. The filename you supply is the name of the local file that was created when you took the screenshot using the GameMaker functions [screen_save](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save.htm) or [screen_save_part](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Cameras_And_Display/screen_save_part.htm). The width and height define the image size, and the function will return a value of 0 if it fails for whatever reason and a value greater than 0 if it succeeds.
 
 <br>
 
@@ -174,15 +174,15 @@ With this function you can upload a screenshot to the Steam Community profile pa
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the image file to upload.|
-|width|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The width of the image.|
-|height|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The height of the image.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the image file to upload.|
+|width|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The width of the image.|
+|height|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The height of the image.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -210,9 +210,9 @@ The above code will poll the Steam API for a screenshot request. If there is one
 # steam_ugc_create_item
 
 This function is used to prepare the Workshop API and generate a published file ID for the item to be added. The function *must* be called before doing anything else with the item to be uploaded, as you will be required to use the unique published ID value that it returns in the Steam Async Event for updating.
-This is an asynchronous function that will return an asynchronous id and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous id and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -224,28 +224,28 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
-|file_type|[UGCFileType](ugc.md#ugcfiletype)|One of the available file type constants (see [UGCFileType](ugc.md#ugcfiletype) constants).|
+|consumer_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
+|file_type|[UGCFileType](UGC#ugcfiletype)|One of the available file type constants (see [UGCFileType](UGC#ugcfiletype) constants).|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_create_item"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
-|legal_agreement_required|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` (see the [Steam docs](https://partner.steamgames.com/documentation/ugc#Legal) for more details)|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) function).|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_create_item"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|legal_agreement_required|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` (see the [Steam docs](https://partner.steamgames.com/documentation/ugc#Legal) for more details)|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) function).|
 
 <br>
 
@@ -283,9 +283,9 @@ The above code checks the event type and if it is "ugc_create_item" then it retr
 # steam_ugc_delete_item
 
 This function attempts to delete a previously published UGC item.
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -297,25 +297,25 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_item_delete"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_item_delete"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
 
 <br>
 
@@ -336,7 +336,7 @@ The above code creates a deletion request for `ugc_query_handle`.
 
 # steam_ugc_start_item_update
 
-This function must be called before adding or updating information on a UGC item. You need to supply the unique App ID for your game on Steam, along with the unique published file ID that was returned for the item when you created it using the function [steam_ugc_create_item](ugc.md#steam_ugc_create_item). The function will return a unique update handle for the item, which you can then use in the UGC item functions to update (or add) information for uploading.
+This function must be called before adding or updating information on a UGC item. You need to supply the unique App ID for your game on Steam, along with the unique published file ID that was returned for the item when you created it using the function [steam_ugc_create_item](UGC#steam_ugc_create_item). The function will return a unique update handle for the item, which you can then use in the UGC item functions to update (or add) information for uploading.
 
 <br>
 
@@ -348,14 +348,14 @@ This function must be called before adding or updating information on a UGC item
 
 |Argument|Type|Description|
 |----|----|----|
-|consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique published file ID value for the item.|
+|consumer_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique published file ID value for the item.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -400,14 +400,14 @@ The function will return `true` if the API was successfully accessed and `false`
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title (max 128 characters) to be used for the item.|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|title|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title (max 128 characters) to be used for the item.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -432,14 +432,14 @@ The function will return `true` if the API was successfully accessed and `false`
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description (max 8000 characters) to be used for the item.|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|description|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description (max 8000 characters) to be used for the item.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -451,7 +451,7 @@ The function will return `true` if the API was successfully accessed and `false`
 
 # steam_ugc_set_item_visibility
 
-This function will set the visibility of the given item, using one of the [UGCFileVisibility](ugc.md#ugcfilevisibility) constants.
+This function will set the visibility of the given item, using one of the [UGCFileVisibility](UGC#ugcfilevisibility) constants.
 The function will return `true` if the API was successfully accessed and `false` if there was an issue.
 
 <br>
@@ -464,14 +464,14 @@ The function will return `true` if the API was successfully accessed and `false`
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|visibility|[UGCFileVisibility](ugc.md#ugcfilevisibility)|The visibility to be used for the item (see [UGCFileVisibility](ugc.md#ugcfilevisibility) constant)|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|visibility|[UGCFileVisibility](UGC#ugcfilevisibility)|The visibility to be used for the item (see [UGCFileVisibility](UGC#ugcfilevisibility) constant)|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -496,14 +496,14 @@ The function will return `true` if the API was successfully accessed and `false`
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|tags|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tags (as an string JSON array) to be used for the item.|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|tags|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tags (as an string JSON array) to be used for the item.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -528,14 +528,14 @@ The function will return `true` if the API was successfully accessed and `false`
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|content|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The content path to be used for the item|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|content|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The content path to be used for the item|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -580,14 +580,14 @@ The function will return `true` if the API was successfully accessed and `false`
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|preview|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The preview image (JPG, GIF or PNG - max size 1MB) to be used for the item.|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|preview|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The preview image (JPG, GIF or PNG - max size 1MB) to be used for the item.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -620,9 +620,9 @@ The above code gets the game ID, then uses that along with a previously stored p
 # steam_ugc_submit_item_update
 
 This function will submit the UGC item indexed by the given handle to the Steam Workshop servers, adding the change notes to be used for the given item.
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -634,27 +634,27 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update))|
-|change_note|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The change notes to be used for the item.|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update))|
+|change_note|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The change notes to be used for the item.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_update_item"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
-|legal_agreement_required|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` (see the [Steam docs](https://partner.steamgames.com/documentation/ugc#Legal) for more details)|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_update_item"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|legal_agreement_required|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` (see the [Steam docs](https://partner.steamgames.com/documentation/ugc#Legal) for more details)|
 
 <br>
 
@@ -686,15 +686,15 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 # steam_ugc_get_item_update_progress
 
-This function can be used to track the update status for an item. You give the item handle (as returned by the function [steam_ugc_start_item_update](ugc.md#steam_ugc_start_item_update)) and an empty [DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) which will then be populated with the update information (see table below).
+This function can be used to track the update status for an item. You give the item handle (as returned by the function [steam_ugc_start_item_update](UGC#steam_ugc_start_item_update)) and an empty [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) which will then be populated with the update information (see table below).
 If there is an error the function will return `false` and the map will be empty, otherwise the function returns `true`.
 
 |Key|Type|Description|
 |----|----|----|
-|status_code|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam status code|
-|status_string|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string for the current status|
-|bytes_processed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes processed so far|
-|bytes_total|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of bytes in the update|
+|status_code|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam status code|
+|status_string|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string for the current status|
+|bytes_processed|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes processed so far|
+|bytes_total|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of bytes in the update|
 
 <br>
 
@@ -706,14 +706,14 @@ If there is an error the function will return `false` and the map will be empty,
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated.|
-|info_map|[DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map|
+|ugc_update_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated.|
+|info_map|[DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -733,7 +733,7 @@ draw_text(32, 45, "bytes processed:" +string(_processed));
 draw_text(32, 60, "bytes total:" + string(_total));
 ds_map_destroy(_uploadMap);
 ```
-The above code will query the upload status of the item indexed in the global variable "itemHandle", using a [DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) to store the information. This is then parsed and the resulting values drawn to the screen.
+The above code will query the upload status of the item indexed in the global variable "itemHandle", using a [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) to store the information. This is then parsed and the resulting values drawn to the screen.
 
 <br>
 
@@ -746,9 +746,9 @@ The above code will query the upload status of the item indexed in the global va
 # steam_ugc_subscribe_item
 
 This function can be used to subscribe to a UGC item.
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -760,26 +760,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to subscribe to.|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to subscribe to.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_subscribe_item"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Variable_Functions/int64.htm) function, before passing it to subsequent functions|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_subscribe_item"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) function, before passing it to subsequent functions|
 
 <br>
 
@@ -801,9 +801,9 @@ The above code will subscribe (and download) the item with the file ID stored in
 # steam_ugc_unsubscribe_item
 
 This function can be used to unsubscribe from a UGC item.
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -815,26 +815,26 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to unsubscribe from.|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to unsubscribe from.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_unsubscribe_item"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
-|published_file_id|[Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Variable_Functions/int64.htm) function)|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_unsubscribe_item"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|published_file_id|[Any](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm#variable)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) function)|
 
 <br>
 
@@ -869,7 +869,7 @@ This function can be used to get the number of items that the current user has s
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -903,13 +903,13 @@ The function will return `true` if everything is correct and the Steam API is in
 
 |Argument|Type|Description|
 |----|----|----|
-|item_list|[DSList](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Lists/DS_Lists.htm)|A (previously created) DS list index.|
+|item_list|[DS List](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Lists/DS_Lists.htm)|A (previously created) DS list index.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -931,14 +931,14 @@ The above code will create an empty DS list and then populate it with the file I
 
 # steam_ugc_get_item_install_info
 
-This function can be used to retrieve information about any given published file item that has been subscribed to and downloaded to the Steam local storage area for your game. You give the item ID and supply the index to an empty [DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) which will then be populated with the install information (see table below).
+This function can be used to retrieve information about any given published file item that has been subscribed to and downloaded to the Steam local storage area for your game. You give the item ID and supply the index to an empty [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) which will then be populated with the install information (see table below).
 If the item exists (i.e.: as been subscribed and download was complete) then the function will return `true` and populate the map, otherwise it will return `false` and the map will remain empty.
 
 |Key|Type|Description|
 |----|----|----|
-|size_on_disk|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The file size on disk (in bytes)|
-|legacy_item|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` depending on whether it is a legacy file or not|
-|folder|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is the full path to the installed content (please refer to "Item Installation" in Steam SDK docs, as "legacy" items uploaded with the old method, are treated differently)|
+|size_on_disk|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The file size on disk (in bytes)|
+|legacy_item|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` or `false` depending on whether it is a legacy file or not|
+|folder|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is the full path to the installed content (please refer to "Item Installation" in Steam SDK docs, as "legacy" items uploaded with the old method, are treated differently)|
 
 <br>
 
@@ -950,14 +950,14 @@ If the item exists (i.e.: as been subscribed and download was complete) then the
 
 |Argument|Type|Description|
 |----|----|----|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated.|
-|info_map|[DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map index.|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated.|
+|info_map|[DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map index.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -979,15 +979,15 @@ The above code will query the install status of the item indexed in the global v
 
 # steam_ugc_get_item_update_info
 
-This function can be used to retrieve information about the current download state for the given file ID. You give the item ID and supply the index to an empty [DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) which will then be populated with the update information (see table below).
+This function can be used to retrieve information about the current download state for the given file ID. You give the item ID and supply the index to an empty [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) which will then be populated with the update information (see table below).
 If the item exists then the function will return `true` and populate the map, otherwise it will return `false` and the map will remain empty.
 
 |Key|Type|Description|
 |----|----|----|
-|needs_update|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item needs an update or not|
-|is_downloading|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item is currently downloading or not|
-|bytes_downloaded|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes that has been downloaded|
-|bytes_total|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total size (number of bytes) required for the item on disk|
+|needs_update|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item needs an update or not|
+|is_downloading|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item is currently downloading or not|
+|bytes_downloaded|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes that has been downloaded|
+|bytes_total|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The total size (number of bytes) required for the item on disk|
 
 <br>
 
@@ -999,14 +999,14 @@ If the item exists then the function will return `true` and populate the map, ot
 
 |Argument|Type|Description|
 |----|----|----|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to be checked.|
-|info_map|[DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map index.|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to be checked.|
+|info_map|[DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map index.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1024,7 +1024,7 @@ if _info
     draw_text(32, 60, "bytes_total: " + string(_info_map[? "bytes_total"]));
 }
 ```
-The above code will query the download status of the item indexed in the global variable "fileID", using a [DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) to store the information.
+The above code will query the download status of the item indexed in the global variable "fileID", using a [DS Map](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm) to store the information.
 
 <br>
 
@@ -1037,9 +1037,9 @@ The above code will query the download status of the item indexed in the global 
 # steam_ugc_request_item_details
 
 This function can be used to retrieve information about a given file ID. You give the file ID and supply a maximum age for checking (see the Steam docs for more information).
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -1051,63 +1051,63 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to be checked.|
-|max_age_seconds|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The age of the data to check (recommended 30 - 60 seconds).|
+|published_file_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to be checked.|
+|max_age_seconds|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The age of the data to check (recommended 30 - 60 seconds).|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_item_details"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
-|cached_data|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` if the returned details are from the local cache or `false` if they are taken from the server|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Variable_Functions/int64.htm) function)|
-|file_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of file used|
-|creator_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item creator|
-|consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item consumer|
-|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title of the item|
-|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the item|
-|steam_id_owner|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item owner|
-|time_created|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time the item was first created|
-|time_uploaded|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time the item was updated|
-|time_added_to_user_list|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that the item was subscribed to|
-|visibility|[UGCFileVisibility](ugc.md#ugcfilevisibility)|The visibility of the item (see [UGCFileVisibility](ugc.md#ugcfilevisibility) constant)|
-|banned|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been banned or not|
-|accepted_for_use|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been accepted for use or not|
-|tags_truncated|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|Short version of the tags as an array|
-|tags|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An array of the tags for the item|
-|handle_file|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file handle for the item|
-|handle_preview_file|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the image preview for the item (can be used with [steam_ugc_download](ugc.md#steam_ugc_download) to download a preview image)|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the item file|
-|file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the item file|
-|preview_file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the preview image|
-|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full URL for the item|
-|up_votes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of up-votes received|
-|down_votes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of down-votes received|
-|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The overall score of the item|
-|account_id_owner|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The account ID from the Steam ID owner (this can be used in function [steam_ugc_create_query_user_ex](ugc.md#steam_ugc_create_query_user_ex))|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_item_details"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|cached_data|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` if the returned details are from the local cache or `false` if they are taken from the server|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) function)|
+|file_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of file used|
+|creator_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item creator|
+|consumer_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item consumer|
+|title|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title of the item|
+|description|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the item|
+|steam_id_owner|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item owner|
+|time_created|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The time the item was first created|
+|time_uploaded|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time the item was updated|
+|time_added_to_user_list|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that the item was subscribed to|
+|visibility|[UGCFileVisibility](UGC#ugcfilevisibility)|The visibility of the item (see [UGCFileVisibility](UGC#ugcfilevisibility) constant)|
+|banned|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been banned or not|
+|accepted_for_use|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been accepted for use or not|
+|tags_truncated|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm)|Short version of the tags as an array|
+|tags|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An array of the tags for the item|
+|handle_file|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file handle for the item|
+|handle_preview_file|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the image preview for the item (can be used with [steam_ugc_download](UGC#steam_ugc_download) to download a preview image)|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the item file|
+|file_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the item file|
+|preview_file_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the preview image|
+|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full URL for the item|
+|up_votes|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of up-votes received|
+|down_votes|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of down-votes received|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The overall score of the item|
+|account_id_owner|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The account ID from the Steam ID owner (this can be used in function [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex))|
 
 <br>
 
 **Example:**
 
-In this example we send off a details request for an item and then parse the resulting [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map to set some variables. First we send off the request:
+In this example we send off a details request for an item and then parse the resulting [async_load](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map to set some variables. First we send off the request:
 
 ```gml
 steam_details = steam_ugc_request_item_details(global.fileID, 60);
 ```
-The above code will request details on the item with the file ID stored in the global variable and will trigger a [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the returned information. In this event we can then parse the map and store some of the values in variables which can then be used to display the information to the user:
+The above code will request details on the item with the file ID stored in the global variable and will trigger a [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the returned information. In this event we can then parse the map and store some of the values in variables which can then be used to display the information to the user:
 
 ```gml
 var _map_id = async_load[? "id"];
@@ -1135,8 +1135,8 @@ if (_map_id == steam_details) && (_result == ugc_result_success)
 
 # steam_ugc_create_query_user
 
-This function can be used to query the UGC database. The function automatically uses the default ID for the app, user and assumes that the query is being done by the consumer (rather than the creator). The function requires you to use the following constants for the type of data to query ([UGCListType](ugc.md#ugclisttype)), the type of item to match ([UGCMatchType](ugc.md#ugcmatchtype)) and the order in which the returned items will be sorted ([UGCListSortOrder](ugc.md#ugclistsortorder)), as well as a page number - note that a query will return a *maximum* number of 50 items.
-The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](ugc.md#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
+This function can be used to query the UGC database. The function automatically uses the default ID for the app, user and assumes that the query is being done by the consumer (rather than the creator). The function requires you to use the following constants for the type of data to query ([UGCListType](UGC#ugclisttype)), the type of item to match ([UGCMatchType](UGC#ugcmatchtype)) and the order in which the returned items will be sorted ([UGCListSortOrder](UGC#ugclistsortorder)), as well as a page number - note that a query will return a *maximum* number of 50 items.
+The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](UGC#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
 
 <br>
 
@@ -1148,16 +1148,16 @@ The function returns a unique query handle value which should be stored in a var
 
 |Argument|Type|Description|
 |----|----|----|
-|list_type|[UGCListType](ugc.md#ugclisttype)|The type of data list to create|
-|match_type|[UGCMatchType](ugc.md#ugcmatchtype)|The type of UGC items to query|
-|sort_order|[UGCListSortOrder](ugc.md#ugclistsortorder)|The way that data should be ordered|
-|page|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query.|
+|list_type|[UGCListType](UGC#ugclisttype)|The type of data list to create|
+|match_type|[UGCMatchType](UGC#ugcmatchtype)|The type of UGC items to query|
+|sort_order|[UGCListSortOrder](UGC#ugclistsortorder)|The way that data should be ordered|
+|page|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1178,8 +1178,8 @@ The above code creates a query request and stores its handle in a variable for f
 
 # steam_ugc_create_query_user_ex
 
-This function can be used to query the UGC database. The function requires the ID value for the user and the ID of the game that is going to consume the item and/or the ID of the game that created the item. You also need to use the following constants for the type of data to query ([UGCListType](ugc.md#ugclisttype)), the type of item to query ([UGCMatchType](ugc.md#ugcmatchtype)) and the order in which the returned items will be sorted ([UGCListSortOrder](ugc.md#ugclistsortorder)), as well as a page number - note that a query will return a *maximum* number of 50 items.
-The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](ugc.md#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
+This function can be used to query the UGC database. The function requires the ID value for the user and the ID of the game that is going to consume the item and/or the ID of the game that created the item. You also need to use the following constants for the type of data to query ([UGCListType](UGC#ugclisttype)), the type of item to query ([UGCMatchType](UGC#ugcmatchtype)) and the order in which the returned items will be sorted ([UGCListSortOrder](UGC#ugclistsortorder)), as well as a page number - note that a query will return a *maximum* number of 50 items.
+The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](UGC#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
 
 <br>
 
@@ -1191,19 +1191,19 @@ The function returns a unique query handle value which should be stored in a var
 
 |Argument|Type|Description|
 |----|----|----|
-|list_type|[UGCListType](ugc.md#ugclisttype)|The type of data list to create|
-|match_type|[UGCMatchType](ugc.md#ugcmatchtype)|The type of UGC items to query|
-|sort_order|[UGCListSortOrder](ugc.md#ugclistsortorder)|The way that data should be ordered|
-|page|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
-|account_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam account ID|
-|creator_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item creator app ID|
-|consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The consumer app ID|
+|list_type|[UGCListType](UGC#ugclisttype)|The type of data list to create|
+|match_type|[UGCMatchType](UGC#ugcmatchtype)|The type of UGC items to query|
+|sort_order|[UGCListSortOrder](UGC#ugclistsortorder)|The way that data should be ordered|
+|page|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
+|account_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam account ID|
+|creator_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The item creator app ID|
+|consumer_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The consumer app ID|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1224,8 +1224,8 @@ The above code creates a query request and stores its handle in a variable for f
 
 # steam_ugc_create_query_all
 
-This function can be used to query the UGC database using some predefined query types. The function requires the following constants for the type of query to create ([UGCQueryType](ugc.md#ugcquerytype)), the type of item to match ([UGCMatchType](ugc.md#ugcmatchtype)) and the page number to query - note that a query will return a *maximum* number of 50 items.
-The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](ugc.md#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
+This function can be used to query the UGC database using some predefined query types. The function requires the following constants for the type of query to create ([UGCQueryType](UGC#ugcquerytype)), the type of item to match ([UGCMatchType](UGC#ugcmatchtype)) and the page number to query - note that a query will return a *maximum* number of 50 items.
+The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](UGC#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
 
 <br>
 
@@ -1237,15 +1237,15 @@ The function returns a unique query handle value which should be stored in a var
 
 |Argument|Type|Description|
 |----|----|----|
-|query_type|[UGCQueryType](ugc.md#ugcquerytype)|The type of query to create|
-|match_type|[UGCMatchType](ugc.md#ugcmatchtype)|The type of UGC items to query|
-|page|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
+|query_type|[UGCQueryType](UGC#ugcquerytype)|The type of query to create|
+|match_type|[UGCMatchType](UGC#ugcmatchtype)|The type of UGC items to query|
+|page|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1266,8 +1266,8 @@ The above code creates a general query request and stores its handle in a variab
 
 # steam_ugc_create_query_all_ex
 
-This function can be used to query the UGC database. The function requires the ID of the game that is going to consume the item and/or the ID of the game that created the item, and you need to use the following constants for the type of query to create ([UGCQueryType](ugc.md#ugcquerytype)), the type of item to match ([UGCMatchType](ugc.md#ugcmatchtype)) and the page number to query. Note that a query will return a *maximum* number of 50 items.
-The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](ugc.md#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
+This function can be used to query the UGC database. The function requires the ID of the game that is going to consume the item and/or the ID of the game that created the item, and you need to use the following constants for the type of query to create ([UGCQueryType](UGC#ugcquerytype)), the type of item to match ([UGCMatchType](UGC#ugcmatchtype)) and the page number to query. Note that a query will return a *maximum* number of 50 items.
+The function returns a unique query handle value which should be stored in a variable for use in the other query functions. Note that this function only prepares the query but does not actually send it - for that you must call the function [steam_ugc_send_query](UGC#steam_ugc_send_query) - and you can use further `steam_ugc_query_*()` functions to refine the search request before it is actually sent.
 
 <br>
 
@@ -1279,17 +1279,17 @@ The function returns a unique query handle value which should be stored in a var
 
 |Argument|Type|Description|
 |----|----|----|
-|query_type|[UGCQueryType](ugc.md#ugcquerytype)|The type of query to create|
-|match_type|[UGCMatchType](ugc.md#ugcmatchtype)|The type of UGC items to query|
-|page|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
-|creator_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item creator's app ID|
-|consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The consumer's app ID|
+|query_type|[UGCQueryType](UGC#ugcquerytype)|The type of query to create|
+|match_type|[UGCMatchType](UGC#ugcmatchtype)|The type of UGC items to query|
+|page|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
+|creator_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The item creator's app ID|
+|consumer_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The consumer's app ID|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1310,7 +1310,7 @@ The above code creates a query request and stores its handle in a variable for f
 
 # steam_ugc_query_set_cloud_filename_filter
 
-This function can be used to further filter any given UGC query, specifically to check and see if a Workshop item file name must match or not. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is either `true` or `false`, depending on whether you require the file names to match.
+This function can be used to further filter any given UGC query, specifically to check and see if a Workshop item file name must match or not. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is either `true` or `false`, depending on whether you require the file names to match.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1323,14 +1323,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|match_cloud_filename|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets whether the UGC item file name should match or not.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|match_cloud_filename|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets whether the UGC item file name should match or not.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1356,7 +1356,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_set_match_any_tag
 
-This function can be used to further filter any given UGC query, specifically to switch on or off tag matching. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is either `true` or `false`, depending on whether you require a check for matching tags.
+This function can be used to further filter any given UGC query, specifically to switch on or off tag matching. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is either `true` or `false`, depending on whether you require a check for matching tags.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1369,14 +1369,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|match_any_tag|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets whether the UGC item tags should match anything or not.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|match_any_tag|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets whether the UGC item tags should match anything or not.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1402,7 +1402,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_set_search_text
 
-This function can be used to further filter any given UGC query, specifically to search for the given string in the title and description of the UGC items. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is a string you want to use as the search term.
+This function can be used to further filter any given UGC query, specifically to search for the given string in the title and description of the UGC items. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is a string you want to use as the search term.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1415,14 +1415,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|search_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The search text to use for the query.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|search_text|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The search text to use for the query.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1447,7 +1447,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_set_ranked_by_trend_days
 
-This function can be used to further filter any UGC query made using the `ugc_query_RankedByTrend` constant ([UGCQueryType](ugc.md#ugcquerytype)), specifically to search over a number of days. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is the number of days over which you want the query to run.
+This function can be used to further filter any UGC query made using the `ugc_query_RankedByTrend` constant ([UGCQueryType](UGC#ugcquerytype)), specifically to search over a number of days. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is the number of days over which you want the query to run.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1460,14 +1460,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|days|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of days to query.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|days|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of days to query.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1492,7 +1492,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_add_required_tag
 
-This function can be used to further filter any given UGC query, specifically to search only those UGC items with the given tag. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is a string you want to use as the tag to include.
+This function can be used to further filter any given UGC query, specifically to search only those UGC items with the given tag. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is a string you want to use as the tag to include.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1505,14 +1505,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag name to include.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|tag_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag name to include.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1537,7 +1537,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_add_excluded_tag
 
-This function can be used to further filter any given UGC query, specifically to exclude a given UGC from the query request. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is a string you want to use as the tag to exclude.
+This function can be used to further filter any given UGC query, specifically to exclude a given UGC from the query request. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is a string you want to use as the tag to exclude.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1550,14 +1550,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag name to exclude.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|tag_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag name to exclude.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1582,7 +1582,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_set_return_long_description
 
-This function can be used to further filter any given UGC query, specifically to retrieve the long description text in the call back event triggered when the query was sent. The query handle is the value returned when you created the query (using, for example,  [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is either `true` or `false`.
+This function can be used to further filter any given UGC query, specifically to retrieve the long description text in the call back event triggered when the query was sent. The query handle is the value returned when you created the query (using, for example,  [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is either `true` or `false`.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1595,14 +1595,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|long_description|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query return the long description text.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|long_description|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query return the long description text.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1626,7 +1626,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_set_return_total_only
 
-This function can be used to further filter any given UGC query, specifically to request only the number of results without any other information (meaning that the DS map generated by the send function will contain the key "num_results" without any further map data). The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is either `true` or `false`.
+This function can be used to further filter any given UGC query, specifically to request only the number of results without any other information (meaning that the DS map generated by the send function will contain the key "num_results" without any further map data). The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is either `true` or `false`.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1639,14 +1639,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|total_only|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query return only the total number of hits or not.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|total_only|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query return only the total number of hits or not.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1670,7 +1670,7 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_query_set_allow_cached_response
 
-This function can be used to further filter any given UGC query, specifically to request that the query check the local cache rather than online. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)) and the second argument is either `true` or `false`.
+This function can be used to further filter any given UGC query, specifically to request that the query check the local cache rather than online. The query handle is the value returned when you created the query (using, for example, [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)) and the second argument is either `true` or `false`.
 The function will return `true` if the query filter was correctly set, or `false` otherwise.
 
 <br>
@@ -1683,14 +1683,14 @@ The function will return `true` if the query filter was correctly set, or `false
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
-|cache|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query check the local cache or not.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|cache|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query check the local cache or not.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1717,15 +1717,15 @@ The above code creates a query request and stores its handle in a local variable
 
 This function can be used to send a query request. You first define the query using one of the following functions:
 
-* [steam_ugc_create_query_all](ugc.md#steam_ugc_create_query_all)
-* [steam_ugc_create_query_all_ex](ugc.md#steam_ugc_create_query_all_ex)
-* [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)
-* [steam_ugc_create_query_user_ex](ugc.md#steam_ugc_create_query_user_ex)
+* [steam_ugc_create_query_all](UGC#steam_ugc_create_query_all)
+* [steam_ugc_create_query_all_ex](UGC#steam_ugc_create_query_all_ex)
+* [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)
+* [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex)
 
 which will return a query handle. This handle is then used to set filters, etc. before being used in this function to send off the query request.
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -1737,54 +1737,54 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to send.|
+|ugc_query_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to send.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_query"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
-|cached_data|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` if the returned details are from the local cache or `false` if they are taken from the server|
-|total_matching|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of matching results|
-|num_results|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of results returned (max 50)|
-|results_list|[DSList](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Lists/DS_Lists.htm)|A DS List index, where each list entry is a DS Map index containing details of the particular item (see table below)|
-|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Variable_Functions/int64.htm) function)|
-|file_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of file used|
-|creator_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item creator|
-|consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item consumer|
-|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title of the item|
-|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the item|
-|steam_id_owner|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item owner|
-|time_created|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time the item was first created|
-|time_uploaded|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time the item was updated|
-|time_added_to_user_list|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that the item was subscribed to|
-|visibility|[UGCFileVisibility](ugc.md#ugcfilevisibility)|The visibility of the item|
-|banned|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been banned or not|
-|accepted_for_use|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been accepted for use or not|
-|tags_truncated|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|Short version of the tags as an array|
-|tags|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An array of the tags for the item|
-|handle_file|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file handle for the item|
-|handle_preview_file|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the image preview for the item (can be used with [steam_ugc_download](ugc.md#steam_ugc_download) to download a preview image)|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the item file|
-|file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the item file|
-|preview_file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the preview image|
-|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full URL for the item|
-|up_votes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of upvotes received|
-|down_votes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of downvotes received|
-|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The overall score of the item|
-|account_id_owner|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The account ID from the Steam ID owner (can be used in the function [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user))|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_query"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
+|cached_data|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` if the returned details are from the local cache or `false` if they are taken from the server|
+|total_matching|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of matching results|
+|num_results|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of results returned (max 50)|
+|results_list|[DS List](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Data_Structures/DS_Lists/DS_Lists.htm)|A DS List index, where each list entry is a DS Map index containing details of the particular item (see table below)|
+|published_file_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) function)|
+|file_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of file used|
+|creator_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item creator|
+|consumer_app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item consumer|
+|title|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title of the item|
+|description|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the item|
+|steam_id_owner|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item owner|
+|time_created|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The time the item was first created|
+|time_uploaded|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time the item was updated|
+|time_added_to_user_list|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that the item was subscribed to|
+|visibility|[UGCFileVisibility](UGC#ugcfilevisibility)|The visibility of the item|
+|banned|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been banned or not|
+|accepted_for_use|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been accepted for use or not|
+|tags_truncated|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm)|Short version of the tags as an array|
+|tags|[Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An array of the tags for the item|
+|handle_file|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file handle for the item|
+|handle_preview_file|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the image preview for the item (can be used with [steam_ugc_download](UGC#steam_ugc_download) to download a preview image)|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the item file|
+|file_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the item file|
+|preview_file_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the preview image|
+|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full URL for the item|
+|up_votes|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of upvotes received|
+|down_votes|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of downvotes received|
+|score|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The overall score of the item|
+|account_id_owner|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The account ID from the Steam ID owner (can be used in the function [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user))|
 
 <br>
 
@@ -1809,10 +1809,10 @@ The above code creates a query request and stores its handle in a local variable
 
 # steam_ugc_download
 
-With this function you can download a preview image for any given UGC item. The `ugc_handle` is the unique identifying value for the image (which you can get using the function [steam_ugc_send_query](ugc.md#steam_ugc_send_query)), and the destination filename is the name (and local path within the Steam sandbox) that you wish to give the image file when the download is complete.
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+With this function you can download a preview image for any given UGC item. The `ugc_handle` is the unique identifying value for the image (which you can get using the function [steam_ugc_send_query](UGC#steam_ugc_send_query)), and the destination filename is the name (and local path within the Steam sandbox) that you wish to give the image file when the download is complete.
+This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -1824,29 +1824,29 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|ugc_handle|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the preview to be downloaded.|
-|dest_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filename to save the preview with.|
+|ugc_handle|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the preview to be downloaded.|
+|dest_filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filename to save the preview with.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_create_item"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api) under **EResult** for more details)|
-|original_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This key holds the original name of the image file *on the server* (a string)|
-|dest_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This key holds the image file name you passed in (a string)|
-|ugc_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifying value for the image|
+|id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_create_item"`|
+|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api) under **EResult** for more details)|
+|original_filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This key holds the original name of the image file *on the server* (a string)|
+|dest_filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This key holds the image file name you passed in (a string)|
+|ugc_handle|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifying value for the image|
 
 <br>
 
@@ -1883,15 +1883,15 @@ The above code checks the event type and then creates a sprite from the download
 
 # UGCFileType
 
-These constants specify the way that a shared file will be shared with the community and should be used while creating a new item with [steam_ugc_create_item](ugc.md#steam_ugc_create_item).
+These constants specify the way that a shared file will be shared with the community and should be used while creating a new item with [steam_ugc_create_item](UGC#steam_ugc_create_item).
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  See [Steam Docs](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#EWorkshopFileType) for more details.
 
 These constants are referenced by the following functions:
 
-* [steam_ugc_create_item](ugc.md#steam_ugc_create_item)
+* [steam_ugc_create_item](UGC#steam_ugc_create_item)
 
 <br>
 
@@ -1908,17 +1908,17 @@ These constants are referenced by the following functions:
 
 # UGCFileVisibility
 
-These constants specify possible visibility states that a Workshop item can be in. They are used with the function [steam_ugc_set_item_visibility](ugc.md#steam_ugc_set_item_visibility) and are an async callback parameter for the functions [steam_ugc_request_item_details](ugc.md#steam_ugc_request_item_details) and [steam_ugc_send_query](ugc.md#steam_ugc_send_query).
+These constants specify possible visibility states that a Workshop item can be in. They are used with the function [steam_ugc_set_item_visibility](UGC#steam_ugc_set_item_visibility) and are an async callback parameter for the functions [steam_ugc_request_item_details](UGC#steam_ugc_request_item_details) and [steam_ugc_send_query](UGC#steam_ugc_send_query).
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  See [Steam Docs](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#ERemoteStoragePublishedFileVisibility) for more details.
 
 These constants are referenced by the following functions:
 
-* [steam_ugc_set_item_visibility](ugc.md#steam_ugc_set_item_visibility)
-* [steam_ugc_request_item_details](ugc.md#steam_ugc_request_item_details)
-* [steam_ugc_send_query](ugc.md#steam_ugc_send_query)
+* [steam_ugc_set_item_visibility](UGC#steam_ugc_set_item_visibility)
+* [steam_ugc_request_item_details](UGC#steam_ugc_request_item_details)
+* [steam_ugc_send_query](UGC#steam_ugc_send_query)
 
 <br>
 
@@ -1938,14 +1938,14 @@ These constants are referenced by the following functions:
 
 These constants specify the sorting order of user published UGC lists.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  See [Steam UGC Docs](https://partner.steamgames.com/doc/api/ISteamUGC#EUserUGCListSortOrder) for more details.
 
 These constants are referenced by the following functions:
 
-* [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)
-* [steam_ugc_create_query_user_ex](ugc.md#steam_ugc_create_query_user_ex)
+* [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)
+* [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex)
 
 <br>
 
@@ -1969,14 +1969,14 @@ These constants are referenced by the following functions:
 
 These constants specify the type of published UGC list to obtain.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  See [Steam UGC Docs](https://partner.steamgames.com/doc/api/ISteamUGC#EUserUGCList) for more details.
 
 These constants are referenced by the following functions:
 
-* [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)
-* [steam_ugc_create_query_user_ex](ugc.md#steam_ugc_create_query_user_ex)
+* [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)
+* [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex)
 
 <br>
 
@@ -2002,16 +2002,16 @@ These constants are referenced by the following functions:
 
 These constants specify the types of UGC to obtain.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  See [Steam UGC Docs](https://partner.steamgames.com/doc/api/ISteamUGC#EUGCMatchingUGCType) for more details.
 
 These constants are referenced by the following functions:
 
-* [steam_ugc_create_query_user](ugc.md#steam_ugc_create_query_user)
-* [steam_ugc_create_query_user_ex](ugc.md#steam_ugc_create_query_user_ex)
-* [steam_ugc_create_query_all](ugc.md#steam_ugc_create_query_all)
-* [steam_ugc_create_query_all_ex](ugc.md#steam_ugc_create_query_all_ex)
+* [steam_ugc_create_query_user](UGC#steam_ugc_create_query_user)
+* [steam_ugc_create_query_user_ex](UGC#steam_ugc_create_query_user_ex)
+* [steam_ugc_create_query_all](UGC#steam_ugc_create_query_all)
+* [steam_ugc_create_query_all_ex](UGC#steam_ugc_create_query_all_ex)
 
 <br>
 
@@ -2040,14 +2040,14 @@ These constants are referenced by the following functions:
 
 These constants specify the sorting and filtering for queries across all available UGC.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  See [Steam UGC Docs](https://partner.steamgames.com/doc/api/ISteamUGC#EUGCQuery) for more details.
 
 These constants are referenced by the following functions:
 
-* [steam_ugc_create_query_all](ugc.md#steam_ugc_create_query_all)
-* [steam_ugc_create_query_all_ex](ugc.md#steam_ugc_create_query_all_ex)
+* [steam_ugc_create_query_all](UGC#steam_ugc_create_query_all)
+* [steam_ugc_create_query_all_ex](UGC#steam_ugc_create_query_all_ex)
 
 <br>
 
@@ -2056,14 +2056,14 @@ These constants are referenced by the following functions:
 |`ugc_query_RankedByVote`|Sort by vote popularity all-time|
 |`ugc_query_RankedByPublicationDate`|Sort by publication date descending|
 |`ugc_query_AcceptedForGameRankedByAcceptanceDate`|Sort by date accepted (for mtx items)|
-|`ugc_query_RankedByTrend`|Sort by vote popularity within the given "trend" period (set in [steam_ugc_query_set_ranked_by_trend_days](ugc.md#steam_ugc_query_set_ranked_by_trend_days))|
+|`ugc_query_RankedByTrend`|Sort by vote popularity within the given "trend" period (set in [steam_ugc_query_set_ranked_by_trend_days](UGC#steam_ugc_query_set_ranked_by_trend_days))|
 |`ugc_query_FavoritedByFriendsRankedByPublicationDate`|Filter to items the user's friends have favourited, sorted descending by publication date|
 |`ugc_query_CreatedByFriendsRankedByPublicationDate`|Filter to items created by friends, sorted by publication date descending|
 |`ugc_query_RankedByNumTimesReported`|Sort by report weight descending|
 |`ugc_query_CreatedByFollowedUsersRankedByPublicationDate`|Filter to items created by users that the current user has followed, sorted descending by publication date|
 |`ugc_query_NotYetRated`|Filtered to the user's voting queue|
 |`ugc_query_RankedByTotalVotesAsc`|Sort by total number of votes ascending (used internally for building the user's voting queue)|
-|`ugc_query_RankedByVotesUp`|Sort by number of votes up descending. Will use the "trend" period if specified (set in [steam_ugc_query_set_ranked_by_trend_days](ugc.md#steam_ugc_query_set_ranked_by_trend_days))|
+|`ugc_query_RankedByVotesUp`|Sort by number of votes up descending. Will use the "trend" period if specified (set in [steam_ugc_query_set_ranked_by_trend_days](UGC#steam_ugc_query_set_ranked_by_trend_days))|
 |`ugc_query_RankedByTextSearch`|Sort by keyword text search relevancy|
 
 <br>

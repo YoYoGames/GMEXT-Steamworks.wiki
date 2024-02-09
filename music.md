@@ -8,20 +8,20 @@ The following functions, constants and structures allow you to use the [Steam Mu
 
 These functions are provided for getting and setting the media player playback:
 
-* [steam_music_is_enabled](music.md#steam_music_is_enabled)
-* [steam_music_is_playing](music.md#steam_music_is_playing)
-* [steam_music_get_status](music.md#steam_music_get_status)
-* [steam_music_play](music.md#steam_music_play)
-* [steam_music_pause](music.md#steam_music_pause)
-* [steam_music_play_next](music.md#steam_music_play_next)
-* [steam_music_play_previous](music.md#steam_music_play_previous)
-* [steam_music_set_volume](music.md#steam_music_set_volume)
+* [steam_music_is_enabled](music#steam_music_is_enabled)
+* [steam_music_is_playing](music#steam_music_is_playing)
+* [steam_music_get_status](music#steam_music_get_status)
+* [steam_music_play](music#steam_music_play)
+* [steam_music_pause](music#steam_music_pause)
+* [steam_music_play_next](music#steam_music_play_next)
+* [steam_music_play_previous](music#steam_music_play_previous)
+* [steam_music_set_volume](music#steam_music_set_volume)
 
 ## Constants
 
 These are the constants used by this API:
 
-* [SteamMusicStatus](music.md#steammusicstatus)
+* [SteamMusicStatus](music#steammusicstatus)
 
 <br>
 
@@ -45,7 +45,7 @@ This function returns whether Steam music is enabled.
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -68,7 +68,7 @@ The above code gets if Steam music player is enabled and stores the result in a 
 
 This function returns whether Steam music is playing.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  This function returns true even if a track is paused.
 
@@ -84,7 +84,7 @@ This function returns whether Steam music is playing.
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -105,7 +105,7 @@ The above code gets if the Steam music player is playing and stores the result i
 
 # steam_music_get_status
 
-This function gets the current status of the media player as [SteamMusicStatus](music.md#steammusicstatus).
+This function gets the current status of the media player as [SteamMusicStatus](music#steammusicstatus).
 
 <br>
 
@@ -119,7 +119,7 @@ This function gets the current status of the media player as [SteamMusicStatus](
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -144,7 +144,7 @@ The above code gets if the Steam music player is playing. If it is, it pauses th
 
 This function resumes playback of the current track. Returns `true` if successful.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -158,17 +158,17 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
 
 <br>
 
@@ -182,7 +182,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 This function pauses the current track. Returns `true` if successful.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -196,17 +196,17 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
 
 <br>
 
@@ -220,7 +220,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 This function plays the next track. If the current track is the last, it loops to the first one. Returns `true` if successful.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -234,17 +234,17 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"playback_status_has_changed"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"playback_status_has_changed"`|
 
 <br>
 
@@ -259,7 +259,7 @@ This function operates asynchronously, which means that it does not immediately 
 This function plays the previous track. It resets the current track first, and goes to the last one if called again.
 If the current track is the first, it DOES NOT loop to the last one. Returns `true` if successful.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -273,17 +273,17 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
 
 <br>
 
@@ -298,7 +298,7 @@ This function operates asynchronously, which means that it does not immediately 
 This function sets the volume of Steam music player only (not the system volume).
 If a number higher than 1 is entered, it defaults to 1. Returns `true` if successful.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -310,7 +310,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|volume|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The volume that you want to set as a real.|
+|volume|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The volume that you want to set as a real.|
 
 <br>
 
@@ -322,14 +322,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 This callback is triggered whenever the volume is changed via the Steam client UI.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_volume_has_changed"`|
-|volume|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current volume of the music player|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_volume_has_changed"`|
+|volume|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The current volume of the music player|
 
 <br>
 

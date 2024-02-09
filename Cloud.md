@@ -4,7 +4,7 @@
 
 The Steam Cloud provides an easy and transparent remote file storage system for your game. All files written to disk using the cloud functions will be replicated to the Steam servers after the game exits. If the user then changes computers, the files will then be downloaded to the new computer before the game launches, meaning that the game can then access the files by reading them using the appropriate Steam functions. The Steam Client does the work of ensuring that the files are kept synchronized across all computers the user may be accessing.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  By default, the Cloud is not enabled for a game on Steamworks. it must be enabled previously from the 'Cloud' tab of the Steamworks game admin, where you should set the byte and file quota. The next time you publish your games Steamworks configuration, the Cloud storage will be ready to use.
 
@@ -12,35 +12,35 @@ The Steam Cloud provides an easy and transparent remote file storage system for 
 
 The following functions can be used to access the Steam Cloud from within GameMaker:
 
-* [steam_is_cloud_enabled_for_app](cloud.md#steam_is_cloud_enabled_for_app)
-* [steam_is_cloud_enabled_for_account](cloud.md#steam_is_cloud_enabled_for_account)
-* [steam_get_quota_total](cloud.md#steam_get_quota_total)
-* [steam_get_quota_free](cloud.md#steam_get_quota_free)
-* [steam_file_exists](cloud.md#steam_file_exists)
-* [steam_file_size](cloud.md#steam_file_size)
-* [steam_file_persisted](cloud.md#steam_file_persisted)
-* [steam_file_write](cloud.md#steam_file_write)
-* [steam_file_write_file](cloud.md#steam_file_write_file)
-* [steam_file_read](cloud.md#steam_file_read)
-* [steam_file_share](cloud.md#steam_file_share)
-* [steam_file_delete](cloud.md#steam_file_delete)
-* [steam_get_local_file_change](cloud.md#steam_get_local_file_change)
-* [steam_get_local_file_change_count](cloud.md#steam_get_local_file_change_count)
-* [steam_file_get_list](cloud.md#steam_file_get_list)
+* [steam_is_cloud_enabled_for_app](cloud#steam_is_cloud_enabled_for_app)
+* [steam_is_cloud_enabled_for_account](cloud#steam_is_cloud_enabled_for_account)
+* [steam_get_quota_total](cloud#steam_get_quota_total)
+* [steam_get_quota_free](cloud#steam_get_quota_free)
+* [steam_file_exists](cloud#steam_file_exists)
+* [steam_file_size](cloud#steam_file_size)
+* [steam_file_persisted](cloud#steam_file_persisted)
+* [steam_file_write](cloud#steam_file_write)
+* [steam_file_write_file](cloud#steam_file_write_file)
+* [steam_file_read](cloud#steam_file_read)
+* [steam_file_share](cloud#steam_file_share)
+* [steam_file_delete](cloud#steam_file_delete)
+* [steam_get_local_file_change](cloud#steam_get_local_file_change)
+* [steam_get_local_file_change_count](cloud#steam_get_local_file_change_count)
+* [steam_file_get_list](cloud#steam_file_get_list)
 
 ## Structs
 
 This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
-* [SteamLocalFileChange](cloud.md#steamlocalfilechange)
-* [SteamCloudFileEntry](cloud.md#steamcloudfileentry)
+* [SteamLocalFileChange](cloud#steamlocalfilechange)
+* [SteamCloudFileEntry](cloud#steamcloudfileentry)
 
 ## Constants
 
 This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-* [steam_local_file_change](cloud.md#steam_local_file_change)
-* [steam_local_file_path_type](cloud.md#steam_local_file_path_type)
+* [steam_local_file_change](cloud#steam_local_file_change)
+* [steam_local_file_path_type](cloud#steam_local_file_path_type)
 
 <br>
 
@@ -52,9 +52,9 @@ This module includes a set of predefined constants that can be utilized for vari
 
 With this function you can check to make sure that the Steam Cloud service is enabled for your game. It will return `true` if it is and `false` otherwise.
 
-> [!WARNING]
+> **:warning: WARNING**
 >
->  IMPORTANT This does not automatically mean that you can use the Cloud functions as the user can switch off Cloud synchronization from their Steam Client. You can check this using the function [steam_is_cloud_enabled_for_account](cloud.md#steam_is_cloud_enabled_for_account), but, even if it is disabled for the user (and enabled for the game), the functions will still work to store and retrieve data from a local copy of all files, it will just not upload them to the cloud on the game end, nor synchronize on the game start.
+>  IMPORTANT This does not automatically mean that you can use the Cloud functions as the user can switch off Cloud synchronization from their Steam Client. You can check this using the function [steam_is_cloud_enabled_for_account](cloud#steam_is_cloud_enabled_for_account), but, even if it is disabled for the user (and enabled for the game), the functions will still work to store and retrieve data from a local copy of all files, it will just not upload them to the cloud on the game end, nor synchronize on the game start.
 
 <br>
 
@@ -68,7 +68,7 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -94,9 +94,9 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 With this function you can check to make sure that the Steam Cloud service is enabled by the user in their Steam Client settings. It will return `true` if it is and `false` otherwise.
 
-> [!WARNING]
+> **:warning: WARNING**
 >
->  IMPORTANT This does not automatically mean that you can store data to the Cloud, as it will also have to have been enabled for your game (you can check this using the function [steam_is_cloud_enabled_for_app](cloud.md#steam_is_cloud_enabled_for_app)). If the Steam Cloud is enabled for your game, but the user has it switched off locally, you can still use the Cloud functions to store and retrieve data from a local copy of all files, it will just not upload them to the cloud on the game end, nor synchronize on the game start.
+>  IMPORTANT This does not automatically mean that you can store data to the Cloud, as it will also have to have been enabled for your game (you can check this using the function [steam_is_cloud_enabled_for_app](cloud#steam_is_cloud_enabled_for_app)). If the Steam Cloud is enabled for your game, but the user has it switched off locally, you can still use the Cloud functions to store and retrieve data from a local copy of all files, it will just not upload them to the cloud on the game end, nor synchronize on the game start.
 
 <br>
 
@@ -110,7 +110,7 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -136,7 +136,7 @@ The above code checks to see if the user has the Steam Cloud enabled and if it r
 
 When using the Steam Cloud to store and synchronize files, you must set up the *quota* of space that your game will need. This quota is enforced on each Cloud-enabled game, on a per-user-per-game basis, so, for example, if the quota for Game X is 1 megabyte, then each Steam account that owns Game X may store, at most, 1 megabyte of data associated with that game in the Cloud. Any other Cloud-enabled games that the user owns (say, Game Y) will not be affected by the data stored by Game X. The default quota for new Steamworks games is one gigabyte, but you can change this from the Steamworks control panel for your game.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  Once the quota is exhausted file writes will fail. If you think it may be possible for the quota to be exhausted for the user of your game, you should create code to handle it, as by doing nothing you leave users in a situation where they are unable to fix things and that will lead to a poor experience of your game.
 
@@ -152,7 +152,7 @@ When using the Steam Cloud to store and synchronize files, you must set up the *
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -190,7 +190,7 @@ With this function you can find out how much free space is left for the user of 
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -226,13 +226,13 @@ With this function you can check to see if a file from the Steam Cloud exists or
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check for.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check for.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -268,13 +268,13 @@ With this function you can check the size of a file stored on the Steam Cloud. T
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check the size of.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check the size of.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -307,13 +307,13 @@ With this function you can check the given file to see if it has been synchroniz
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -349,15 +349,15 @@ You can use this function to write data to a file, which will then be synchroniz
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to write to.|
-|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The data to write (a string).|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the size of the data to be written.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to write to.|
+|data|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The data to write (a string).|
+|size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the size of the data to be written.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -393,14 +393,14 @@ With this function you can copy the contents of a locally saved file to a file t
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Steam Cloud file to copy over.|
-|local_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local file to use to copy from.|
+|steam_filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Steam Cloud file to copy over.|
+|local_filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local file to use to copy from.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -433,13 +433,13 @@ This function will read the contents of the given file into a string which can l
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to read from.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to read from.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -475,13 +475,13 @@ With this function you can force your game to synchronize the given file with th
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file synchronize.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file synchronize.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -517,13 +517,13 @@ This function will delete the given file from the Steam Cloud. The function will
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file delete.|
+|filename|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file delete.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -561,7 +561,7 @@ This function gets the changes in a local file.
 
 **Returns:**
 
-> [SteamLocalFileChange](cloud.md#steamlocalfilechange)
+> [SteamLocalFileChange](cloud#steamlocalfilechange)
 
 <br>
 
@@ -587,7 +587,7 @@ This function gets the number of changes in a local file change event.
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -613,7 +613,7 @@ This function returns a list of all currently stored files in the user's cloud s
 
 **Returns:**
 
-> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamCloudFileEntry](cloud.md#steamcloudfileentry)
+> [Array](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamCloudFileEntry](cloud#steamcloudfileentry)
 
 <br>
 
@@ -643,7 +643,7 @@ The above code will enumerate through all cloud files and draw their information
 
 These constants are referenced by the following structs:
 
-* [SteamLocalFileChange](cloud.md#steamlocalfilechange)
+* [SteamLocalFileChange](cloud#steamlocalfilechange)
 
 <br>
 
@@ -663,14 +663,14 @@ These constants are referenced by the following structs:
 
 These constants are referenced by the following structs:
 
-* [SteamLocalFileChange](cloud.md#steamlocalfilechange)
+* [SteamLocalFileChange](cloud#steamlocalfilechange)
 
 <br>
 
 |Member|Description|
 |----|----|
 |`steam_local_file_path_type_invalid`|An impossible value|
-|`steam_local_file_path_type_absolute`|The absolute path to a file inside the Auto Cloud folder (should be your save folder, which means it should be already in the filesystem sandbox). Use [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or any other function to read the file.|
+|`steam_local_file_path_type_absolute`|The absolute path to a file inside the Auto Cloud folder (should be your save folder, which means it should be already in the filesystem sandbox). Use [buffer_load](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or any other function to read the file.|
 |`steam_local_file_path_type_api_filename`|A file for the steam_file_* functions. Pass `name` to the steam_file_* functions.|
 
 <br>
@@ -685,15 +685,15 @@ This struct provides details on what happened in a local file change.
 
 This struct is referenced by the following functions:
 
-* [steam_get_local_file_change](cloud.md#steam_get_local_file_change)
+* [steam_get_local_file_change](cloud#steam_get_local_file_change)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|local_file_change|[steam_local_file_change](cloud.md#steam_local_file_change)|The type of change that happened to the file|
-|file_path_type|[steam_local_file_path_type](cloud.md#steam_local_file_path_type)|The type of file path|
-|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is either a full path or an API filename.|
+|local_file_change|[steam_local_file_change](cloud#steam_local_file_change)|The type of change that happened to the file|
+|file_path_type|[steam_local_file_path_type](cloud#steam_local_file_path_type)|The type of file path|
+|name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is either a full path or an API filename.|
 
 <br>
 
@@ -703,17 +703,17 @@ This struct is referenced by the following functions:
 
 # SteamCloudFileEntry
 
-This struct provides information about a file in a file list returned by the [steam_file_get_list](cloud.md#steam_file_get_list) function
+This struct provides information about a file in a file list returned by the [steam_file_get_list](cloud#steam_file_get_list) function
 
 This struct is referenced by the following functions:
 
-* [steam_file_get_list](cloud.md#steam_file_get_list)
+* [steam_file_get_list](cloud#steam_file_get_list)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|file_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full name of the file|
-|file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the file in bytes|
+|file_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full name of the file|
+|file_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the file in bytes|
 
 <br>

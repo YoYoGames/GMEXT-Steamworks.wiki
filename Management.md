@@ -8,9 +8,9 @@ These are functions to manage the Steamworks API.
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [steam_init](management.md#steam_init)
-* [steam_update](management.md#steam_update)
-* [steam_shutdown](management.md#steam_shutdown)
+* [steam_init](management#steam_init)
+* [steam_update](management#steam_update)
+* [steam_shutdown](management#steam_shutdown)
 
 <br>
 
@@ -22,7 +22,7 @@ This module offers a collection of functions designed to address specific tasks 
 
 This function initialises the Steam APIs.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
 >  This function is already configured to be called at Game Start by the extension, and should not be called from your game code.
 
@@ -61,11 +61,11 @@ The above code initialises the Steam API.
 
 This function updates the Steam APIs.
 
-> [!WARNING]
+> **:warning: WARNING**
 >
->  IMPORTANT This function is required to be called in order for the Steamworks extension to work. Certain async events are only triggered when you call this function. We recommend you place this function in a persistent controller object that calls it inside its [Step Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm).
+>  IMPORTANT This function is required to be called in order for the Steamworks extension to work. Certain async events are only triggered when you call this function. We recommend you place this function in a persistent controller object that calls it inside its [Step Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Object_Events.htm).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -85,21 +85,21 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 This event is triggered when Steam Deck has resumed from suspend.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"app_resuming_from_suspend"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"app_resuming_from_suspend"`|
 
 <br>
 
-This event is triggered when a local file changes. You can use the functions [steam_get_local_file_change_count](cloud.md#steam_get_local_file_change_count) and [steam_get_local_file_change](cloud.md#steam_get_local_file_change) to get the actual change data.
+This event is triggered when a local file changes. You can use the functions [steam_get_local_file_change_count](cloud#steam_get_local_file_change_count) and [steam_get_local_file_change](cloud#steam_get_local_file_change) to get the actual change data.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"remote_storage_local_file_change"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"remote_storage_local_file_change"`|
 
 <br>
 
@@ -122,11 +122,11 @@ The above code will update the Steam APIs.
 
 This function shuts down the Steamworks API, releases pointers and frees memory.
 
-> [!WARNING]
+> **:warning: WARNING**
 >
->  IMPORTANT This function is required to be called in order for the Steamworks extension to work. We recommend you place this function in the [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm) of a controller object. You need to check if this is not a [game_restart](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/General_Game_Control/game_restart.htm).
+>  IMPORTANT This function is required to be called in order for the Steamworks extension to work. We recommend you place this function in the [Game End Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Other_Events.htm) of a controller object. You need to check if this is not a [game_restart](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/General_Game_Control/game_restart.htm).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -146,13 +146,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 This event is triggered when the Steam client is about to shutdown, usually you have a few seconds to finish things.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_shutdown"`|
+|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_shutdown"`|
 
 <br>
 
@@ -163,7 +163,7 @@ global.is_game_restarting = true;
 game_restart();
 ```
 The code above should be used when you want to restart your game. We set the `is_game_restarting` global variable to `true` announcing the game being restarted to true (this global variable should already be declared at the begining of your game and be set to `false` by default).
-Now inside our [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm) we can use the following code:
+Now inside our [Game End Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Other_Events.htm) we can use the following code:
 
 ```gml
 if (global.is_game_restarting == false) {

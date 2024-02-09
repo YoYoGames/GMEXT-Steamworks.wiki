@@ -8,8 +8,8 @@ Steam supports both free and paid downloadable content (DLC), and in the Steam c
 
 Since this is all handled by the Steam servers and the configuration of any DLC is done through the Steamworks control panel, there are only a couple of functions necessary in GameMaker to check for this extra content:
 
-* [steam_user_owns_dlc](dlc.md#steam_user_owns_dlc)
-* [steam_user_installed_dlc](dlc.md#steam_user_installed_dlc)
+* [steam_user_owns_dlc](DLC#steam_user_owns_dlc)
+* [steam_user_installed_dlc](DLC#steam_user_installed_dlc)
 
 <br>
 
@@ -21,9 +21,9 @@ Since this is all handled by the Steam servers and the configuration of any DLC 
 
 If your game has DLC created for it, you can use this function to check whether the user has bought it before accessing any files associated with it. The function will return `true` (`1`) if the player owns the content, `false` (`0`) if they don't own it *or* the given DLC ID is invalid, or `-1` if they're not logged into Steam.
 
-> [!NOTE]
+> **:information_source: NOTE**
 >
->  Even if the user owns the DLC it doesn't mean that they have it installed in their local account, so you should additionally use the function [steam_user_installed_dlc](dlc.md#steam_user_installed_dlc) to make sure that it is before using it.
+>  Even if the user owns the DLC it doesn't mean that they have it installed in their local account, so you should additionally use the function [steam_user_installed_dlc](DLC#steam_user_installed_dlc) to make sure that it is before using it.
 
 <br>
 
@@ -35,13 +35,13 @@ If your game has DLC created for it, you can use this function to check whether 
 
 |Argument|Type|Description|
 |----|----|----|
-|dlc_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifier for the DLC to be checked.|
+|dlc_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifier for the DLC to be checked.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -69,7 +69,7 @@ The above code will check to see if the user has bought, and installed, the DLC 
 
 # steam_user_installed_dlc
 
-If your game has DLC created for it, you can use this function to check and see whether the user has installed it before accessing any files associated with it. The function returns `true` if the player has the content installed, and `false` if the user does not, but note that the user must also own the DLC, so you should use the additional function of [steam_user_owns_dlc](dlc.md#steam_user_owns_dlc) to check that it is owned as well before using it.
+If your game has DLC created for it, you can use this function to check and see whether the user has installed it before accessing any files associated with it. The function returns `true` if the player has the content installed, and `false` if the user does not, but note that the user must also own the DLC, so you should use the additional function of [steam_user_owns_dlc](DLC#steam_user_owns_dlc) to check that it is owned as well before using it.
 
 <br>
 
@@ -81,13 +81,13 @@ If your game has DLC created for it, you can use this function to check and see 
 
 |Argument|Type|Description|
 |----|----|----|
-|dlc_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifier for the DLC to be checked.|
+|dlc_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifier for the DLC to be checked.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
