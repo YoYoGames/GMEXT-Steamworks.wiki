@@ -29,7 +29,7 @@ With this function you can show a floating gamepad keyboard window, all input is
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
+>  You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -139,7 +139,7 @@ With this function you can show a full-screen old-style Big Picture Mode-only ke
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
+>  You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -218,7 +218,7 @@ With this function you can obtain the result of the [steam_show_gamepad_text_inp
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
+>  You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
 
 <br>
 

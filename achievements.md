@@ -458,7 +458,7 @@ With this function you can reset all the statistics for the **current user** to 
 
 > [!NOTE]
 >
->  TIP It is recommended that you only use this function as a debug tool when developing your game.
+>  It is recommended that you only use this function as a debug tool when developing your game.
 
 <br>
 
@@ -503,7 +503,7 @@ With this function you can reset all the statistics *and* achievements for the *
 
 > [!NOTE]
 >
->  TIP It is recommended that you only use this function as a debug tool when developing your game.
+>  It is recommended that you only use this function as a debug tool when developing your game.
 
 <br>
 

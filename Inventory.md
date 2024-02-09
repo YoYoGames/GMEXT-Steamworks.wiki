@@ -78,9 +78,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [ConsumeItem](http://partner.steamgames.com/doc/api/ISteamInventory#ConsumeItem).
 
@@ -139,7 +139,7 @@ The code sample above will try to consume one item (`apple`,  [steam_inventory_i
 
 After a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), you can call this method to get the pricing for a specific item definition.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetItemPrice](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemPrice).
 
@@ -182,7 +182,7 @@ The code sample above will return you the price for the specified item definitio
 
 After a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), you can call this method to get all the prices for applicable item definitions.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetItemsWithPrices](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsWithPrices).
 
@@ -235,7 +235,7 @@ The code above will get items with prices and if the returning array size is gre
 This function requests the list of "eligible" promo items that can be manually granted to the given user.
 This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [RequestEligiblePromoItemDefinitionsIDs](https://partner.steamgames.com/doc/api/ISteamInventory#RequestEligiblePromoItemDefinitionsIDs).
 
@@ -299,7 +299,7 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 * [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
 * [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [RequestPrices](https://partner.steamgames.com/doc/api/ISteamInventory#RequestPrices).
 
@@ -369,7 +369,7 @@ The code above matches the event type and if so shows the currency being used. I
 This function starts the purchase process for the user, given a "shopping cart" of item definitions that the user would like to buy.
 The user will be prompted in the Steam Overlay to complete the purchase in their local currency, funding their Steam Wallet if necessary, etc.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [StartPurchase](https://partner.steamgames.com/doc/api/ISteamInventory#StartPurchase).
 
@@ -420,9 +420,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [AddPromoItem](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItem).
 
@@ -483,9 +483,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [AddPromoItems](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItems).
 
@@ -546,9 +546,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [ExchangeItems](https://partner.steamgames.com/doc/api/ISteamInventory#ExchangeItems).
 
@@ -647,9 +647,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GenerateItems](https://partner.steamgames.com/doc/api/ISteamInventory#GenerateItems).
 
@@ -715,9 +715,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetAllItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetAllItems).
 
@@ -815,9 +815,9 @@ This function requests information about a subset of the current user's inventor
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetItemsByID](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsByID).
 
@@ -877,9 +877,9 @@ Submits the transaction request to modify [dynamic properties](https://partner.s
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [SubmitUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#SubmitUpdateProperties).
 
@@ -956,9 +956,9 @@ This function transfers items between stacks within a user's inventory.
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [TransferItemQuantity](https://partner.steamgames.com/doc/api/ISteamInventory#TransferItemQuantity).
 
@@ -1028,9 +1028,9 @@ This is an asynchronous function that will trigger the [Steam Async Event](https
 
 > [!WARNING]
 >
->  IMPORTANT You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [TriggerItemDrop](https://partner.steamgames.com/doc/api/ISteamInventory#TriggerItemDrop).
 
@@ -1104,7 +1104,7 @@ This handle is returned by the following functions:
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [DestroyResult](https://partner.steamgames.com/doc/api/ISteamInventory#DestroyResult).
 
@@ -1170,7 +1170,7 @@ Property names are always composed of ASCII letters, numbers, and/or underscores
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetResultItemProperty](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItemProperty).
 
@@ -1249,7 +1249,7 @@ This function gets the items associated with an inventory result handle.
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetResultItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItems).
 
@@ -1303,7 +1303,7 @@ This function returns the status code of a result.
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetResultStatus](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultStatus).
 
@@ -1351,7 +1351,7 @@ This function returns a Unix timestamp for the server time at which the result w
 >
 >  This function can be called using an inventory result handle after the corresponding async event has been triggered.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [GetResultTimestamp](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultTimestamp).
 
@@ -1401,7 +1401,7 @@ It returns a steam_inventory_update_handle that can be used with the following f
 * [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
 * [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [StartUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#StartUpdateProperties).
 
@@ -1454,7 +1454,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 This function removes a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) of the given item.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [RemoveProperty](https://partner.steamgames.com/doc/api/ISteamInventory#RemoveProperty).
 
@@ -1516,7 +1516,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the boolean given item.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
 
@@ -1578,7 +1578,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the float given item.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
 
@@ -1640,7 +1640,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the int given item.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
 
@@ -1702,7 +1702,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the string given item.
 
-> **:eight_pointed_black_star: EXTERNAL**
+> [!TIP]
 >
 > A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
 
