@@ -8,21 +8,21 @@ The Steam Overlay is the visual display that can be brought up to display the St
 
 The extension provides you with the following functions:
 
-* [steam_is_overlay_enabled](overlay#steam_is_overlay_enabled)
-* [steam_is_overlay_activated](overlay#steam_is_overlay_activated)
-* [steam_activate_overlay](overlay#steam_activate_overlay)
-* [steam_activate_overlay_browser](overlay#steam_activate_overlay_browser)
-* [steam_activate_overlay_store](overlay#steam_activate_overlay_store)
-* [steam_activate_overlay_user](overlay#steam_activate_overlay_user)
-* [steam_set_overlay_notification_inset](overlay#steam_set_overlay_notification_inset)
-* [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position)
+* [steam_is_overlay_enabled](overlay.md#steam_is_overlay_enabled)
+* [steam_is_overlay_activated](overlay.md#steam_is_overlay_activated)
+* [steam_activate_overlay](overlay.md#steam_activate_overlay)
+* [steam_activate_overlay_browser](overlay.md#steam_activate_overlay_browser)
+* [steam_activate_overlay_store](overlay.md#steam_activate_overlay_store)
+* [steam_activate_overlay_user](overlay.md#steam_activate_overlay_user)
+* [steam_set_overlay_notification_inset](overlay.md#steam_set_overlay_notification_inset)
+* [steam_set_overlay_notification_position](overlay.md#steam_set_overlay_notification_position)
 
 ## Constants
 
 This section also provides the following constants to use with the functions:
 
-* [OverlayType](overlay#overlaytype)
-* [OverlayNotificationPosition](overlay#overlaynotificationposition)
+* [OverlayType](overlay.md#overlaytype)
+* [OverlayNotificationPosition](overlay.md#overlaynotificationposition)
 
 <br>
 
@@ -46,7 +46,7 @@ When using the Steam API, this function can be called to check if the Steam clie
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -88,7 +88,7 @@ This function can be used to find out if the user has the Steam Overlay active o
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -112,7 +112,7 @@ The above code will check to see if the Steam overlay is active and if it is it 
 
 # steam_activate_overlay
 
-The Steam overlay is a piece of the Steam user interface that can be activated over the top of almost any game launched through Steam. It lets the user access their friends list, web browser, chat, and in-game DLC purchasing. The default key for a user to access the overlay while in a game is SHIFT + TAB, but you can also bring up any page of the overlay using this function. It takes one of the [OverlayType](overlay#overlaytype) constants.
+The Steam overlay is a piece of the Steam user interface that can be activated over the top of almost any game launched through Steam. It lets the user access their friends list, web browser, chat, and in-game DLC purchasing. The default key for a user to access the overlay while in a game is SHIFT + TAB, but you can also bring up any page of the overlay using this function. It takes one of the [OverlayType](overlay.md#overlaytype) constants.
 
 <br>
 
@@ -124,7 +124,7 @@ The Steam overlay is a piece of the Steam user interface that can be activated o
 
 |Argument|Type|Description|
 |----|----|----|
-|overlay_type|[OverlayType](overlay#overlaytype)|The page index of the Steam API UI to show|
+|overlay_type|[OverlayType](overlay.md#overlaytype)|The page index of the Steam API UI to show|
 
 <br>
 
@@ -172,7 +172,7 @@ With this function you can open the Steam game overlay to its web browser and th
 
 |Argument|Type|Description|
 |----|----|----|
-|url|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.|
+|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The (full) URL for the overlay to open.|
 
 <br>
 
@@ -214,7 +214,7 @@ With this function you can open the Steam overlay on the store page for a game s
 
 |Argument|Type|Description|
 |----|----|----|
-|app_id|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game.|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game.|
 
 <br>
 
@@ -245,7 +245,7 @@ The above code polls the keyboard for the F1 key and if it is then Steam overlay
 # steam_activate_overlay_user
 
 This function will open the Steam overlay to one of the chosen dialogues relating to the user ID given.
-Note that Steam IDs can be large numbers and so you may need to cast your ID value as an [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) before supplying it to the function.
+Note that Steam IDs can be large numbers and so you may need to cast your ID value as an [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) before supplying it to the function.
 
 |Dialog Names|Description|
 |----|----|
@@ -262,8 +262,8 @@ Note that Steam IDs can be large numbers and so you may need to cast your ID val
 
 |Argument|Type|Description|
 |----|----|----|
-|dialog_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dialogue to open the overlay on (see below).|
-|steamid|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID or group ID to use.|
+|dialog_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dialogue to open the overlay on (see below).|
+|steamid|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID or group ID to use.|
 
 <br>
 
@@ -295,7 +295,7 @@ The above code polls the last keyboard key pressed. If it is function key 1 or f
 
 # steam_set_overlay_notification_inset
 
-This function sets the inset of the overlay notification from the corner specified by [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position).
+This function sets the inset of the overlay notification from the corner specified by [steam_set_overlay_notification_position](overlay.md#steam_set_overlay_notification_position).
 
 <br>
 
@@ -307,14 +307,14 @@ This function sets the inset of the overlay notification from the corner specifi
 
 |Argument|Type|Description|
 |----|----|----|
-|hor_inset|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The horizontal (left-right) distance in pixels from the corner.|
-|vert_inset|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The vertical (up-down) distance in pixels from the corner.|
+|hor_inset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The horizontal (left-right) distance in pixels from the corner.|
+|vert_inset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The vertical (up-down) distance in pixels from the corner.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -347,7 +347,7 @@ This function changes the corner in which the overlay notifications will appear.
 
 |Argument|Type|Description|
 |----|----|----|
-|position|[OverlayNotificationPosition](overlay#overlaynotificationposition)|A constant that indicates the position where the notification overlay should render|
+|position|[OverlayNotificationPosition](overlay.md#overlaynotificationposition)|A constant that indicates the position where the notification overlay should render|
 
 <br>
 
@@ -378,7 +378,7 @@ These constants specify the type of overlay to be activated.
 
 These constants are referenced by the following functions:
 
-* [steam_activate_overlay](overlay#steam_activate_overlay)
+* [steam_activate_overlay](overlay.md#steam_activate_overlay)
 
 <br>
 
@@ -403,7 +403,7 @@ These constants specify the position of the notification overlay onscreen.
 
 These constants are referenced by the following functions:
 
-* [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position)
+* [steam_set_overlay_notification_position](overlay.md#steam_set_overlay_notification_position)
 
 <br>
 

@@ -8,52 +8,52 @@ The following functions and constants allow you to use Steam's Lobbies and Match
 
 These functions are provided for handling the current lobby:
 
-* [steam_lobby_activate_invite_overlay](lobbies#steam_lobby_activate_invite_overlay)
-* [steam_lobby_create](lobbies#steam_lobby_create)
-* [steam_lobby_get_data](lobbies#steam_lobby_get_data)
-* [steam_lobby_get_lobby_id](lobbies#steam_lobby_get_lobby_id)
-* [steam_lobby_get_member_count](lobbies#steam_lobby_get_member_count)
-* [steam_lobby_get_member_id](lobbies#steam_lobby_get_member_id)
-* [steam_lobby_get_owner_id](lobbies#steam_lobby_get_owner_id)
-* [steam_lobby_is_owner](lobbies#steam_lobby_is_owner)
-* [steam_lobby_join_id](lobbies#steam_lobby_join_id)
-* [steam_lobby_leave](lobbies#steam_lobby_leave)
-* [steam_lobby_set_data](lobbies#steam_lobby_set_data)
-* [steam_lobby_set_joinable](lobbies#steam_lobby_set_joinable)
-* [steam_lobby_set_owner_id](lobbies#steam_lobby_set_owner_id)
-* [steam_lobby_set_type](lobbies#steam_lobby_set_type)
-* [steam_lobby_send_chat_message](lobbies#steam_lobby_send_chat_message)
-* [steam_lobby_get_chat_message_size](lobbies#steam_lobby_get_chat_message_size)
-* [steam_lobby_get_chat_message_text](lobbies#steam_lobby_get_chat_message_text)
-* [steam_lobby_get_chat_message_data](lobbies#steam_lobby_get_chat_message_data)
-* [steam_lobby_send_chat_message](lobbies#steam_lobby_send_chat_message)
-* [steam_lobby_send_chat_message_buffer](lobbies#steam_lobby_send_chat_message_buffer)
+* [steam_lobby_activate_invite_overlay](lobbies.md#steam_lobby_activate_invite_overlay)
+* [steam_lobby_create](lobbies.md#steam_lobby_create)
+* [steam_lobby_get_data](lobbies.md#steam_lobby_get_data)
+* [steam_lobby_get_lobby_id](lobbies.md#steam_lobby_get_lobby_id)
+* [steam_lobby_get_member_count](lobbies.md#steam_lobby_get_member_count)
+* [steam_lobby_get_member_id](lobbies.md#steam_lobby_get_member_id)
+* [steam_lobby_get_owner_id](lobbies.md#steam_lobby_get_owner_id)
+* [steam_lobby_is_owner](lobbies.md#steam_lobby_is_owner)
+* [steam_lobby_join_id](lobbies.md#steam_lobby_join_id)
+* [steam_lobby_leave](lobbies.md#steam_lobby_leave)
+* [steam_lobby_set_data](lobbies.md#steam_lobby_set_data)
+* [steam_lobby_set_joinable](lobbies.md#steam_lobby_set_joinable)
+* [steam_lobby_set_owner_id](lobbies.md#steam_lobby_set_owner_id)
+* [steam_lobby_set_type](lobbies.md#steam_lobby_set_type)
+* [steam_lobby_send_chat_message](lobbies.md#steam_lobby_send_chat_message)
+* [steam_lobby_get_chat_message_size](lobbies.md#steam_lobby_get_chat_message_size)
+* [steam_lobby_get_chat_message_text](lobbies.md#steam_lobby_get_chat_message_text)
+* [steam_lobby_get_chat_message_data](lobbies.md#steam_lobby_get_chat_message_data)
+* [steam_lobby_send_chat_message](lobbies.md#steam_lobby_send_chat_message)
+* [steam_lobby_send_chat_message_buffer](lobbies.md#steam_lobby_send_chat_message_buffer)
 
 ## Matchmaking
 
 The following functions allow retrieving and handling lists of public lobbies:
 
-* [steam_lobby_list_add_distance_filter](lobbies#steam_lobby_list_add_distance_filter)
-* [steam_lobby_list_add_near_filter](lobbies#steam_lobby_list_add_near_filter)
-* [steam_lobby_list_add_numerical_filter](lobbies#steam_lobby_list_add_numerical_filter)
-* [steam_lobby_list_add_string_filter](lobbies#steam_lobby_list_add_string_filter)
-* [steam_lobby_list_request](lobbies#steam_lobby_list_request)
-* [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)
-* [steam_lobby_list_get_data](lobbies#steam_lobby_list_get_data)
-* [steam_lobby_list_get_lobby_id](lobbies#steam_lobby_list_get_lobby_id)
-* [steam_lobby_list_get_lobby_member_count](lobbies#steam_lobby_list_get_lobby_member_count)
-* [steam_lobby_list_get_lobby_member_id](lobbies#steam_lobby_list_get_lobby_member_id)
-* [steam_lobby_list_get_lobby_owner_id](lobbies#steam_lobby_list_get_lobby_owner_id)
-* [steam_lobby_list_is_loading](lobbies#steam_lobby_list_is_loading)
-* [steam_lobby_list_join](lobbies#steam_lobby_list_join)
+* [steam_lobby_list_add_distance_filter](lobbies.md#steam_lobby_list_add_distance_filter)
+* [steam_lobby_list_add_near_filter](lobbies.md#steam_lobby_list_add_near_filter)
+* [steam_lobby_list_add_numerical_filter](lobbies.md#steam_lobby_list_add_numerical_filter)
+* [steam_lobby_list_add_string_filter](lobbies.md#steam_lobby_list_add_string_filter)
+* [steam_lobby_list_request](lobbies.md#steam_lobby_list_request)
+* [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)
+* [steam_lobby_list_get_data](lobbies.md#steam_lobby_list_get_data)
+* [steam_lobby_list_get_lobby_id](lobbies.md#steam_lobby_list_get_lobby_id)
+* [steam_lobby_list_get_lobby_member_count](lobbies.md#steam_lobby_list_get_lobby_member_count)
+* [steam_lobby_list_get_lobby_member_id](lobbies.md#steam_lobby_list_get_lobby_member_id)
+* [steam_lobby_list_get_lobby_owner_id](lobbies.md#steam_lobby_list_get_lobby_owner_id)
+* [steam_lobby_list_is_loading](lobbies.md#steam_lobby_list_is_loading)
+* [steam_lobby_list_join](lobbies.md#steam_lobby_list_join)
 
 ## Constants
 
 These are the constants used by this API:
 
-* [LobbyFilterComparisonType](lobbies#lobbyfiltercomparisontype)
-* [LobbyFilterDistanceMode](lobbies#lobbyfilterdistancemode)
-* [LobbyType](lobbies#lobbytype)
+* [LobbyFilterComparisonType](lobbies.md#lobbyfiltercomparisontype)
+* [LobbyFilterDistanceMode](lobbies.md#lobbyfilterdistancemode)
+* [LobbyType](lobbies.md#lobbytype)
 
 <br>
 
@@ -66,7 +66,7 @@ These are the constants used by this API:
 This function displays an invitation overlay if currently in a lobby.
 The invitation overlay is much akin to the friends-list overlay, but only shows online friends, and shows an "invite" button on each row.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -80,22 +80,22 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 (when an invitation is accepted)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_join_requested"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
-|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_join_requested"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
 
 <br>
 
@@ -117,9 +117,9 @@ The above code will show the Steam invite overlay.
 # steam_lobby_create
 
 This function starts creating a lobby. Returns whether or not the task was successfully created.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -131,27 +131,27 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|type|[LobbyType](lobbies#lobbytype)|A constant that indicates the status of the lobby|
-|max_members|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates the maximum allowed number of users in the lobby (including the lobby's creator)|
+|type|[LobbyType](lobbies.md#lobbytype)|A constant that indicates the status of the lobby|
+|max_members|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates the maximum allowed number of users in the lobby (including the lobby's creator)|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_created"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The name of the lobby|
-|success|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
-|result|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code (descriptions can be found in Steam API documentation)|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_created"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The name of the lobby|
+|success|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
+|result|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code (descriptions can be found in Steam API documentation)|
 
 <br>
 
@@ -159,11 +159,11 @@ This event is triggered when someone enters or leaves a lobby.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_update"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
-|change_flags|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|1 for new connection on lobby, 2 for disconnect, 4 if the user disconnected without leaving the lobby first, 8 if the user has been kicked, 16 if the user has been kicked and banned.|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the Steam ID of the user that joined or left the lobby|
-|change_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the ID that has "changed", the same as user_id|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_update"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
+|change_flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|1 for new connection on lobby, 2 for disconnect, 4 if the user disconnected without leaving the lobby first, 8 if the user has been kicked, 16 if the user has been kicked and banned.|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the Steam ID of the user that joined or left the lobby|
+|change_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the ID that has "changed", the same as user_id|
 
 <br>
 
@@ -191,7 +191,7 @@ in the example we are simply outputting the success of the lobby creation task.
 
 # steam_lobby_get_chat_message_data
 
-This function returns the data of a message sent using [steam_lobby_send_chat_message_buffer](lobbies#steam_lobby_send_chat_message_buffer). It returns whether or not the buffer was successfully filled with the message data.
+This function returns the data of a message sent using [steam_lobby_send_chat_message_buffer](lobbies.md#steam_lobby_send_chat_message_buffer). It returns whether or not the buffer was successfully filled with the message data.
 
 <br>
 
@@ -203,14 +203,14 @@ This function returns the data of a message sent using [steam_lobby_send_chat_me
 
 |Argument|Type|Description|
 |----|----|----|
-|message_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The message unique identifier|
-|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to write the data to|
+|message_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The message unique identifier|
+|buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to write the data to|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -244,13 +244,13 @@ This function returns the size of a message.
 
 |Argument|Type|Description|
 |----|----|----|
-|message_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The argument to be passed in|
+|message_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The argument to be passed in|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -289,13 +289,13 @@ This function returns the text of a message.
 
 |Argument|Type|Description|
 |----|----|----|
-|index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Message index|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Message index|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -322,7 +322,7 @@ The code above will get the current message text.
 
 # steam_lobby_get_data
 
-This function returns a lobby field value, as set by [steam_lobby_set_data](lobbies#steam_lobby_set_data).
+This function returns a lobby field value, as set by [steam_lobby_set_data](lobbies.md#steam_lobby_set_data).
 
 <br>
 
@@ -334,13 +334,13 @@ This function returns a lobby field value, as set by [steam_lobby_set_data](lobb
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|String representation of the data|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|String representation of the data|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -375,7 +375,7 @@ This function returns the Steam ID of the current lobby.
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -411,7 +411,7 @@ If the lobby is not valid, it returns 0.
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -424,7 +424,7 @@ for(var i = 0 ; i < steam_lobby_get_member_count() ; i++)
     //Do something with the user ID
 }
 ```
-The code sample above will get the total number of member in the current lobby and iterate over all of them getting their unique ID's, using the [steam_lobby_get_member_id](lobbies#steam_lobby_get_member_id) function.
+The code sample above will get the total number of member in the current lobby and iterate over all of them getting their unique ID's, using the [steam_lobby_get_member_id](lobbies.md#steam_lobby_get_member_id) function.
 
 <br>
 
@@ -448,13 +448,13 @@ This function returns the user ID of the member at the given index in the curren
 
 |Argument|Type|Description|
 |----|----|----|
-|index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the member of the lobby to return|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the member of the lobby to return|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -493,7 +493,7 @@ This function returns the lobby owner's Steam ID. If the lobby is not valid, ret
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -516,7 +516,7 @@ The code above will return the unique ID of the owner of the current lobby.
 
 This function returns whether the local player is the lobby's owner.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  If the lobby is not valid, this function returns `false`.
 
@@ -532,7 +532,7 @@ This function returns whether the local player is the lobby's owner.
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -562,9 +562,9 @@ The code example will loop through all the members in a lobby and transfers owne
 # steam_lobby_join_id
 
 This function starts joining the lobby with the given ID. Returns whether or not the API was correctly initialized.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -576,7 +576,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby|
 
 <br>
 
@@ -588,14 +588,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_joined"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
-|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_joined"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
 
 <br>
 
@@ -603,11 +603,11 @@ This event is triggered when someone enters or leaves a lobby.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_update"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
-|change_flags|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|1 for new connection on lobby, 2 for disconnect, 4 if the user disconnected without leaving the lobby first, 8 if the user has been kicked, 16 if the user has been kicked and banned.|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the Steam ID of the user that joined or left the lobby|
-|change_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the ID that has "changed", the same as user_id|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_update"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
+|change_flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|1 for new connection on lobby, 2 for disconnect, 4 if the user disconnected without leaving the lobby first, 8 if the user has been kicked, 16 if the user has been kicked and banned.|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the Steam ID of the user that joined or left the lobby|
+|change_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the ID that has "changed", the same as user_id|
 
 <br>
 
@@ -616,7 +616,7 @@ This event is triggered when someone enters or leaves a lobby.
 ```gml
 steam_lobby_join_id(lobbyID);
 ```
-The code will attempt the join a lobby with a given ID, the task callback can be listened to inside the the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the folllowing sample code:
+The code will attempt the join a lobby with a given ID, the task callback can be listened to inside the the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the folllowing sample code:
 ```gml
 var _type = async_load[? "type"];
 if (_type == "lobby_joined")
@@ -641,11 +641,11 @@ In the example we are simply caching the data into variables.
 
 This function leaves the current lobby (if any). It does not raise any errors if currently not in a lobby.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  If you are the lobby owner and leave the lobby, Steam transfers the lobby ownership to any other available user, so you may need to manually handle ownership transfer using [steam_lobby_set_owner_id](lobbies#steam_lobby_set_owner_id) before leaving.
+>  If you are the lobby owner and leave the lobby, Steam transfers the lobby ownership to any other available user, so you may need to manually handle ownership transfer using [steam_lobby_set_owner_id](lobbies.md#steam_lobby_set_owner_id) before leaving.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -665,17 +665,17 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 This event is triggered when someone enters or leaves a lobby.
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_update"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
-|change_flags|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|1 for new connection on lobby, 2 for disconnect, 4 if the user disconnected without leaving the lobby first, 8 if the user has been kicked, 16 if the user has been kicked and banned.|
-|user_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the Steam ID of the user that joined or left the lobby|
-|change_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the ID that has "changed", the same as user_id|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_update"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
+|change_flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|1 for new connection on lobby, 2 for disconnect, 4 if the user disconnected without leaving the lobby first, 8 if the user has been kicked, 16 if the user has been kicked and banned.|
+|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the Steam ID of the user that joined or left the lobby|
+|change_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the ID that has "changed", the same as user_id|
 
 <br>
 
@@ -698,7 +698,7 @@ The code sample above will make the user leave the current lobby.
 
 This function broadcasts a chat text message to all the users in the lobby.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -710,25 +710,25 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|text|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string to be sent (up to 4000 characters)|
+|text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string to be sent (up to 4000 characters)|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_message"`|
-|user_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The sender unique identifier|
-|message_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The message unique identifier|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_message"`|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The sender unique identifier|
+|message_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The message unique identifier|
 
 <br>
 
@@ -737,7 +737,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 steam_lobby_send_chat_message("Hello World");
 ```
-The code will broadcast a text message to all the members in the current lobby, the message can be read using the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) callback:
+The code will broadcast a text message to all the members in the current lobby, the message can be read using the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) callback:
 
 ```gml
 var _type = async_load[? "type"];
@@ -752,7 +752,7 @@ if (_type == "lobby_chat_message")
     // Do something with the data
 }
 ```
-In the example we are simply caching the data into variables. Notice that use use the functions [steam_get_user_persona_name_sync](general#steam_get_user_persona_name_sync) and [steam_lobby_get_chat_message_text](lobbies#steam_lobby_get_chat_message_text) to get both the user name and the text inside the message, respectively.
+In the example we are simply caching the data into variables. Notice that use use the functions [steam_get_user_persona_name_sync](general.md#steam_get_user_persona_name_sync) and [steam_lobby_get_chat_message_text](lobbies.md#steam_lobby_get_chat_message_text) to get both the user name and the text inside the message, respectively.
 
 <br>
 
@@ -766,7 +766,7 @@ In the example we are simply caching the data into variables. Notice that use us
 
 This function broadcasts a chat (text or binary data) message to all the users in the lobby.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -778,28 +778,28 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|buffer|[Buffer](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to be sent (up to 4 Kilobytes in size)|
-|size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to be sent (there is no offset).|
+|buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to be sent (up to 4 Kilobytes in size)|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to be sent (there is no offset).|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_message"`|
-|user_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The sender unique identifier|
-|entry_type|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The type of message received.|
-|message_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The message unique identifier|
-|message_size|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the message being broadcasted|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_chat_message"`|
+|user_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The sender unique identifier|
+|entry_type|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The type of message received.|
+|message_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The message unique identifier|
+|message_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the message being broadcasted|
 
 <br>
 
@@ -810,7 +810,7 @@ var _buff = buffer_create(256, buffer_fixed, 1);
 buffer_write(_buff, buffer_string, "This is a buffer!");
 steam_lobby_send_chat_message_buffer(_buff);
 ```
-The code will broadcast a message (text or binary data) to all the members in the current lobby, the message can be read using the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) callback:
+The code will broadcast a message (text or binary data) to all the members in the current lobby, the message can be read using the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) callback:
 
 ```gml
 var _type = async_load[? "type"];
@@ -825,7 +825,7 @@ if (_type == "lobby_chat_message")
     // Do something with the data
 }
 ```
-In the example we are simply caching the data into variables notice that use use the functions [steam_get_user_persona_name_sync](general#steam_get_user_persona_name_sync) and [steam_lobby_get_chat_message_data](lobbies#steam_lobby_get_chat_message_data) to get both the user name and the data inside the message, respectively.
+In the example we are simply caching the data into variables notice that use use the functions [steam_get_user_persona_name_sync](general.md#steam_get_user_persona_name_sync) and [steam_lobby_get_chat_message_data](lobbies.md#steam_lobby_get_chat_message_data) to get both the user name and the data inside the message, respectively.
 
 <br>
 
@@ -840,7 +840,7 @@ In the example we are simply caching the data into variables notice that use use
 This function changes a lobby's field. You must be the lobby owner to do this. The function returns whether or not the data was set.
 Fields can then be used to filter lobbies via matchmaking functions.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  If your value is numeric, convert it to string prior to passing it to the function.
 
@@ -854,14 +854,14 @@ Fields can then be used to filter lobbies via matchmaking functions.
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key to set the data for|
-|value|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value to set|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key to set the data for|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value to set|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -884,11 +884,11 @@ The code sample will set the `"LobbyName"` lobby field to the provided value `"G
 
 This function sets whether or not a lobby is joinable by other players. This always defaults to enabled for a new lobby. Returns whether or not the property was set.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  If joining is disabled, then no players can join, even if they are a friend or have been invited.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  Lobbies with joining disabled will not be returned from a lobby search.
 
@@ -902,13 +902,13 @@ This function sets whether or not a lobby is joinable by other players. This alw
 
 |Argument|Type|Description|
 |----|----|----|
-|joinable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Allow ( **true** ) or prevent ( **false** ) users from joining this lobby|
+|joinable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Allow ( **true** ) or prevent ( **false** ) users from joining this lobby|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -931,7 +931,7 @@ The code above will prevent user from joining the current lobby.
 
 If you are a lobby owner, this function transfers the lobby ownership to the specified player, which must be in this same lobby. Returns whether or not the property was set.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  You need to be the lobby owner in order to use the function.
 
@@ -945,13 +945,13 @@ If you are a lobby owner, this function transfers the lobby ownership to the spe
 
 |Argument|Type|Description|
 |----|----|----|
-|user_id|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The user to set as owner of the lobby|
+|user_id|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user to set as owner of the lobby|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -980,9 +980,9 @@ The code example will loop through all the members in a lobby and transfers owne
 
 # steam_lobby_set_type
 
-This function changes the lobby's type. Useful, if you don't allow mid-session joining, you could have the game make lobbies private on session start (or use [steam_lobby_set_joinable](lobbies#steam_lobby_set_joinable)).
+This function changes the lobby's type. Useful, if you don't allow mid-session joining, you could have the game make lobbies private on session start (or use [steam_lobby_set_joinable](lobbies.md#steam_lobby_set_joinable)).
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  You need to be the lobby owner in order to use the function.
 
@@ -996,7 +996,7 @@ This function changes the lobby's type. Useful, if you don't allow mid-session j
 
 |Argument|Type|Description|
 |----|----|----|
-|type|[LobbyType](lobbies#lobbytype)|The lobby visibility|
+|type|[LobbyType](lobbies.md#lobbytype)|The lobby visibility|
 
 <br>
 
@@ -1035,13 +1035,13 @@ This function restricts results by region and sorts them based on geographical p
 
 |Argument|Type|Description|
 |----|----|----|
-|mode|[LobbyFilterDistanceMode](lobbies#lobbyfilterdistancemode)|The distance filter to be applied|
+|mode|[LobbyFilterDistanceMode](lobbies.md#lobbyfilterdistancemode)|The distance filter to be applied|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1068,7 +1068,7 @@ The code above will apply some filters to be lobby list request before requestin
 
 This function sorts the results based on how close their field's key's value is to the provided one.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  If multiple near-filters are specified, the earlier set ones take precedence.
 
@@ -1082,14 +1082,14 @@ This function sorts the results based on how close their field's key's value is 
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match.|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The value that lobbies will be sorted on.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value that lobbies will be sorted on.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1116,7 +1116,7 @@ The code above will apply some filters to be lobby list request before requestin
 
 This function sets up a numeric filter for the next lobby list request. That is, lobbies not matching the condition will be excluded from results.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  Lobbies without the given field (key) will be excluded.
 
@@ -1130,15 +1130,15 @@ This function sets up a numeric filter for the next lobby list request. That is,
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number to compare.|
-|comparison_type|[LobbyFilterComparisonType](lobbies#lobbyfiltercomparisontype)|The type of comparison to make.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number to compare.|
+|comparison_type|[LobbyFilterComparisonType](lobbies.md#lobbyfiltercomparisontype)|The type of comparison to make.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1165,7 +1165,7 @@ The code above will apply some filters to a lobby list request before requesting
 
 This function sets up a string filter for the next lobby list request. That is, lobbies not matching the condition will be excluded from results.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  Lobbies without the given field (`key`) will be assumed to have it as `""`.
 
@@ -1179,15 +1179,15 @@ This function sets up a string filter for the next lobby list request. That is, 
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match|
-|value|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string to compare|
-|comparison_type|[LobbyFilterComparisonType](lobbies#lobbyfiltercomparisontype)|The type of comparison to make (strings only accept equal or not equal comparison)|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string to compare|
+|comparison_type|[LobbyFilterComparisonType](lobbies.md#lobbyfiltercomparisontype)|The type of comparison to make (strings only accept equal or not equal comparison)|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1212,7 +1212,7 @@ The code above will apply some filters to be lobby list request before requestin
 
 # steam_lobby_list_get_count
 
-This function returns the count of lobbies, after a successful call to [steam_lobby_list_request](lobbies#steam_lobby_list_request).
+This function returns the count of lobbies, after a successful call to [steam_lobby_list_request](lobbies.md#steam_lobby_list_request).
 
 <br>
 
@@ -1226,7 +1226,7 @@ This function returns the count of lobbies, after a successful call to [steam_lo
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1241,7 +1241,7 @@ for(var a = 0 ; a < steam_lobby_list_get_count() ; a++)
     ins.creator = steam_lobby_list_get_data(a, "Creator");
 }
 ```
-After a successful [steam_lobby_list_request](lobbies#steam_lobby_list_request) this function will return the number of results in the lobby query.
+After a successful [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) this function will return the number of results in the lobby query.
 
 <br>
 
@@ -1255,9 +1255,9 @@ After a successful [steam_lobby_list_request](lobbies#steam_lobby_list_request) 
 
 This function gets the metadata associated with the specified key from the specified lobby.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies#steam_lobby_list_request) async event is triggered.
+>  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) async event is triggered.
 
 <br>
 
@@ -1269,14 +1269,14 @@ This function gets the metadata associated with the specified key from the speci
 
 |Argument|Type|Description|
 |----|----|----|
-|lobby_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby list index from the queried result.|
-|key|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key to get the value of.|
+|lobby_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby list index from the queried result.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key to get the value of.|
 
 <br>
 
 **Returns:**
 
-> [String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1305,9 +1305,9 @@ The above code shows a code example.
 
 This function gets the lobby ID associated with the index.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies#steam_lobby_list_request) async event is triggered.
+>  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) async event is triggered.
 
 <br>
 
@@ -1319,13 +1319,13 @@ This function gets the lobby ID associated with the index.
 
 |Argument|Type|Description|
 |----|----|----|
-|lobby_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby index in the current lobby list|
+|lobby_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby index in the current lobby list|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1354,9 +1354,9 @@ The above code shows a code example.
 
 This function gets the number of users in a lobby.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies#steam_lobby_list_request) async event is triggered.
+>  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) async event is triggered.
 
 <br>
 
@@ -1368,13 +1368,13 @@ This function gets the number of users in a lobby.
 
 |Argument|Type|Description|
 |----|----|----|
-|lobby_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby ID of the lobby to get the number of members of.|
+|lobby_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby ID of the lobby to get the number of members of.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1397,9 +1397,9 @@ The above code shows a code example.
 
 This function gets the Steam ID of the lobby member at the given index.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  The argument `lobby_index` is not a lobby ID but instead the index representation of the lobby (ranging from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies#steam_lobby_list_request) async event is triggered. By the same logic the `member_index` is also not the user ID but the indexed representation of the user within the lobby (this value ranges from 0 to [steam_lobby_list_get_lobby_member_count](lobbies#steam_lobby_list_get_lobby_member_count)).
+>  The argument `lobby_index` is not a lobby ID but instead the index representation of the lobby (ranging from 0 to [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) async event is triggered. By the same logic the `member_index` is also not the user ID but the indexed representation of the user within the lobby (this value ranges from 0 to [steam_lobby_list_get_lobby_member_count](lobbies.md#steam_lobby_list_get_lobby_member_count)).
 
 <br>
 
@@ -1411,14 +1411,14 @@ This function gets the Steam ID of the lobby member at the given index.
 
 |Argument|Type|Description|
 |----|----|----|
-|lobby_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be an index ranging from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)|
-|member_index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be an index ranging from 0 to [steam_lobby_list_get_lobby_member_count](lobbies#steam_lobby_list_get_lobby_member_count) of the lobby index|
+|lobby_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be an index ranging from 0 to [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)|
+|member_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be an index ranging from 0 to [steam_lobby_list_get_lobby_member_count](lobbies.md#steam_lobby_list_get_lobby_member_count) of the lobby index|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1446,9 +1446,9 @@ The above code will show a code example.
 
 This function returns the current lobby owner.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies#steam_lobby_list_request) async event is triggered.
+>  The argument `lobby_index` is not a lobby ID but instead the position of the lobby (from 0 to [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count)) on the query array after a [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) async event is triggered.
 
 <br>
 
@@ -1460,13 +1460,13 @@ This function returns the current lobby owner.
 
 |Argument|Type|Description|
 |----|----|----|
-|index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby index from the lobby list request result|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby index from the lobby list request result|
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1501,7 +1501,7 @@ This function returns whether a lobby list request is currently underway.
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1530,9 +1530,9 @@ The above will code will check to see if the lobby list request is still loading
 
 Starts joining a lobby with the given ID.
 
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -1544,7 +1544,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|index|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the lobby in the list|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the lobby in the list|
 
 <br>
 
@@ -1556,14 +1556,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_joined"`|
-|lobby_id|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
-|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_joined"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
 
 <br>
 
@@ -1572,7 +1572,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 steam_lobby_list_join(0);
 ```
-The code sample above can be used to join a lobby with the given index after a [steam_lobby_list_request](lobbies#steam_lobby_list_request) has been performed.
+The code sample above can be used to join a lobby with the given index after a [steam_lobby_list_request](lobbies.md#steam_lobby_list_request) has been performed.
 
 <br>
 
@@ -1585,17 +1585,17 @@ The code sample above can be used to join a lobby with the given index after a [
 # steam_lobby_list_request
 
 This function starts loading the list of lobbies matching the current filters.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  Filters are reset afterwards and have to be set again for subsequent request(s).
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  Existing results are kept up until the event is dispatched.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
 
@@ -1615,14 +1615,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_list"`|
-|lobby_count|[Int64](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of lobbies in retrieved (same as [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count))|
-|success|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
-|result|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_list"`|
+|lobby_count|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of lobbies in retrieved (same as [steam_lobby_list_get_count](lobbies.md#steam_lobby_list_get_count))|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
 
 <br>
 
@@ -1635,7 +1635,7 @@ steam_lobby_list_add_numerical_filter("level", 10, steam_lobby_list_filter_gt);
 steam_lobby_list_add_string_filter("Stage","BattleZone", steam_lobby_list_filter_eq);
 steam_lobby_list_request();
 ```
-In this extended example we will request the lobby list that matches the requested filter criteria and parse its results in the [Steam Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). To start with we need to request the lobbies with the code above. And afterwards proceed to catch the results **after/during** the corresponding asynchronous event:
+In this extended example we will request the lobby list that matches the requested filter criteria and parse its results in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). To start with we need to request the lobbies with the code above. And afterwards proceed to catch the results **after/during** the corresponding asynchronous event:
 
 ```gml
 var _type = ds_map_find_value(async_load, "event_type");
@@ -1671,8 +1671,8 @@ These constants specify the comparison type when applying a filter to a lobby li
 
 These constants are referenced by the following functions:
 
-* [steam_lobby_list_add_numerical_filter](lobbies#steam_lobby_list_add_numerical_filter)
-* [steam_lobby_list_add_string_filter](lobbies#steam_lobby_list_add_string_filter)
+* [steam_lobby_list_add_numerical_filter](lobbies.md#steam_lobby_list_add_numerical_filter)
+* [steam_lobby_list_add_string_filter](lobbies.md#steam_lobby_list_add_string_filter)
 
 <br>
 
@@ -1680,10 +1680,10 @@ These constants are referenced by the following functions:
 |----|----|
 |`steam_lobby_list_filter_eq`|Equal (==).|
 |`steam_lobby_list_filter_ne`|Not-equal (!=)|
-|`steam_lobby_list_filter_lt`|Less-than (<), only applies to [steam_lobby_list_add_numerical_filter](lobbies#steam_lobby_list_add_numerical_filter)|
-|`steam_lobby_list_filter_gt`|Greater-than (>), only applies to [steam_lobby_list_add_numerical_filter](lobbies#steam_lobby_list_add_numerical_filter)|
-|`steam_lobby_list_filter_le`|Less-than-or-equal (<=), only applies to [steam_lobby_list_add_numerical_filter](lobbies#steam_lobby_list_add_numerical_filter)|
-|`steam_lobby_list_filter_ge`|Greater-than-or-equal (>=), only applies to [steam_lobby_list_add_numerical_filter](lobbies#steam_lobby_list_add_numerical_filter)|
+|`steam_lobby_list_filter_lt`|Less-than (<), only applies to [steam_lobby_list_add_numerical_filter](lobbies.md#steam_lobby_list_add_numerical_filter)|
+|`steam_lobby_list_filter_gt`|Greater-than (>), only applies to [steam_lobby_list_add_numerical_filter](lobbies.md#steam_lobby_list_add_numerical_filter)|
+|`steam_lobby_list_filter_le`|Less-than-or-equal (<=), only applies to [steam_lobby_list_add_numerical_filter](lobbies.md#steam_lobby_list_add_numerical_filter)|
+|`steam_lobby_list_filter_ge`|Greater-than-or-equal (>=), only applies to [steam_lobby_list_add_numerical_filter](lobbies.md#steam_lobby_list_add_numerical_filter)|
 
 <br>
 
@@ -1697,7 +1697,7 @@ These constants specify the distance mode to be used when applying a filter to a
 
 These constants are referenced by the following functions:
 
-* [steam_lobby_list_add_distance_filter](lobbies#steam_lobby_list_add_distance_filter)
+* [steam_lobby_list_add_distance_filter](lobbies.md#steam_lobby_list_add_distance_filter)
 
 <br>
 
@@ -1720,8 +1720,8 @@ These constants specify the type of lobby should be used creating a new lobby.
 
 These constants are referenced by the following functions:
 
-* [steam_lobby_create](lobbies#steam_lobby_create)
-* [steam_lobby_set_type](lobbies#steam_lobby_set_type)
+* [steam_lobby_create](lobbies.md#steam_lobby_create)
+* [steam_lobby_set_type](lobbies.md#steam_lobby_set_type)
 
 <br>
 

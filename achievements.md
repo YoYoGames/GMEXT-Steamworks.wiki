@@ -4,9 +4,9 @@
 
 The Steam Stats and Achievements API provides an easy way for your game to provide persistent, roaming achievement and statistics tracking for your users. The user's data is associated with their Steam account, and each user's achievements and statistics can be formatted and displayed in their Steam Community Profile.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
->  You must wait until [steam_stats_ready](general#steam_stats_ready) has returned `true`, before attempting to read or write stats and achievements.
+>  You must wait until [steam_stats_ready](general.md#steam_stats_ready) has returned `true`, before attempting to read or write stats and achievements.
 
 If the user is in Offline Mode, Steam keeps a local cache of the stats and achievement data so that the APIs can be used as normal. Any stats unable to be committed are saved for the next time the user is online. In the event that there have been modifications on more than one machine, Steam will automatically merge achievements and choose the set of stats that has had more progress. Because Steam keeps a local cache of stats data it is not necessary for the game to *also* keep a local cache of the data on disk, especially as such caches often come in conflict and when they do it looks to a users as if their progress has been reverted, which is a frustrating experience.
 
@@ -15,33 +15,33 @@ If the user is in Offline Mode, Steam keeps a local cache of the stats and achie
 In addition to providing highly-valued rewards to players of your games, achievements are useful for encouraging and rewarding teamwork and player interaction, providing extra dimensionality to the game's objectives, and rewarding users for spending more of their time in-game, and as such it is recommended that your game has a few. They are easily set up from the Steam Dashboard, but will require that you create special Icons for them.
 The following functions are provided for working with achievements:
 
-* [steam_set_achievement](achievements#steam_set_achievement)
-* [steam_get_achievement](achievements#steam_get_achievement)
-* [steam_clear_achievement](achievements#steam_clear_achievement)
+* [steam_set_achievement](achievements.md#steam_set_achievement)
+* [steam_get_achievement](achievements.md#steam_get_achievement)
+* [steam_clear_achievement](achievements.md#steam_clear_achievement)
 
 ## Statistics Functions
 
 Statistics track fine-grained pieces of information, such as play time, number of power-ups used, etc. You may choose to use them simply for tracking internal game data - so that, for instance, you can grant an achievement based on multi-session gameplay statistics collected from the user across multiple computers. Or, you can track interesting game data for display on the user's Steam Community page, where users can compare their own stats against their friends.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  Before being used, statistics must be initialized from the Steamworks control panel for your game.
 
 The following functions are provided for working with statistics:
 
-* [steam_set_stat_int](achievements#steam_set_stat_int)
-* [steam_set_stat_float](achievements#steam_set_stat_float)
-* [steam_set_stat_avg_rate](achievements#steam_set_stat_avg_rate)
-* [steam_get_stat_int](achievements#steam_get_stat_int)
-* [steam_get_stat_float](achievements#steam_get_stat_float)
-* [steam_get_stat_avg_rate](achievements#steam_get_stat_avg_rate)
+* [steam_set_stat_int](achievements.md#steam_set_stat_int)
+* [steam_set_stat_float](achievements.md#steam_set_stat_float)
+* [steam_set_stat_avg_rate](achievements.md#steam_set_stat_avg_rate)
+* [steam_get_stat_int](achievements.md#steam_get_stat_int)
+* [steam_get_stat_float](achievements.md#steam_get_stat_float)
+* [steam_get_stat_avg_rate](achievements.md#steam_get_stat_avg_rate)
 
 ## Debug Functions
 
 The following functions are provided for debugging purposes and are not recommended in the production version of you game:
 
-* [steam_reset_all_stats](achievements#steam_reset_all_stats)
-* [steam_reset_all_stats_achievements](achievements#steam_reset_all_stats_achievements)
+* [steam_reset_all_stats](achievements.md#steam_reset_all_stats)
+* [steam_reset_all_stats_achievements](achievements.md#steam_reset_all_stats_achievements)
 
 <br>
 
@@ -63,7 +63,7 @@ With this function you can tell the Steam API to award ("set") an achievement fo
 
 |Argument|Type|Description|
 |----|----|----|
-|ach_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to set.|
+|ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to set.|
 
 <br>
 
@@ -109,13 +109,13 @@ With this function you can check the Steam API to see if a specific achievement 
 
 |Argument|Type|Description|
 |----|----|----|
-|ach_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to get.|
+|ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to get.|
 
 <br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -155,7 +155,7 @@ With this function you can tell the Steam API to clear (reset) a specific achiev
 
 |Argument|Type|Description|
 |----|----|----|
-|ach_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to clear.|
+|ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to clear.|
 
 <br>
 
@@ -200,8 +200,8 @@ With this function you can set a specific statistic to a new, signed integer, va
 
 |Argument|Type|Description|
 |----|----|----|
-|stat_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to set the stat to.|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to set the stat to.|
 
 <br>
 
@@ -245,8 +245,8 @@ With this function you can set a specific statistic to a new, floating point, va
 
 |Argument|Type|Description|
 |----|----|----|
-|stat_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to set the stat to.|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to set the stat to.|
 
 <br>
 
@@ -286,9 +286,9 @@ This function permits you to set an average statistic type with a "sliding windo
 
 |Argument|Type|Description|
 |----|----|----|
-|stat_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
-|session_count|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to get the average of.|
-|session_length|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that has been taken since the last time the stat was set.|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
+|session_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to get the average of.|
+|session_length|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that has been taken since the last time the stat was set.|
 
 <br>
 
@@ -339,13 +339,13 @@ With this function you can get the value of a specific signed integer statistic.
 
 |Argument|Type|Description|
 |----|----|----|
-|stat_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -383,13 +383,13 @@ With this function you can get the value of a specific floating point statistic.
 
 |Argument|Type|Description|
 |----|----|----|
-|stat_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -426,13 +426,13 @@ With this function you can get the value of a specific average statistic. The st
 
 |Argument|Type|Description|
 |----|----|----|
-|stat_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -454,9 +454,9 @@ The above code gets the current value for the average statistic "PointsPerHour" 
 
 # steam_reset_all_stats
 
-With this function you can reset all the statistics for the **current user** to their default values (as defined in the Steamworks control panel for your game). If need to also reset the achievement to their default values use the [steam_reset_all_stats_achievements](achievements#steam_reset_all_stats_achievements) instead.
+With this function you can reset all the statistics for the **current user** to their default values (as defined in the Steamworks control panel for your game). If need to also reset the achievement to their default values use the [steam_reset_all_stats_achievements](achievements.md#steam_reset_all_stats_achievements) instead.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  TIP It is recommended that you only use this function as a debug tool when developing your game.
 
@@ -499,9 +499,9 @@ The above code checks a stored value in an INI file against that of a global var
 
 # steam_reset_all_stats_achievements
 
-With this function you can reset all the statistics *and* achievements for the **current user** to their default values (as defined in the Steamworks control panel for your game). If you only need to reset the stats to their default values use the [steam_reset_all_stats](achievements#steam_reset_all_stats) instead.
+With this function you can reset all the statistics *and* achievements for the **current user** to their default values (as defined in the Steamworks control panel for your game). If you only need to reset the stats to their default values use the [steam_reset_all_stats](achievements.md#steam_reset_all_stats) instead.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  TIP It is recommended that you only use this function as a debug tool when developing your game.
 
