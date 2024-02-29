@@ -684,7 +684,7 @@ If anything went wrong the value 0 is returned.
 
 > [!NOTE]
 >
->  You must have called [steam_request_global_achievement_percentages](achievements#steam_request_global_achievement_percentages) and it needs to return successfully via the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.]]
+>  You must have called [steam_request_global_achievement_percentages](achievements#steam_request_global_achievement_percentages) and it needs to return successfully via the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
 
 <br>
 
