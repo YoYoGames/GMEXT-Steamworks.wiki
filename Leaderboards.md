@@ -16,6 +16,8 @@ Each leaderboard entry contains a name, a score and a rank for the leaderboard, 
 * [steam_download_scores](leaderboards#steam_download_scores)
 * [steam_download_scores_around_user](leaderboards#steam_download_scores_around_user)
 * [steam_download_friends_scores](leaderboards#steam_download_friends_scores)
+* [steam_get_leaderboard_entry_count](leaderboards#steam_get_leaderboard_entry_count)
+* [steam_get_leaderboard_display_type](leaderboards#steam_get_leaderboard_display_type)
 
 ## Structs
 
@@ -718,6 +720,70 @@ This will send off a request to the Steam Server for the users friends scores fr
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_get_leaderboard_entry_count
+
+This function returns the total number of entries in a leaderboard.
+
+The function returns -1 in case something went wrong.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_leaderboard_entry_count(lb_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_leaderboard_display_type
+
+This function returns the display type of a leaderboard handle.
+
+The function returns -1 in case something went wrong.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_leaderboard_display_type(lb_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+**Returns:**
+
+> [LeaderboardDisplayType](leaderboards#leaderboarddisplaytype)
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # LeaderboardDisplayType
 
 These constants specify the display type of a leaderboard.
@@ -725,6 +791,7 @@ These constants specify the display type of a leaderboard.
 These constants are referenced by the following functions:
 
 * [steam_create_leaderboard](leaderboards#steam_create_leaderboard)
+* [steam_get_leaderboard_display_type](leaderboards#steam_get_leaderboard_display_type)
 
 <br>
 

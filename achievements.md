@@ -43,6 +43,24 @@ The following functions are provided for debugging purposes and are not recommen
 * [steam_reset_all_stats](achievements#steam_reset_all_stats)
 * [steam_reset_all_stats_achievements](achievements#steam_reset_all_stats_achievements)
 
+## Functions
+
+The following functions are provided for working with global stats:
+
+* [steam_request_global_stats](achievements#steam_request_global_stats)
+* [steam_request_global_achievement_percentages](achievements#steam_request_global_achievement_percentages)
+* [steam_get_achievement_achieved_percent](achievements#steam_get_achievement_achieved_percent)
+* [steam_get_most_achieved_achievement_info](achievements#steam_get_most_achieved_achievement_info)
+* [steam_get_next_most_achieved_achievement_info](achievements#steam_get_next_most_achieved_achievement_info)
+* [steam_get_global_stat](achievements#steam_get_global_stat)
+* [steam_get_global_stat_history](achievements#steam_get_global_stat_history)
+
+## Structs
+
+The following structs are used with stats and achievements:
+
+* [AchievementInfo](achievements#achievementinfo)
+
 <br>
 
 ---
@@ -535,5 +553,377 @@ ini_close();
 The above code checks a stored value in an INI file against that of a global variable and if they are different, it resets the statistics and achievements for the game.
 
 <br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_request_global_stats
+
+This function asynchronously fetches global stats data, which is available for stats marked as "aggregated" in the App Admin panel of the Steamworks website.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_request_global_stats(history_days)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|history_days|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of days of day-by-day history to retrieve in addition to the overall totals. The limit is 60.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_request_global_stats"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the request completed successfully.|
+
+<br>
+
+**Example:**
+
+```gml
+/// Create Event
+steam_request_global_stats(60);
+
+/// Async Steam Event
+var _type = async_load[?"event_type"];
+var _success = async_load[?"success"];
+if (_type == "steam_request_global_stats")
+{
+    show_debug_message("{0}: {1}", _type, _success);
+}
+```
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_request_global_achievement_percentages
+
+This function asynchronously fetches the data for the percentage of players who have received each achievement for the current game globally.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_request_global_achievement_percentages()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_request_global_stats"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the request completed successfully.|
+
+<br>
+
+**Example:**
+
+```gml
+/// Create Event
+steam_request_global_achievement_percentages();
+
+/// Async Steam Event
+var _type = async_load[?"event_type"];
+var _success = async_load[?"success"];
+if (_type == "steam_request_global_achievement_percentages")
+{
+    show_debug_message("{0}: {1}", _type, _success);
+}
+```
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_achievement_achieved_percent
+
+This function returns the percentage of users who have unlocked the specified achievement from 0 to 100.
+
+If anything went wrong the value 0 is returned.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_achievement_percentages](achievements#steam_request_global_achievement_percentages) and it needs to return successfully via the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.]]
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_achievement_achieved_percent(stat_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _stat_name = "Win_5_Times_In_A_Row";
+var _pct_users_achieved = steam_get_achievement_achieved_percent(_stat_name);
+show_debug_message("{0} percent of users achieved {1}", _pct_users_achieved, _stat_name);
+```
+The code example above shows how to call the function `steam_get_achievement_achieved_percent` and show the result in a descriptive debug message.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_most_achieved_achievement_info
+
+This function gets the info on the most achieved achievement for the game.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_achievement_percentages](achievements#steam_request_global_achievement_percentages) and it needs to return successfully via the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_most_achieved_achievement_info()
+> ```
+
+<br>
+
+**Returns:**
+
+> [AchievementInfo](achievements#achievementinfo)
+
+<br>
+
+**Example:**
+
+```gml
+var _info = steam_get_most_achieved_achievement_info();
+while (_info.iterator != -1)
+{
+    show_debug_message($"{_info.achievement} - achieved: {_info.achieved} (unlocked by {_info.percent}% of players)");
+    _info = steam_get_next_most_achieved_achievement_info(_info.iterator);
+}
+```
+The code example above shows how to loop through the most achieved achievements and show a debug message with info on each of them.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_next_most_achieved_achievement_info
+
+This function gets the info on the next most achieved achievement for the game.
+
+An iterator value of `-1` indicates that the previous item was the last one.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_achievement_percentages](achievements#steam_request_global_achievement_percentages) and it needs to return successfully via the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_next_most_achieved_achievement_info(iterator_previous)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|iterator_previous|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The iterator value returned from the previous call to this function or from [steam_get_most_achieved_achievement_info](achievements#steam_get_most_achieved_achievement_info).|
+
+<br>
+
+**Returns:**
+
+> [AchievementInfo](achievements#achievementinfo)
+
+<br>
+
+**Example:**
+
+```gml
+var _info = steam_get_most_achieved_achievement_info();
+while (_info.iterator != -1) {
+    show_debug_message($"{_info.achievement} - achieved: {_info.achieved} (unlocked by {_info.percent}% of players)");
+    _info = steam_get_next_most_achieved_achievement_info(_info.iterator);
+}
+```
+The code example above shows how to loop through the most achieved achievements and show a debug message with info on each of them.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_global_stat
+
+This function gets the lifetime totals for an aggregated stat.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_global_stat(stat_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the stat.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _val = steam_get_global_stat("Eggs_Hatched");
+```
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_global_stat_history
+
+This function gets the daily history for an aggregated stat.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
+
+> [!NOTE]
+>
+>  The maximum number of items returned will be the value passed to [steam_request_global_stats](achievements#steam_request_global_stats).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_global_stat_history(stat_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the stat.|
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _name = "Eggs_Hatched";
+var _arr_history = steam_get_global_stat_history("Eggs_Hatched");
+show_debug_message("Evolution:");
+array_foreach(_arr_history, function(_element, _index) { show_debug_message($"Day {_index}: {_element}"); });
+```
+The code example above shows how to get the global stat history and show it using multiple debug messages.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AchievementInfo
+
+This struct holds information about an achievement.
+
+This struct is referenced by the following functions:
+
+* [steam_get_most_achieved_achievement_info](achievements#steam_get_most_achieved_achievement_info)
+* [steam_get_next_most_achieved_achievement_info](achievements#steam_get_next_most_achieved_achievement_info)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|iterator|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The iterator value at the given achievement. A value of `-1` indicates that the previously returned item was the last item.|
+|percent|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The percentage of people that have unlocked this achievement from 0 to 100.|
+|achievement|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
+|achieved|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the player achieved this achievement.|
 
 <br>
