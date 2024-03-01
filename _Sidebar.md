@@ -3,9 +3,12 @@
 
  * [Setup Guide (IDE/Runtime 2022.6+)](guides)
 
-### Modules
+### Setup
 
  * [Management](management)
+
+### Modules
+
  * [General](general)
  * [Overlay](overlay)
  * [Leaderboards](leaderboards)
