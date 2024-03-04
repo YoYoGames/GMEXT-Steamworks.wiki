@@ -13,6 +13,7 @@ This section doesn't have a description, yet.
 ## Management
 
 This extension provides the following management functions:
+
  * [steam_init](management#steam_init) (automatically called by the extension)
  * [steam_update](management#steam_update) :warning: REQUIRED
  * [steam_shutdown](management#steam_shutdown) :warning: REQUIRED

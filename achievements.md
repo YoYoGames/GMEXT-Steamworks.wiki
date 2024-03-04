@@ -52,8 +52,10 @@ The following functions are provided for working with global stats:
 * [steam_get_achievement_achieved_percent](achievements#steam_get_achievement_achieved_percent)
 * [steam_get_most_achieved_achievement_info](achievements#steam_get_most_achieved_achievement_info)
 * [steam_get_next_most_achieved_achievement_info](achievements#steam_get_next_most_achieved_achievement_info)
-* [steam_get_global_stat](achievements#steam_get_global_stat)
-* [steam_get_global_stat_history](achievements#steam_get_global_stat_history)
+* [steam_get_global_stat_int](achievements#steam_get_global_stat_int)
+* [steam_get_global_stat_real](achievements#steam_get_global_stat_real)
+* [steam_get_global_stat_history_int](achievements#steam_get_global_stat_history_int)
+* [steam_get_global_stat_history_real](achievements#steam_get_global_stat_history_real)
 
 ## Structs
 
@@ -816,7 +818,53 @@ The code example above shows how to loop through the most achieved achievements 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_get_global_stat
+# steam_get_global_stat_int
+
+This function gets the lifetime totals for an aggregated integer stat.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
+
+> Important
+>
+>  This function only applies to stats marked as `int64` on the Steamwork dashboard
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_global_stat_int(stat_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the stat.|
+
+<br>
+
+**Returns:**
+
+> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _val = steam_get_global_stat_int("Eggs_Hatched");
+```
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_global_stat_real
 
 This function gets the lifetime totals for an aggregated stat.
 
@@ -824,12 +872,16 @@ This function gets the lifetime totals for an aggregated stat.
 >
 >  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
 
+> Important
+>
+>  This function only applies to stats marked as `double` on the Steamwork dashboard
+
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_get_global_stat(stat_name)
+> steam_get_global_stat_real(stat_name)
 > ```
 
 |Argument|Type|Description|
@@ -847,7 +899,7 @@ This function gets the lifetime totals for an aggregated stat.
 **Example:**
 
 ```gml
-var _val = steam_get_global_stat("Eggs_Hatched");
+var _val = steam_get_global_stat_real("Eggs_Hatched");
 ```
 
 <br>
@@ -858,7 +910,7 @@ var _val = steam_get_global_stat("Eggs_Hatched");
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_get_global_stat_history
+# steam_get_global_stat_history_int
 
 This function gets the daily history for an aggregated stat.
 
@@ -870,12 +922,70 @@ This function gets the daily history for an aggregated stat.
 >
 >  The maximum number of items returned will be the value passed to [steam_request_global_stats](achievements#steam_request_global_stats).
 
+> Important
+>
+>  This function only applies to stats marked as `int64` on the Steamwork dashboard
+
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_get_global_stat_history(stat_name)
+> steam_get_global_stat_history_int(stat_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the stat.|
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _name = "Eggs_Hatched";
+var _arr_history = steam_get_global_stat_history("Eggs_Hatched");
+show_debug_message("Evolution:");
+array_foreach(_arr_history, function(_element, _index) { show_debug_message($"Day {_index}: {_element}"); });
+```
+The code example above shows how to get the global stat history and show it using multiple debug messages.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_global_stat_history_real
+
+This function gets the daily history for an aggregated stat.
+
+> [!NOTE]
+>
+>  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
+
+> [!NOTE]
+>
+>  The maximum number of items returned will be the value passed to [steam_request_global_stats](achievements#steam_request_global_stats).
+
+> Important
+>
+>  This function only applies to stats marked as `real` on the Steamwork dashboard
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_global_stat_history_real(stat_name)
 > ```
 
 |Argument|Type|Description|
