@@ -826,9 +826,9 @@ This function gets the lifetime totals for an aggregated integer stat.
 >
 >  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
 
-> Important
+> [!WARNING]
 >
->  This function only applies to stats marked as `int64` on the Steamwork dashboard
+>  This function only applies to stats marked as `int64` on the Steamworks dashboard
 
 <br>
 
@@ -872,9 +872,9 @@ This function gets the lifetime totals for an aggregated stat.
 >
 >  You must have called [steam_request_global_stats](achievements#steam_request_global_stats) and it needs to return successfully via its [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) prior to calling this.
 
-> Important
+> [!WARNING]
 >
->  This function only applies to stats marked as `double` on the Steamwork dashboard
+>  This function only applies to stats marked as `double` on the Steamworks dashboard
 
 <br>
 
@@ -922,9 +922,9 @@ This function gets the daily history for an aggregated stat.
 >
 >  The maximum number of items returned will be the value passed to [steam_request_global_stats](achievements#steam_request_global_stats).
 
-> Important
+> [!WARNING]
 >
->  This function only applies to stats marked as `int64` on the Steamwork dashboard
+>  This function only applies to stats marked as `int64` on the Steamworks dashboard
 
 <br>
 
@@ -976,9 +976,9 @@ This function gets the daily history for an aggregated stat.
 >
 >  The maximum number of items returned will be the value passed to [steam_request_global_stats](achievements#steam_request_global_stats).
 
-> Important
+> [!WARNING]
 >
->  This function only applies to stats marked as `real` on the Steamwork dashboard
+>  This function only applies to stats marked as `real` on the Steamworks dashboard
 
 <br>
 
