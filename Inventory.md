@@ -74,7 +74,6 @@ These are the structures used by this API:
 # steam_inventory_consume_item
 
 This function consumes items from a user's inventory. If the quantity of the given item goes to zero, it is permanently removed.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!WARNING]
 >
@@ -233,7 +232,6 @@ The code above will get items with prices and if the returning array size is gre
 # steam_inventory_request_eligible_promo_item_defs
 
 This function requests the list of "eligible" promo items that can be manually granted to the given user.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!TIP]
 >
@@ -293,8 +291,6 @@ For more information on this function call please refer to the official manual.
 # steam_inventory_request_prices
 
 This function requests prices for all item definitions that can be purchased in the user's local currency.
-
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished, after which you can use the following functions:
 
 * [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
 * [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
@@ -416,7 +412,6 @@ The code above will initialize a purchase intent that will be finalized in the S
 # steam_inventory_add_promo_item
 
 This function takes an Item Definition and grants the user the promo item. Item Definitions are integer numbers ranging from 1 to 999999999. Values below the range are invalid and values above the range are reserved.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!WARNING]
 >
@@ -479,7 +474,6 @@ The above code will grant the user with a specific item. For an example on how t
 # steam_inventory_add_promo_items
 
 This function takes an array of Item Definitions and grants the user multiple items. Item Definitions are integer numbers ranging from 1 to 999999999. Values below the range are invalid and values above the range are reserved.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!WARNING]
 >
@@ -542,7 +536,6 @@ The above code will grant the user with an multiple items specified in an array 
 # steam_inventory_exchange_items
 
 This function grants one item in exchange for a set of other items.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!WARNING]
 >
@@ -639,7 +632,6 @@ The code above matches the event type and checks if the handle ID matches the on
 # steam_inventory_generate_items
 
 This function generates specific items for the current user.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!NOTE]
 >
@@ -711,7 +703,6 @@ The code above will grant the specific items to the current user. For an example
 # steam_inventory_get_all_items
 
 This function starts retrieving all items in the current user's inventory.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!WARNING]
 >
@@ -1023,8 +1014,6 @@ This period can be customized in two places:
 * In an individual "playtimegenerator" item definition. The settings would take precedence over any application-level settings.
 
 Only item definitions which are marked as "playtime item generators" can be spawned.
-
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!WARNING]
 >

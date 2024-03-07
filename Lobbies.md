@@ -117,7 +117,6 @@ The above code will show the Steam invite overlay.
 # steam_lobby_create
 
 This function starts creating a lobby. Returns whether or not the task was successfully created.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -562,7 +561,6 @@ The code example will loop through all the members in a lobby and transfers owne
 # steam_lobby_join_id
 
 This function starts joining the lobby with the given ID. Returns whether or not the API was correctly initialized.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -1530,8 +1528,6 @@ The above will code will check to see if the lobby list request is still loading
 
 Starts joining a lobby with the given ID.
 
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
@@ -1585,7 +1581,6 @@ The code sample above can be used to join a lobby with the given index after a [
 # steam_lobby_list_request
 
 This function starts loading the list of lobbies matching the current filters.
-This is an asynchronous function that will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
 
 > [!NOTE]
 >
