@@ -577,21 +577,38 @@ if (async_load[? "status"] == 0)
 var _entries_json = ds_map_find_value(async_load, "entries");
 var _entries = json_parse(_entries_json);
 leaderboard = _entries.entries;
+
+// Get any custom data if it's present and assign to a struct variable named "message"
+var _data_base64, _buffer, _message;
+array_foreach(leaderboard, function(_element, _index)
+{
+    _element.message = "";
+    if (struct_exists(_element, "data"))
+    {
+        _data_base64 = _element.data;
+        _buffer = buffer_base64_decode(_data_base64);
+        _element.message = buffer_read(_buffer, buffer_string);
+        buffer_delete(_buffer);
+    }
+});
 ```
 First we check the `"id"` key of the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) [DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm). If this value is the same as the value returned by the original call to the function (stored in the `scores_request_id` variable) we continue to process the data. After checking the async ID, we can be sure that the async event is of the right `"event_type"`, so a check on that isn't strictly necessary here.
 The request status is checked next by checking [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm)'s `"status"` key. If anything went wrong, it can be handled and we exit the event.
 The first thing we do after the above checks is get the value of the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) map's `"entries"` key which will contain a JSON-formatted string containing the leaderboard data.
 This JSON object is then parsed using [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm) and the returned struct stored in a local variable `_entries`.
 The actual leaderboard data is in an array under the struct's `entries` variable, which can be directly assigned to the instance's `leaderboard` variable.
+In an optional next step we check every item using [array_foreach](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Variable_Functions/array_foreach.htm) for the presence of a `"data"` key. If this key exists, the data is decoded into a [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm) and the contents read as a [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm).
+The message is then assigned as an additional variable `"message"` to the current score struct to avoid reading from the buffer again when drawing this info in a Draw event.
 
 ```gml
 /// Draw GUI Event
 array_foreach(leaderboard, function(_element, _index)
 {
-    draw_text(5, 5 + _index * 20, $"{_element.rank}. {_element.score} ({_element.user})");
-})
+    var _msg = (_element.message == "") ? "No Message" : _element.message;
+    draw_text(5, 5 + _index * 20, $"{_element.rank}. {_element.score} ({_element.user}) - (_msg)");
+});
 ```
-Finally, the code above draws the leaderboard in the Draw GUI event.
+The code above draws the leaderboard in the Draw GUI event. If the message turns out to be an empty string for whatever reason, the text "No Message" is shown instead.
 
 <br>
 
@@ -847,6 +864,6 @@ This string can be decoded into a [DSMap](https://manual.gamemaker.io/monthly/en
 |data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The base64 encoded string with the data provided when uploading scores using the [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) functions :eight_pointed_black_star: OPTIONAL|
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score attributed to this entry|
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player for this entry|
-|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user ID of the player for this entry<br><br>> [!NOTE]<br>><br>>  If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) extended code example for further details). This data will be base64 encoded and so you will need to use the function [buffer_base64_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
+|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user ID of the player for this entry<br><br>> [!NOTE]<br>><br>>  If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [steam_download_scores](leaderboards#steam_download_scores) extended code example for further details). This data will be base64-encoded and so you will need to use the function [buffer_base64_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
 
 <br>
