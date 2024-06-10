@@ -537,6 +537,12 @@ The above code will grant the user with an multiple items specified in an array 
 
 This function grants one item in exchange for a set of other items.
 
+The API currently takes an array of items to generate but at this time the size of that array must be 1 and the quantity of the new item must be 1.
+
+> [!NOTE]
+>
+>  Any items that can be granted MUST have an exchange attribute in their itemdef.
+
 > [!WARNING]
 >
 >  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
@@ -557,7 +563,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created|
+|create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (must be of size 1 and the item quantity must also be 1)|
 |destroy_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemConsumptionData](inventory#inventoryitemconsumptiondata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed|
 
 <br>
@@ -591,7 +597,6 @@ var _arrayDestroy = [
 
 var _arrayCreate = [
     { item_def: global.holy_sword, quantity: 1 },
-    { item_def: global.orange, quantity: 2 }
 ];
 
 steam_inventory_exchange_items(_arrayCreate, _arrayDestroy);
@@ -943,7 +948,9 @@ Finishing with the submission of the update using the function call [steam_inven
 
 # steam_inventory_transfer_item_quantity
 
-This function transfers items between stacks within a user's inventory.
+Transfer items between stacks within a user's inventory.
+
+This can be used to stack, split, and moving items. The source and destination items must have the same itemdef id. To move items onto a destination stack specify the source, the quantity to move, and the destination item id. To split an existing stack, pass `steam_item_instance_id_invalid` into `dest_item_id`. A new item stack will be generated with the requested quantity.
 
 > [!WARNING]
 >
@@ -967,7 +974,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |source_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The source [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer from|
 |quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of the item that will be transferred|
-|dest_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer to|
+|dest_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer to or `steam_item_instance_id_invalid` to create a new stack|
 
 <br>
 
@@ -993,9 +1000,9 @@ This function operates asynchronously, which means that it does not immediately 
 **Example:**
 
 ```gml
-handle = steam_inventory_transfer_item_quantity(global.apple, 2, global.oranges);
+handle = steam_inventory_transfer_item_quantity(global.apples[0], 2, global.apples[1]);
 ```
-The above code will trigger a transfer between two items owned by the user the amount to be transferred in the example, the user will lose 2 apples and receive 2 oranges. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+The above code will trigger a transfer between two item stacks owned by the user the amount to be transferred in the example, this will move 2 apples from stack 0 to stack 1. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
 
 <br>
 
