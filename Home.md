@@ -1,48 +1,42 @@
 <a id="top"></a>
-<!--<div class="body-scroll" style="top: 150px;">-->
 
-  <img class="center" width="1041" src="https://github.com/YoYoGames/GMEXT-Steamworks/raw/main/docs/assets/steamworks_banner.png">
-  This section is for those users that have been given access to the Steam API for publishing your game to that platform. To be able to use these functions you <i>must</i> have been accepted onto Steam previously, either through a publisher or through the self-publishing system.
+# **Home**
+
+This section is for those users that have been given access to the Steam API for publishing your game to that platform. To be able to use these functions you *must* have been accepted onto Steam previously, either through a publisher or through the self-publishing system.
 
 ## Guides
 
-  This sections provides a variety of important guides to get you started using the extension:
+This section doesn't have a description, yet.
 
-* [Setup Guide (IDE/Runtime 2022.6+)](Guides#setup-guide-ideruntime-20226)
-* [Migration Changes](Guides#Migration-Changes) (what changed from the built-in Steam functionality)
+* [Setup Guide (IDE/Runtime 2022.6+)](guides)
 
 ## Management
 
-  This extension provides the following management functions:
+This extension provides the following management functions:
 
-* [steam_init](Management#steam_init) (automatically called by the extension)
-* [steam_update](Management#steam_update) :warning: REQUIRED
-* [steam_shutdown](Management#steam_shutdown) :warning: REQUIRED
+ * [steam_init](management#steam_init) (automatically called by the extension)
+ * [steam_update](management#steam_update) :warning: REQUIRED
+ * [steam_shutdown](management#steam_shutdown) :warning: REQUIRED
 
 ## Modules
 
-  There are a great number of different functions related to the Steam API. We&#39;ve split them up into the following sections to make it easier to navigate:
+There are a great number of different functions related to the Steam API. We've split them up into the following sections to make it easier to navigate:
 
-* [General Steam API](General#General)
-* [The Steam Overlay](Overlay#Overlay)
-* [Leaderboards](Leaderboards#Leaderboards)
-* [Achievements And Statistics](Stats-and-Achievements#Stats-and-Achievements)
-* [Steam Cloud](Cloud#Cloud)
-* [DLC (Downloadable Content)](DLC#DLC)
-* [UGC (User Generated Content)](UGC#UGC)
-* [Social](Social#Social) :information_source: NEW
-* [Inventory](Inventory#Inventory) :information_source: NEW
-* [Networking](Networking#Networking) :information_source: NEW
-* [Steam Input](Input#Input) :information_source: NEW
-* [Steam Utilities](Utils#Utilities) :information_source: NEW
+* [General](general)
+* [Overlay](overlay)
+* [Leaderboards](leaderboards)
+* [Stats and Achievements](achievements)
+* [Cloud](cloud)
+* [DLC](dlc)
+* [UGC](ugc)
+* [Lobbies and Matchmaking](lobbies)
+* [Social](social)
+* [Inventory](inventory)
+* [Networking](networking)
+* [Input](input)
+* [Music](music)
+* [Utilities](utilities)
 
-  <!-- KEYWORDS
-Steam
--->
-  <!-- TAGS
-steam_functions
--->
-
-<br><br>
+<br>
 
 ---

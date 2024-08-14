@@ -1,16 +1,25 @@
-* ### [Steamworks Extension](Home)
-* ### [Guides](Guides)
-* ### [Management](Management)
-* ### [General](General)
-* ### [Overlay](Overlay)
-* ### [Leaderboards](Leaderboards)
-* ### [Lobbies](Lobbies)
-* ### [Achievements](Stats-and-Achievements)
-* ### [Cloud](Cloud)
-* ### [DLC](DLC)
-* ### [UGC](UGC)
-* ### [Social](Social)
-* ### [Inventory](Inventory)
-* ### [Networking](Networking)
-* ### [Steam Input](Input)
-* ### [Steam Utilities](Utils)
+### [Steamworks Extension](home)
+### Guides
+
+ * [Setup Guide (IDE/Runtime 2022.6+)](guides)
+
+### Setup
+
+ * [Management](management)
+
+### Modules
+
+ * [General](general)
+ * [Overlay](overlay)
+ * [Leaderboards](leaderboards)
+ * [Lobbies and Matchmaking](lobbies)
+ * [Stats and Achievements](achievements)
+ * [Cloud](cloud)
+ * [DLC](dlc)
+ * [UGC](ugc)
+ * [Social](social)
+ * [Inventory](inventory)
+ * [Networking](networking)
+ * [Input](input)
+ * [Music](music)
+ * [Utilities](utilities)
