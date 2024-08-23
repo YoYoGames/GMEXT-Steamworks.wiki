@@ -189,15 +189,19 @@ The code above will display the size of each incoming packet.
 # steam_net_packet_receive
 
 This function attempts to get the next packet from Steam API and returns whether successfully done so.
-Other steam_net_ functions can then be used to get packet information/contents.
+Other steam_net_* functions can then be used to get packet information/contents.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_net_packet_receive()
+> steam_net_packet_receive(channel=undefined)
 > ```
+
+|Argument|Type|Description|
+|----|----|----|
+|channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel the packet was sent over. Defaults to 0.|
 
 <br>
 
@@ -238,15 +242,16 @@ This function sends a packet to the given endpoint and returns whether successfu
 **Syntax:**
 
 > ```gml
-> steam_net_packet_send(user_id, buffer, size, packet_type)
+> steam_net_packet_send(user_id, buffer, size=undefined, packet_type=undefined, channel=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
 |user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The target user to send the packet to|
 |buffer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Buffer that contains the raw byte array for the packet data to send|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer) :eight_pointed_black_star: OPTIONAL|
-|packet_type|[PacketType](networking#packettype)|The type of packet to be used :eight_pointed_black_star: OPTIONAL|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer)|
+|packet_type|[PacketType](networking#packettype)|The type of packet to be used|
+|channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel which acts as a virtual port to send this packet on and allows you help route a message to different systems. Defaults to 0, the default channel.|
 
 <br>
 
