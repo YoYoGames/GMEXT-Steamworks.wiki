@@ -505,11 +505,11 @@ The above code checks to see if a file exists on the Steam Cloud and if it does,
 
 # steam_file_read_buffer
 
-This function will read the contents of the given file into a buffer. You can read contents into an existing buffer. Returns undefined on error and a buffer id on success.
+This function will read the contents of the given file into a buffer. You can read contents into an existing buffer. Returns undefined on error and a buffer ID on success.
 
 > [!WARNING]
 >
->  As this function deals with buffers, you are responsible for deallocating the buffer with buffer_delete when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
+>  As this function deals with buffers, you are responsible for deallocating the buffer with [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
 
 <br>
 
@@ -564,7 +564,7 @@ You can use this function to write data to a file, which will then be synchroniz
 
 > [!WARNING]
 >
->  As this function deals with buffers, you are responsible for deallocating the buffer with buffer_delete when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
+>  As this function deals with buffers, you are responsible for deallocating the buffer with [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
 
 <br>
 
