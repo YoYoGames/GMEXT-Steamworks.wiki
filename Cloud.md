@@ -22,6 +22,8 @@ The following functions can be used to access the Steam Cloud from within GameMa
 * [steam_file_write](cloud#steam_file_write)
 * [steam_file_write_file](cloud#steam_file_write_file)
 * [steam_file_read](cloud#steam_file_read)
+* [steam_file_read_buffer](cloud#steam_file_read_buffer)
+* [steam_file_write_buffer](cloud#steam_file_write_buffer)
 * [steam_file_share](cloud#steam_file_share)
 * [steam_file_delete](cloud#steam_file_delete)
 * [steam_get_local_file_change](cloud#steam_get_local_file_change)
@@ -492,6 +494,113 @@ if steam_file_exists("Save.txt")
 }
 ```
 The above code checks to see if a file exists on the Steam Cloud and if it does, it opens it and reads its contents into the variable "save_str".
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_file_read_buffer
+
+This function will read the contents of the given file into a buffer. You can read contents into an existing buffer. Returns undefined on error and a buffer id on success.
+
+> [!WARNING]
+>
+>  As this function deals with buffers, you are responsible for deallocating the buffer with buffer_delete when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_file_read_buffer(filename, bufferId=undefined, offset=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to read from.|
+|bufferId|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|OPTIONAL: ID of the buffer to read into, or -1 to create a new one. You are responsible for calling buffer_delete in both cases.|
+|offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|OPTIONAL: Offset at which to begin writing data into the buffer, if creating a new buffer this argument is ignored.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var buff = steam_file_read_buffer("Save.bin");
+if (!is_undefined(buff)) {
+    buffer_seek(buff, buffer_seek_start, 0);
+    var number = buffer_read(buff, buffer_s32);
+    var str = buffer_read(buff, buffer_string);
+    buffer_delete(buff);
+}
+```
+The above code reads the file "Save.bin" into a buffer and then deletes it.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_file_write_buffer
+
+You can use this function to write data to a file, which will then be synchronized with the Steam Cloud when the user exits the game. if the file does not exist, this function will create it for you, and if it does already exist, it will overwrite any data that is already stored within the file with the new data. The function will return false if it fails for whatever reason and true if it succeeds.
+
+> [!WARNING]
+>
+>  As this function deals with buffers, you are responsible for deallocating the buffer with buffer_delete when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_file_write_buffer(filename, bufferId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to write or create.|
+|bufferId|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|ID of the buffer to read from, any seek positions are ignored and the buffer will be read in full.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var buff = buffer_create(1, buffer_grow, 1);
+buffer_write(buff, buffer_string, "hampsterdance");
+buffer_write(buff, buffer_f64, 420.69);
+steam_file_write_buffer("Save.bin", buff);
+buffer_delete(buff);
+```
+The above code creates a buffer, writes some random data, saves the buffer into Steam Cloud and then deletes the buffer.
 
 <br>
 
