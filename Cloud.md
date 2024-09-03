@@ -789,13 +789,13 @@ This function returns a list of all currently stored files in the user's cloud s
 **Example:**
 
 ```gml
-var _i = 0;
-var files = steam_file_get_list();
-for (var i = 0, len = array_length(files); i < len; ++i)
+var i = 0;
+var _files = steam_file_get_list();
+for (var i = 0, _len = array_length(_files); i < _len; ++i)
 {
-	var file = files[i];
-	draw_text(50, 100 + _i++ * 30, file.file_name + " size is " + string(file.file_size));
-	// steam_file_delete(file.file_name); // etc...
+	var _file = _files[i];
+	draw_text(50, 100 + i++ * 30, _file.file_name + " size is " + string(_file.file_size));
+	// steam_file_delete(_file.file_name); // etc.
 }
 ```
 The above code will enumerate through all cloud files and draw their information on the screen.
@@ -872,7 +872,7 @@ This struct is referenced by the following functions:
 
 # SteamCloudFileEntry
 
-This struct provides information about a file in a file list returned by the [steam_file_get_list](cloud#steam_file_get_list) function
+This struct provides information about a file in a file list
 
 This struct is referenced by the following functions:
 
