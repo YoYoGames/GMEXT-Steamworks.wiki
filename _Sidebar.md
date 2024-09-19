@@ -22,5 +22,5 @@
  * [Networking](networking)
  * [Input](input)
  * [Music](music)
- * [Steam Timeline](timeline)
+ * [Timeline](timeline)
  * [Utilities](utilities)
