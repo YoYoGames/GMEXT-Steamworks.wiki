@@ -16,6 +16,8 @@ This module offers a collection of functions designed to address specific tasks 
 * [steam_utils_is_steam_running_on_steam_deck](utilities#steam_utils_is_steam_running_on_steam_deck)
 * [steam_utils_is_steam_in_big_picture_mode](utilities#steam_utils_is_steam_in_big_picture_mode)
 * [steam_utils_set_game_launcher_mode](utilities#steam_utils_set_game_launcher_mode)
+* [steam_utils_get_server_real_time](utilities#steam_utils_get_server_real_time)
+* [steam_utils_get_steam_ui_language](utilities#steam_utils_get_steam_ui_language)
 
 <br>
 
@@ -427,6 +429,84 @@ This function can be used to set your game to "launcher mode" if your launcher i
 steam_utils_set_game_launcher_mode(true);
 show_debug_message("Game set to launcher mode");
 ```
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_utils_get_server_real_time
+
+This function returns the Steam server time in Unix epoch format. (Number of seconds since Jan 1, 1970 UTC)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_utils_get_server_real_time()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+show_debug_message("Current server time is " + string(steam_utils_get_server_real_time()));
+```
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_utils_get_steam_ui_language
+
+This function returns the Steam language string for the language the Steam Client is running in.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_utils_get_steam_ui_language()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+show_debug_message("Current Steam UI language is " + steam_utils_get_steam_ui_language());
+// "english", "russian", "japanese", etc...
+```
+This example prints the current Steam client UI language into the Debug Output
 
 <br>
 
