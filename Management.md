@@ -36,6 +36,10 @@ This function initialises the Steam APIs.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -74,6 +78,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_update()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -124,7 +132,7 @@ This function shuts down the Steamworks API, releases pointers and frees memory.
 
 > [!WARNING]
 >
->  This function is required to be called in order for the Steamworks extension to work. We recommend you place this function in the [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm) of a controller object. You need to check if this is not a [game_restart](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/General_Game_Control/game_restart.htm).
+>  This function is required to be called in order for the Steamworks extension to work. We recommend you place this function in the [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Other_Events.htm) of a controller object. You need to check if this is not a [game_restart](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/General_Game_Control/game_restart.htm).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -135,6 +143,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_shutdown()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -163,7 +175,7 @@ global.is_game_restarting = true;
 game_restart();
 ```
 The code above should be used when you want to restart your game. We set the `is_game_restarting` global variable to `true` announcing the game being restarted to true (this global variable should already be declared at the begining of your game and be set to `false` by default).
-Now inside our [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm) we can use the following code:
+Now inside our [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Other_Events.htm) we can use the following code:
 
 ```gml
 if (global.is_game_restarting == false) {

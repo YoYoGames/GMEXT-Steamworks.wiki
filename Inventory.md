@@ -2,7 +2,15 @@
 
 # **Inventory**
 
-The following functions, constants and structures allow to use the [Steam Inventory Service](https://partner.steamgames.com/doc/features/inventory).
+The Inventory module contains functions, constants and structures that allow you to use the [Steam Inventory Service](https://partner.steamgames.com/doc/features/inventory).
+
+> [!WARNING]
+>
+>  The Steamworks SDK limits the number of items that can be read from one stack to 65535.
+> This is a limitation of the SDK rather than of the extension: the data type used for the `m_unQuantity` member of [SteamItemDetails_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDetails_t) is uint16, which can hold a maximum value of 65535.
+> 
+> Since the limitation is per stack, you can work around it by transferring any amount over 65535 to a new stack using the function [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity) and add the necessary logic to your game that keeps track of the excess amount on the second stack.
+> For example, an amount of 100000 would be divided over two stacks as follows: the first stack holds 65535, the other the remaining 34465.
 
 ## Pricing and Consumables
 
@@ -100,6 +108,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -156,6 +168,10 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -198,6 +214,10 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 |item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
 |price|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The price of the item definition|
 |base_price|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The base price of the item definition :eight_pointed_black_star: WINDOWS ONLY|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -250,6 +270,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID of the user to request the eligible promo items for.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -308,6 +332,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_inventory_request_prices()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -383,6 +411,10 @@ The user will be prompted in the Steam Overlay to complete the purchase in their
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -434,6 +466,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |item_def|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the player (number between 1 and 999999999)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -496,6 +532,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |item_defs|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|An array of [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the user with.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -565,6 +605,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (must be of size 1 and the item quantity must also be 1)|
 |destroy_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemConsumptionData](inventory#inventoryitemconsumptiondata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -666,6 +710,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -726,6 +774,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_inventory_get_all_items()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -833,6 +885,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -895,6 +951,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -950,7 +1010,7 @@ Finishing with the submission of the update using the function call [steam_inven
 
 Transfer items between stacks within a user's inventory.
 
-This can be used to stack, split, and moving items. The source and destination items must have the same itemdef id. To move items onto a destination stack specify the source, the quantity to move, and the destination item id. To split an existing stack, pass `steam_item_instance_id_invalid` into `dest_item_id`. A new item stack will be generated with the requested quantity.
+This can be used to stack, split, and move items. The source and destination items must have the same itemdef id. To move items onto a destination stack specify the source, the quantity to move, and the destination item id. To split an existing stack, pass `steam_item_instance_id_invalid` into `dest_item_id`. A new item stack will be generated with the requested quantity.
 
 > [!WARNING]
 >
@@ -975,6 +1035,10 @@ This function operates asynchronously, which means that it does not immediately 
 |source_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The source [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer from|
 |quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of the item that will be transferred|
 |dest_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer to or `steam_item_instance_id_invalid` to create a new stack|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1043,6 +1107,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This must refer to an item definition of the type "playtimegenerator". See the [inventory schema](https://partner.steamgames.com/doc/features/inventory/schema) for more details.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1118,6 +1186,10 @@ This handle is returned by the following functions:
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1183,6 +1255,10 @@ Property names are always composed of ASCII letters, numbers, and/or underscores
 |inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
 |item_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the item in the result set|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1263,6 +1339,10 @@ This function gets the items associated with an inventory result handle.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [ResultItem](inventory#resultitem)
@@ -1317,6 +1397,10 @@ This function returns the status code of a result.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [InventoryResultStatus](inventory#inventoryresultstatus)
@@ -1365,6 +1449,10 @@ This function returns a Unix timestamp for the server time at which the result w
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1408,6 +1496,10 @@ It returns a steam_inventory_update_handle that can be used with the following f
 > ```gml
 > steam_inventory_start_update_properties()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1467,6 +1559,10 @@ This function removes a [dynamic property](https://partner.steamgames.com/doc/fe
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle returned by [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)|
 |item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of the item being modified|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being removed|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1532,6 +1628,10 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1591,6 +1691,10 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
 |val|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1656,6 +1760,10 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1715,6 +1823,10 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
 |val|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|value being set.|
+
+<br>
+
+ <br>
 
 <br>
 

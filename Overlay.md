@@ -44,6 +44,10 @@ When using the Steam API, this function can be called to check if the Steam clie
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -86,6 +90,10 @@ This function can be used to find out if the user has the Steam Overlay active o
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -125,6 +133,10 @@ The Steam overlay is a piece of the Steam user interface that can be activated o
 |Argument|Type|Description|
 |----|----|----|
 |overlay_type|[OverlayType](overlay#overlaytype)|The page index of the Steam API UI to show|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -176,6 +188,10 @@ With this function you can open the Steam game overlay to its web browser and th
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -215,6 +231,10 @@ With this function you can open the Steam overlay on the store page for a game s
 |Argument|Type|Description|
 |----|----|----|
 |app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -267,6 +287,10 @@ Note that Steam IDs can be large numbers and so you may need to cast your ID val
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -312,6 +336,10 @@ This function sets the inset of the overlay notification from the corner specifi
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -348,6 +376,10 @@ This function changes the corner in which the overlay notifications will appear.
 |Argument|Type|Description|
 |----|----|----|
 |position|[OverlayNotificationPosition](overlay#overlaynotificationposition)|A constant that indicates the position where the notification overlay should render|
+
+<br>
+
+ <br>
 
 <br>
 

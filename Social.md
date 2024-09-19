@@ -10,6 +10,10 @@ The following functions are provided to work with rich presence:
 
 * [steam_set_rich_presence](social#steam_set_rich_presence)
 * [steam_clear_rich_presence](social#steam_clear_rich_presence)
+* [steam_request_friend_rich_presence](social#steam_request_friend_rich_presence)
+* [steam_get_friend_rich_presence](social#steam_get_friend_rich_presence)
+* [steam_get_friend_rich_presence_key_count](social#steam_get_friend_rich_presence_key_count)
+* [steam_get_friend_rich_presence_key_by_index](social#steam_get_friend_rich_presence_key_by_index)
 
 ## User & Friends
 
@@ -59,6 +63,10 @@ This function sets a Rich Presence key/value for the current user that is automa
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -95,6 +103,10 @@ Clears all of the current user's Rich Presence key/values.
 > ```gml
 > steam_clear_rich_presence()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -142,6 +154,10 @@ This is usually something to do on session start for all remote users.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -175,6 +191,10 @@ Equivalent to what can be seen in Steam Friends UI.
 > ```gml
 > steam_get_friends_game_info()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -242,6 +262,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
 |avatar_size|[AvatarSize](social#avatarsize)|The size of the avatar to be requested|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -345,6 +369,10 @@ If the call succeeds, the return value is a two-element array containing the wid
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)
@@ -402,6 +430,10 @@ Returns whether successful.
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
 |buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -477,6 +509,10 @@ Returns whether successful.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -515,6 +551,228 @@ if (_l_img > 0)
 ```
 In the code above we query the current user's [steam_get_user_steam_id](general#steam_get_user_steam_id) avatar data and place it inside a buffer (with the BGRA color format).
 For a more extensive example refer to the [steam_get_user_avatar](social#steam_get_user_avatar) function.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_request_friend_rich_presence
+
+Requests Rich Presence data from a specific user. This is used to get the Rich Presence information from a user that is not a friend of the current user, like someone in the same lobby or game server. This function is rate limited, if you call this too frequently for a particular user then it will just immediately post a callback without requesting new data from the server.
+
+Please see the related functions:
+
+[steam_get_friend_rich_presence](social#steam_get_friend_rich_presence)
+[steam_get_friend_rich_presence_key_by_index](social#steam_get_friend_rich_presence_key_by_index)
+[steam_get_friend_rich_presence_key_count](social#steam_get_friend_rich_presence_key_count)
+
+> [!WARNING]
+>
+>  This function is asynchronous and as such the result will only arrive in an Async - Steam event
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_request_friend_rich_presence(userID)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+Please see examples for the related functions such as [steam_get_friend_rich_presence](social#steam_get_friend_rich_presence) or [steam_get_friend_rich_presence_key_count](social#steam_get_friend_rich_presence_key_count)
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_friend_rich_presence
+
+Get a Rich Presence value from a specified friend.
+
+> [!WARNING]
+>
+>  You MUST use [steam_request_friend_rich_presence](social#steam_request_friend_rich_presence) to obtain the Rich Presence data for a particular user before using this function
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_friend_rich_presence(userID, key)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Rich Presence string key, for example "status" or "connect"|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+/// @desc Create Event
+busy = false; // are we busy with the request?
+if (steam_request_friend_rich_presence(friendSteamIdGoesHere))
+    busy = true; // waiting for the request
+
+/// @desc Async - Steam Event
+if (async_load[? "event_type"] == "friend_rich_presence_update") {
+    // check if this is data for the user we care about
+    if (async_load[? "steam_id_friend"] == friendSteamIdGoesHere) {
+        busy = false; // no longer busy with the request
+        var friendstatus = steam_get_friend_rich_presence(friendSteamIdGoesHere, "status");
+        show_debug_message("friend rich presence status is " + friendstatus);
+    }
+}
+```
+The extended code example above shows how to properly request, wait for and read the rich presence data of a Steam user
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_friend_rich_presence_key_count
+
+Gets the number of Rich Presence keys that are set on the specified user. This is used for iteration, after calling this then [steam_get_friend_rich_presence_key_by_index](social#steam_get_friend_rich_presence_key_by_index) to get the rich presence keys. This is typically only ever used for debugging purposes.
+
+> [!WARNING]
+>
+>  You MUST use [steam_request_friend_rich_presence](social#steam_request_friend_rich_presence) to obtain the Rich Presence data for a particular user before using this function
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_friend_rich_presence_key_count(userID)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+/// @desc Create Event
+busy = false; // are we busy with the request?
+if (steam_request_friend_rich_presence(friendSteamIdGoesHere))
+    busy = true; // waiting for the request
+
+/// @desc Async - Steam Event
+if (async_load[? "event_type"] == "friend_rich_presence_update") {
+    // check if this is data for the user we care about
+    if (async_load[? "steam_id_friend"] == friendSteamIdGoesHere) {
+        busy = false; // no longer busy with the request
+        show_debug_message("Begin rich presence for Steam user " + string(friendSteamIdGoesHere);
+        var keycount = steam_get_friend_rich_presence_key_count(friendSteamIdGoesHere);
+        for (var index = 0; index < keycount; ++index) {
+            var key = steam_get_friend_rich_presence_key_by_index(friendSteamIdGoesHere, index);
+            var value = steam_get_friend_rich_presence(friendSteamIdGoesHere, key);
+            show_debug_message(key + ": " + value);
+        }
+        show_debug_message("End rich presence");
+    }
+}
+```
+The extended code example above shows how to properly request, wait for and iterate the rich presence data of a Steam user
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_friend_rich_presence_key_by_index
+
+Obtains a Rich Presence key from an index between 0 and [steam_get_friend_rich_presence_key_count](social#steam_get_friend_rich_presence_key_count) exclusive. For debugging only.
+
+> [!WARNING]
+>
+>  You MUST use [steam_request_friend_rich_presence](social#steam_request_friend_rich_presence) to obtain the Rich Presence data for a particular user before using this function
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_friend_rich_presence_key_by_index(userID, index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the key|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+Please see [steam_get_friend_rich_presence_key_count](social#steam_get_friend_rich_presence_key_count) for the code example as both functions are heavily related.
 
 <br>
 

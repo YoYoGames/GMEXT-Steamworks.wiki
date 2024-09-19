@@ -43,6 +43,10 @@ This function returns whether Steam music is enabled.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -82,6 +86,10 @@ This function returns whether Steam music is playing.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -114,6 +122,10 @@ This function gets the current status of the media player as [SteamMusicStatus](
 > ```gml
 > steam_music_get_status()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -156,6 +168,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -191,6 +207,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_music_pause()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -232,6 +252,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -268,6 +292,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_music_play_previous()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -311,6 +339,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |volume|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The volume that you want to set as a real.|
+
+<br>
+
+ <br>
 
 <br>
 

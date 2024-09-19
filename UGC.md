@@ -133,6 +133,10 @@ Please note that if the screenshot key is pressed, this function will only retur
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -177,6 +181,10 @@ With this function you can upload a screenshot to the Steam Community profile pa
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the image file to upload.|
 |width|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The width of the image.|
 |height|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The height of the image.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -226,6 +234,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
 |file_type|[UGCFileType](ugc#ugcfiletype)|One of the available file type constants (see [UGCFileType](ugc#ugcfiletype) constants).|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -301,6 +313,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -350,6 +366,10 @@ This function must be called before adding or updating information on a UGC item
 |----|----|----|
 |consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
 |published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique published file ID value for the item.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -405,6 +425,10 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -434,6 +458,10 @@ The function will return `true` if the API was successfully accessed and `false`
 |----|----|----|
 |ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc#steam_ugc_start_item_update))|
 |description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description (max 8000 characters) to be used for the item.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -469,6 +497,10 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -501,6 +533,10 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -530,6 +566,10 @@ The function will return `true` if the API was successfully accessed and `false`
 |----|----|----|
 |ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc#steam_ugc_start_item_update))|
 |content|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The content path to be used for the item|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -585,6 +625,10 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -636,6 +680,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated (returned from [steam_ugc_start_item_update](ugc#steam_ugc_start_item_update))|
 |change_note|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The change notes to be used for the item.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -711,6 +759,10 @@ If there is an error the function will return `false` and the map will be empty,
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -761,6 +813,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file ID for the UGC to subscribe to.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -819,6 +875,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -867,6 +927,10 @@ This function can be used to get the number of items that the current user has s
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -904,6 +968,10 @@ The function will return `true` if everything is correct and the Steam API is in
 |Argument|Type|Description|
 |----|----|----|
 |item_list|[DSList](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Lists/DS_Lists.htm)|A (previously created) DS list index.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -952,6 +1020,10 @@ If the item exists (i.e.: as been subscribed and download was complete) then the
 |----|----|----|
 |published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated.|
 |info_map|[DSMap](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/DS_Maps.htm)|A (previously created) DS map index.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1004,6 +1076,10 @@ If the item exists then the function will return `true` and populate the map, ot
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1036,8 +1112,11 @@ The above code will query the download status of the item indexed in the global 
 
 # steam_ugc_request_item_details
 
-This function can be used to retrieve information about a given file ID. You give the file ID and supply a maximum age for checking (see the Steam docs for more information).
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished.
+**Steamworks Function:** [ISteamUGC::GetQueryUGCResult](https://partner.steamgames.com/doc/api/ISteamUGC#GetQueryUGCResult)
+
+This function can be used to retrieve information about a given file ID. You give the file ID and supply a maximum age for checking.
+
+The function returns the async event ID.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -1056,6 +1135,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1070,9 +1153,9 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ugc_item_details"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
 |cached_data|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Will be `true` if the returned details are from the local cache or `false` if they are taken from the server|
 |published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This key holds the unique published ID for the item (you may need to cast it using the [int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Variable_Functions/int64.htm) function)|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api#EResult), for more details)|
 |file_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of file used|
 |creator_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item creator|
 |consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item consumer|
@@ -1080,19 +1163,19 @@ This function operates asynchronously, which means that it does not immediately 
 |description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the item|
 |steam_id_owner|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the item owner|
 |time_created|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time the item was first created|
-|time_uploaded|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time the item was updated|
+|time_updated|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time the item was updated|
 |time_added_to_user_list|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that the item was subscribed to|
 |visibility|[UGCFileVisibility](ugc#ugcfilevisibility)|The visibility of the item (see [UGCFileVisibility](ugc#ugcfilevisibility) constant)|
 |banned|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been banned or not|
 |accepted_for_use|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item has been accepted for use or not|
-|tags_truncated|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|Short version of the tags as an array|
-|tags|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An array of the tags for the item|
+|tags_truncated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the tag list in `tags` has been truncated.|
+|tags|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An array of the tags for the item. This array may be incomplete or contain incomplete tag names when `tags_truncated` is `true`. (Note that the Steamworks function returns the tags as a comma-separated list (string) instead)|
 |handle_file|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique file handle for the item|
 |handle_preview_file|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the image preview for the item (can be used with [steam_ugc_download](ugc#steam_ugc_download) to download a preview image)|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the item file|
 |file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the item file|
 |preview_file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the preview image|
-|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full URL for the item|
+|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The full URL associated with this item. (For a video or a website.)|
 |up_votes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of up-votes received|
 |down_votes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of down-votes received|
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The overall score of the item|
@@ -1155,6 +1238,10 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1201,6 +1288,10 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1240,6 +1331,10 @@ The function returns a unique query handle value which should be stored in a var
 |query_type|[UGCQueryType](ugc#ugcquerytype)|The type of query to create|
 |match_type|[UGCMatchType](ugc#ugcmatchtype)|The type of UGC items to query|
 |page|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The page number to query|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1287,6 +1382,10 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1325,6 +1424,10 @@ The function will return `true` if the query filter was correctly set, or `false
 |----|----|----|
 |ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
 |match_cloud_filename|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets whether the UGC item file name should match or not.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1374,6 +1477,10 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1417,6 +1524,10 @@ The function will return `true` if the query filter was correctly set, or `false
 |----|----|----|
 |ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
 |search_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The search text to use for the query.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1465,6 +1576,10 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1507,6 +1622,10 @@ The function will return `true` if the query filter was correctly set, or `false
 |----|----|----|
 |ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
 |tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag name to include.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1555,6 +1674,10 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1597,6 +1720,10 @@ The function will return `true` if the query filter was correctly set, or `false
 |----|----|----|
 |ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
 |long_description|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query return the long description text.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1644,6 +1771,10 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1685,6 +1816,10 @@ The function will return `true` if the query filter was correctly set, or `false
 |----|----|----|
 |ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
 |cache|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query check the local cache or not.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1738,6 +1873,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to send.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1826,6 +1965,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |ugc_handle|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the preview to be downloaded.|
 |dest_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filename to save the preview with.|
+
+<br>
+
+ <br>
 
 <br>
 

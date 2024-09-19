@@ -22,6 +22,8 @@ The following functions can be used to access the Steam Cloud from within GameMa
 * [steam_file_write](cloud#steam_file_write)
 * [steam_file_write_file](cloud#steam_file_write_file)
 * [steam_file_read](cloud#steam_file_read)
+* [steam_file_read_buffer](cloud#steam_file_read_buffer)
+* [steam_file_write_buffer](cloud#steam_file_write_buffer)
 * [steam_file_share](cloud#steam_file_share)
 * [steam_file_delete](cloud#steam_file_delete)
 * [steam_get_local_file_change](cloud#steam_get_local_file_change)
@@ -63,6 +65,10 @@ With this function you can check to make sure that the Steam Cloud service is en
 > ```gml
 > steam_is_cloud_enabled_for_app()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -108,6 +114,10 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -150,6 +160,10 @@ When using the Steam Cloud to store and synchronize files, you must set up the *
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -185,6 +199,10 @@ With this function you can find out how much free space is left for the user of 
 > ```gml
 > steam_get_quota_free()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -230,6 +248,10 @@ With this function you can check to see if a file from the Steam Cloud exists or
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -272,6 +294,10 @@ With this function you can check the size of a file stored on the Steam Cloud. T
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -308,6 +334,10 @@ With this function you can check the given file to see if it has been synchroniz
 |Argument|Type|Description|
 |----|----|----|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to check.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -355,6 +385,10 @@ You can use this function to write data to a file, which will then be synchroniz
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -398,6 +432,10 @@ With this function you can copy the contents of a locally saved file to a file t
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -437,6 +475,10 @@ This function will read the contents of the given file into a string which can l
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -461,6 +503,113 @@ The above code checks to see if a file exists on the Steam Cloud and if it does,
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_file_read_buffer
+
+This function will read the contents of the given file into a buffer. You can read contents into an existing buffer. Returns undefined on error and a buffer ID on success.
+
+> [!WARNING]
+>
+>  As this function deals with buffers, you are responsible for deallocating the buffer with [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_file_read_buffer(filename, bufferId=undefined, offset=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to read from.|
+|bufferId|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|OPTIONAL: ID of the buffer to read into, or -1 to create a new one. You are responsible for calling buffer_delete in both cases.|
+|offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|OPTIONAL: Offset at which to begin writing data into the buffer, if creating a new buffer this argument is ignored.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var buff = steam_file_read_buffer("Save.bin");
+if (!is_undefined(buff)) {
+    buffer_seek(buff, buffer_seek_start, 0);
+    var number = buffer_read(buff, buffer_s32);
+    var str = buffer_read(buff, buffer_string);
+    buffer_delete(buff);
+}
+```
+The above code reads the file "Save.bin" into a buffer and then deletes it.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_file_write_buffer
+
+You can use this function to write data to a file, which will then be synchronized with the Steam Cloud when the user exits the game. if the file does not exist, this function will create it for you, and if it does already exist, it will overwrite any data that is already stored within the file with the new data. The function will return false if it fails for whatever reason and true if it succeeds.
+
+> [!WARNING]
+>
+>  As this function deals with buffers, you are responsible for deallocating the buffer with [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) when you no longer need it, as this function will not do it for you. You will get a hard to debug memory leak if you don't delete the buffers you no longer need.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_file_write_buffer(filename, bufferId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to write or create.|
+|bufferId|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|ID of the buffer to read from, any seek positions are ignored and the buffer will be read in full.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var buff = buffer_create(1, buffer_grow, 1);
+buffer_write(buff, buffer_string, "hampsterdance");
+buffer_write(buff, buffer_f64, 123.45);
+steam_file_write_buffer("Save.bin", buff);
+buffer_delete(buff);
+```
+The above code creates a buffer, writes some random data, saves the buffer into Steam Cloud and then deletes the buffer.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_file_share
 
 With this function you can force your game to synchronize the given file with the Steam Cloud. This is not normally necessary due to the fact that the game will synchronize automatically at the end of the player's session, nor is it recommended by Steam, but it can be useful to ensure sensitive information is synchronized immediately. The function will return a value of 0 if it fails for whatever reason and a value greater than 0 if it succeeds.
@@ -476,6 +625,10 @@ With this function you can force your game to synchronize the given file with th
 |Argument|Type|Description|
 |----|----|----|
 |filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file synchronize.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -521,6 +674,10 @@ This function will delete the given file from the Steam Cloud. The function will
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -559,6 +716,10 @@ This function gets the changes in a local file.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [SteamLocalFileChange](cloud#steamlocalfilechange)
@@ -582,6 +743,10 @@ This function gets the number of changes in a local file change event.
 > ```gml
 > steam_get_local_file_change_count()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -611,6 +776,10 @@ This function returns a list of all currently stored files in the user's cloud s
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamCloudFileEntry](cloud#steamcloudfileentry)
@@ -620,13 +789,13 @@ This function returns a list of all currently stored files in the user's cloud s
 **Example:**
 
 ```gml
-var _i = 0;
-var files = steam_file_get_list();
-for (var i = 0, len = array_length(files); i < len; ++i)
+var i = 0;
+var _files = steam_file_get_list();
+for (var i = 0, _len = array_length(_files); i < _len; ++i)
 {
-	var file = files[i];
-	draw_text(50, 100 + _i++ * 30, file.file_name + " size is " + string(file.file_size));
-	// steam_file_delete(file.file_name); // etc...
+	var _file = _files[i];
+	draw_text(50, 100 + i++ * 30, _file.file_name + " size is " + string(_file.file_size));
+	// steam_file_delete(_file.file_name); // etc.
 }
 ```
 The above code will enumerate through all cloud files and draw their information on the screen.
@@ -703,7 +872,7 @@ This struct is referenced by the following functions:
 
 # SteamCloudFileEntry
 
-This struct provides information about a file in a file list returned by the [steam_file_get_list](cloud#steam_file_get_list) function
+This struct provides information about a file in a file list
 
 This struct is referenced by the following functions:
 

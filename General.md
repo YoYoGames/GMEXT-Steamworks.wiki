@@ -17,6 +17,8 @@ This module offers a collection of functions designed to address specific tasks 
 * [steam_get_user_persona_name](general#steam_get_user_persona_name)
 * [steam_get_user_persona_name_sync](general#steam_get_user_persona_name_sync)
 * [steam_is_user_logged_on](general#steam_is_user_logged_on)
+* [steam_user_get_auth_ticket_for_web_api](general#steam_user_get_auth_ticket_for_web_api)
+* [steam_user_get_auth_session_ticket](general#steam_user_get_auth_session_ticket)
 * [steam_user_cancel_auth_ticket](general#steam_user_cancel_auth_ticket)
 * [steam_current_game_language](general#steam_current_game_language)
 * [steam_available_languages](general#steam_available_languages)
@@ -40,6 +42,10 @@ When using the Steam API, this function can be called to check that the Steam cl
 > ```gml
 > steam_initialised()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -85,6 +91,10 @@ When using the Steam API, this function can be called to check that the Steam cl
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -127,6 +137,10 @@ This function is used retrieve the unique app ID that Steam assigns to your game
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -159,6 +173,10 @@ This function is used to retrieve the unique User ID that Steam assigns to each 
 > ```gml
 > steam_get_user_account_id()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -197,6 +215,10 @@ You can use this function to return the unique Steam user ID of the user current
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -232,6 +254,10 @@ You can use this function to return the user name of the user currently logged i
 > ```gml
 > steam_get_persona_name()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -277,6 +303,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |steamID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique Steam ID for a user.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -334,6 +364,10 @@ This will only be known to the current user if the other user is in their friend
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -357,6 +391,10 @@ This function will return `true` if the Steam client currently has a live connec
 > ```gml
 > steam_is_user_logged_on()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -384,11 +422,146 @@ The above code will check to see if the user is logged onto the Steam server and
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_user_cancel_auth_ticket
+# steam_user_get_auth_ticket_for_web_api
 
-This function cancels an authentication ticket.
+Retrieve an authentication ticket to be sent to the entity that wishes to authenticate you using the ISteamUserAuth/AuthenticateUserTicket Web API. It is best practice to use an identity string for each service that will consume tickets.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_user_get_auth_ticket_for_web_api(identity=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|identity|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|OPTIONAL: The identity of the remote service that will authenticate the ticket. The service should provide a string identifier.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ticket_for_web_api_response"`|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult) code|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether `result` is equal to the value `k_EResultOK`|
+|auth_ticket_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the auth ticket, can be passed to `steam_user_cancel_auth_ticket`|
+|auth_ticket_buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|Auth ticket buffer id on success or -1 on failure|
+
+<br>
+
+**Example:**
+
+```gml
+/// @desc Create
+web_ticket_handle = steam_user_get_auth_ticket_for_web_api("myservice"); // if value is 0 then this failed
+/// @desc Async - Steam
+if (async_load[? "event_type"] == "ticket_for_web_api_response" &&
+    async_load[? "auth_ticket_handle"] == web_ticket_handle) {
+    if (async_load[? "success"]) {
+        var buffer = async_load[? "auth_ticket_buffer"];
+        // convert bytes in buffer into a lowercase hex string and send over HTTP
+        // then do steam_user_cancel_auth_ticket(web_ticket_handle); after you're done with your HTTP request flow
+    }
+}
+```
+The above code will request a ticket to be used with the Web API and obtain the buffer with the ticket bytes.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_user_get_auth_session_ticket
+
+Retrieve an authentication ticket to be sent to the entity who wishes to authenticate you. After calling this you can send the ticket to the entity where they can then call BeginAuthSession/ISteamGameServer::BeginAuthSession to verify this entity's integrity.
+
+> [!NOTE]
+>
+>  This API can not be used to create a ticket for use by the ISteamUserAuth/AuthenticateUserTicket Web API. Use the steam_user_get_auth_ticket_for_web_api call instead
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_user_get_auth_session_ticket()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ticket_response"`|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult) code|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether `result` is equal to the value `k_EResultOK`|
+|auth_ticket_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the auth ticket, can be passed to `steam_user_cancel_auth_ticket`|
+
+<br>
+
+**Example:**
+
+```gml
+/// @desc Create
+srv_ticket_buffer = steam_user_get_auth_session_ticket();
+srv_ticket_handle = 0; // 0 means invalid handle
+/// @desc Async - Steam
+if (async_load[? "event_type"] == "ticket_response") {
+    if (async_load[? "success"]) {
+        srv_ticket_handle = async_load[? "auth_ticket_handle"];
+        // do your usual game server authentication flow with the ticket buffer & handle
+        // then do steam_user_cancel_auth_ticket(srv_ticket_handle); after you're done
+    }
+}
+```
+The above code will request a ticket to be used with the Game Server Authentication and obtain the handle to the ticket.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_user_cancel_auth_ticket
+
+This function cancels an authentication ticket created by steam_user_get_auth_session_ticket or steam_user_get_auth_ticket_for_web_api
 
 <br>
 
@@ -404,22 +577,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Returns:**
-
-> N/A
+ <br>
 
 <br>
 
-**Triggers:**
+**Returns:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"ticket_response"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult) code|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether `result` is equal to the value `k_EResultOK`|
-|auth_ticket_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the auth ticket, can be passed to `steam_user_cancel_auth_ticket`|
+> N/A
 
 <br>
 
@@ -440,6 +604,10 @@ This function retrieves the current language that Steam is using (as a string), 
 > ```gml
 > steam_current_game_language()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -475,6 +643,10 @@ This function can be used to retrieve a list of all available languages for Stea
 > ```gml
 > steam_available_languages()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -517,6 +689,10 @@ This function checks if the active user is subscribed to the current App ID.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -552,6 +728,10 @@ This function sets a warning message hook to receive Steam API warnings and info
 > ```gml
 > steam_set_warning_message_hook()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 

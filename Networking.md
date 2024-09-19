@@ -60,6 +60,10 @@ This function copies the contents of the last received packet to the given buffe
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -106,6 +110,10 @@ It can be used in conjunction with [steam_net_packet_send](networking#steam_net_
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -149,6 +157,10 @@ This function returns the size of the last received packet, in bytes.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -177,15 +189,23 @@ The code above will display the size of each incoming packet.
 # steam_net_packet_receive
 
 This function attempts to get the next packet from Steam API and returns whether successfully done so.
-Other steam_net_ functions can then be used to get packet information/contents.
+Other steam_net_* functions can then be used to get packet information/contents.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_net_packet_receive()
+> steam_net_packet_receive(channel=undefined)
 > ```
+
+|Argument|Type|Description|
+|----|----|----|
+|channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel the packet was sent over. Defaults to 0.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -222,15 +242,20 @@ This function sends a packet to the given endpoint and returns whether successfu
 **Syntax:**
 
 > ```gml
-> steam_net_packet_send(user_id, buffer, size, packet_type)
+> steam_net_packet_send(user_id, buffer, size=undefined, packet_type=undefined, channel=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
 |user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The target user to send the packet to|
 |buffer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Buffer that contains the raw byte array for the packet data to send|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer) :eight_pointed_black_star: OPTIONAL|
-|packet_type|[PacketType](networking#packettype)|The type of packet to be used :eight_pointed_black_star: OPTIONAL|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer)|
+|packet_type|[PacketType](networking#packettype)|The type of packet to be used|
+|channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel which acts as a virtual port to send this packet on and allows you help route a message to different systems. Defaults to 0, the default channel.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -276,6 +301,10 @@ This function sets the default connection protocol used when sending the data pa
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -312,6 +341,10 @@ This function accepts a P2P session request from the specified user. Returns whe
 |Argument|Type|Description|
 |----|----|----|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The User ID of the user that sent the initial packet to us.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -358,6 +391,10 @@ Steam will automatically close sessions after a period of inactivity, but you co
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -399,6 +436,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |enable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|disable/enable auto accept sessions|
+
+<br>
+
+ <br>
 
 <br>
 

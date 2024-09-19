@@ -39,6 +39,10 @@ If your game has DLC created for it, you can use this function to check whether 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -82,6 +86,10 @@ If your game has DLC created for it, you can use this function to check and see 
 |Argument|Type|Description|
 |----|----|----|
 |dlc_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique identifier for the DLC to be checked.|
+
+<br>
+
+ <br>
 
 <br>
 

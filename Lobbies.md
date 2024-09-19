@@ -78,6 +78,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -132,6 +136,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |type|[LobbyType](lobbies#lobbytype)|A constant that indicates the status of the lobby|
 |max_members|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates the maximum allowed number of users in the lobby (including the lobby's creator)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -207,6 +215,10 @@ This function returns the data of a message sent using [steam_lobby_send_chat_me
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -244,6 +256,10 @@ This function returns the size of a message.
 |Argument|Type|Description|
 |----|----|----|
 |message_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The argument to be passed in|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -292,6 +308,10 @@ This function returns the text of a message.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -337,6 +357,10 @@ This function returns a lobby field value, as set by [steam_lobby_set_data](lobb
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -369,6 +393,10 @@ This function returns the Steam ID of the current lobby.
 > ```gml
 > steam_lobby_get_lobby_id()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -405,6 +433,10 @@ If the lobby is not valid, it returns 0.
 > ```gml
 > steam_lobby_get_member_count()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -451,6 +483,10 @@ This function returns the user ID of the member at the given index in the curren
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -490,6 +526,10 @@ This function returns the lobby owner's Steam ID. If the lobby is not valid, ret
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -526,6 +566,10 @@ This function returns whether the local player is the lobby's owner.
 > ```gml
 > steam_lobby_is_owner()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -575,6 +619,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -655,6 +703,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -709,6 +761,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string to be sent (up to 4000 characters)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -778,6 +834,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to be sent (up to 4 Kilobytes in size)|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to be sent (there is no offset).|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -857,6 +917,10 @@ Fields can then be used to filter lobbies via matchmaking functions.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -904,6 +968,10 @@ This function sets whether or not a lobby is joinable by other players. This alw
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -944,6 +1012,10 @@ If you are a lobby owner, this function transfers the lobby ownership to the spe
 |Argument|Type|Description|
 |----|----|----|
 |user_id|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user to set as owner of the lobby|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -998,6 +1070,10 @@ This function changes the lobby's type. Useful, if you don't allow mid-session j
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -1034,6 +1110,10 @@ This function restricts results by region and sorts them based on geographical p
 |Argument|Type|Description|
 |----|----|----|
 |mode|[LobbyFilterDistanceMode](lobbies#lobbyfilterdistancemode)|The distance filter to be applied|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1082,6 +1162,10 @@ This function sorts the results based on how close their field's key's value is 
 |----|----|----|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The filter key name to match.|
 |value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value that lobbies will be sorted on.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1134,6 +1218,10 @@ This function sets up a numeric filter for the next lobby list request. That is,
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1183,6 +1271,10 @@ This function sets up a string filter for the next lobby list request. That is, 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1219,6 +1311,10 @@ This function returns the count of lobbies, after a successful call to [steam_lo
 > ```gml
 > steam_lobby_list_get_count()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1272,6 +1368,10 @@ This function gets the metadata associated with the specified key from the speci
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1318,6 +1418,10 @@ This function gets the lobby ID associated with the index.
 |Argument|Type|Description|
 |----|----|----|
 |lobby_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby index in the current lobby list|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1370,6 +1474,10 @@ This function gets the number of users in a lobby.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1411,6 +1519,10 @@ This function gets the Steam ID of the lobby member at the given index.
 |----|----|----|
 |lobby_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be an index ranging from 0 to [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)|
 |member_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be an index ranging from 0 to [steam_lobby_list_get_lobby_member_count](lobbies#steam_lobby_list_get_lobby_member_count) of the lobby index|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1462,6 +1574,10 @@ This function returns the current lobby owner.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1494,6 +1610,10 @@ This function returns whether a lobby list request is currently underway.
 > ```gml
 > steam_lobby_list_is_loading()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1541,6 +1661,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the lobby in the list|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1599,6 +1723,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_lobby_list_request()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 

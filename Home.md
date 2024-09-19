@@ -35,6 +35,7 @@ There are a great number of different functions related to the Steam API. We've 
 * [Networking](networking)
 * [Input](input)
 * [Music](music)
+* [Steam Timeline](timeline)
 * [Utilities](utilities)
 
 <br>

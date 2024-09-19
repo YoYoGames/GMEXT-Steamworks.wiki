@@ -18,6 +18,9 @@ The following functions are provided for working with achievements:
 * [steam_set_achievement](achievements#steam_set_achievement)
 * [steam_get_achievement](achievements#steam_get_achievement)
 * [steam_clear_achievement](achievements#steam_clear_achievement)
+* [steam_indicate_achievement_progress](achievements#steam_indicate_achievement_progress)
+* [steam_get_achievement_progress_limits_int](achievements#steam_get_achievement_progress_limits_int)
+* [steam_get_achievement_progress_limits_float](achievements#steam_get_achievement_progress_limits_float)
 
 ## Statistics Functions
 
@@ -56,12 +59,14 @@ The following functions are provided for working with global stats:
 * [steam_get_global_stat_real](achievements#steam_get_global_stat_real)
 * [steam_get_global_stat_history_int](achievements#steam_get_global_stat_history_int)
 * [steam_get_global_stat_history_real](achievements#steam_get_global_stat_history_real)
+* [steam_get_number_of_current_players](achievements#steam_get_number_of_current_players)
 
 ## Structs
 
 The following structs are used with stats and achievements:
 
 * [AchievementInfo](achievements#achievementinfo)
+* [AchievementProgressLimitsInfo](achievements#achievementprogresslimitsinfo)
 
 <br>
 
@@ -84,6 +89,10 @@ With this function you can tell the Steam API to award ("set") an achievement fo
 |Argument|Type|Description|
 |----|----|----|
 |ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to set.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -133,6 +142,10 @@ With this function you can check the Steam API to see if a specific achievement 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -176,6 +189,10 @@ With this function you can tell the Steam API to clear (reset) a specific achiev
 |Argument|Type|Description|
 |----|----|----|
 |ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to clear.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -225,6 +242,10 @@ With this function you can set a specific statistic to a new, signed integer, va
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -270,6 +291,10 @@ With this function you can set a specific statistic to a new, floating point, va
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -309,6 +334,10 @@ This function permits you to set an average statistic type with a "sliding windo
 |stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
 |session_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to get the average of.|
 |session_length|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that has been taken since the last time the stat was set.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -363,6 +392,10 @@ With this function you can get the value of a specific signed integer statistic.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -404,6 +437,10 @@ With this function you can get the value of a specific floating point statistic.
 |Argument|Type|Description|
 |----|----|----|
 |stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to get.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -450,6 +487,10 @@ With this function you can get the value of a specific average statistic. The st
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -487,6 +528,10 @@ With this function you can reset all the statistics for the **current user** to 
 > ```gml
 > steam_reset_all_stats()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -535,6 +580,10 @@ With this function you can reset all the statistics *and* achievements for the *
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -579,6 +628,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |history_days|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of days of day-by-day history to retrieve in addition to the overall totals. The limit is 60.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -635,6 +688,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_request_global_achievement_percentages()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -702,6 +759,10 @@ If anything went wrong the value 0 is returned.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -740,6 +801,10 @@ This function gets the info on the most achieved achievement for the game.
 > ```gml
 > steam_get_most_achieved_achievement_info()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -790,6 +855,10 @@ An iterator value of `-1` indicates that the previous item was the last one.
 |Argument|Type|Description|
 |----|----|----|
 |iterator_previous|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The iterator value returned from the previous call to this function or from [steam_get_most_achieved_achievement_info](achievements#steam_get_most_achieved_achievement_info).|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -844,6 +913,10 @@ This function gets the lifetime totals for an aggregated integer stat.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -887,6 +960,10 @@ This function gets the lifetime totals for an aggregated stat.
 |Argument|Type|Description|
 |----|----|----|
 |stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the stat.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -937,6 +1014,10 @@ This function gets the daily history for an aggregated stat.
 |Argument|Type|Description|
 |----|----|----|
 |stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the stat.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -994,6 +1075,10 @@ This function gets the daily history for an aggregated stat.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1009,6 +1094,214 @@ show_debug_message("Evolution:");
 array_foreach(_arr_history, function(_element, _index) { show_debug_message($"Day {_index}: {_element}"); });
 ```
 The code example above shows how to get the global stat history and show it using multiple debug messages.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_indicate_achievement_progress
+
+Shows the user a pop-up notification with the current progress of an achievement.
+
+> [!WARNING]
+>
+>  This function only shows the progress, you are still responsible for using [steam_set_stat_int](achievements#steam_set_stat_int) or [steam_set_stat_float](achievements#steam_set_stat_float) to actually set the progress value!
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_indicate_achievement_progress(ach_name, cur_progress, max_progress)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
+|cur_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Current progress of the stat.|
+|max_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Maximum progress of the achievement.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+// imagine global.max_boxes is the maximum possible amount of boxes, as defined in the Steamworks Partner Config!
+global.found_boxes = steam_get_stat_int("STAT_SECRET_BOXES_COUNTER") + 1;
+steam_set_stat_int("STAT_SECRET_BOXES_COUNTER", global.found_boxes);
+// you don't have to call this on every increment, perhaps on every 10th increment or so, to indicate an important milestone
+steam_indicate_achievement_progress("ACH_FOUND_100_BOXES", global.found_boxes, global.max_boxes);
+```
+The code example above shows how to set and show the achievement progress to the user
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_achievement_progress_limits_int
+
+Gets the minimum and maximum allowed progress values for an achievement. (linked stat must be of INT datatype)
+
+Returns `undefined` if Steam API was not initialized, given achievement does not exist or it does not have a linked stat.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_achievement_progress_limits_int(ach_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [AchievementProgressLimitsInfo](achievements#achievementprogresslimitsinfo) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var limits = steam_get_achievement_progress_limits_int("ACH_WIN_100_GAMES");
+if (!is_undefined(limits)) {
+    global.min_games = limits.min_progress;
+    global.max_games = limits.max_progress;
+} // else, didn't obtain the stats?
+```
+The code example above shows how to obtain the minimum and maximum progress values for an achievement
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_achievement_progress_limits_float
+
+Gets the minimum and maximum allowed progress values for an achievement. (linked stat must be of FLOAT datatype)
+
+Returns `undefined` if Steam API was not initialized, given achievement does not exist or it does not have a linked stat.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_achievement_progress_limits_float(ach_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [AchievementProgressLimitsInfo](achievements#achievementprogresslimitsinfo) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var limits = steam_get_achievement_progress_limits_float("ACH_WIN_100_GAMES");
+if (!is_undefined(limits)) {
+    global.min_games = limits.min_progress;
+    global.max_games = limits.max_progress;
+} // else, didn't obtain the stats?
+```
+The code example above shows how to obtain the minimum and maximum progress values for an achievement
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_number_of_current_players
+
+Asynchronously retrieves the total number of players currently playing the current game. Both online and in offline mode. Returns whether the async request was submitted successfully.
+
+> [!WARNING]
+>
+>  This function is asynchronous and as such the result will only arrive in an Async - Steam event
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_number_of_current_players()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+/// @desc Create Event
+busy = false; // are we busy with the request?
+success = false; // did we obtain a number successfully?
+players = 0; // the actual number, can be 0
+if (steam_get_number_of_current_players())
+    busy = true; // waiting for the request
+
+/// @desc Async - Steam Event
+if (async_load[? "event_type"] == "number_of_current_players") {
+    busy = false; // no longer waiting for the request
+    if (async_load[? "success"]) {
+        success = true; // we do have a number
+        players = async_load[? "players"];
+    }
+}
+```
+The extended code example above shows how to properly request and wait for the current players number
 
 <br>
 
@@ -1035,5 +1328,27 @@ This struct is referenced by the following functions:
 |percent|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The percentage of people that have unlocked this achievement from 0 to 100.|
 |achievement|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
 |achieved|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the player achieved this achievement.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AchievementProgressLimitsInfo
+
+This struct holds information about progress limits for an achievement with a linked stat.
+
+This struct is referenced by the following functions:
+
+* [steam_get_achievement_progress_limits_int](achievements#steam_get_achievement_progress_limits_int)
+* [steam_get_achievement_progress_limits_float](achievements#steam_get_achievement_progress_limits_float)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|min_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Minimum progress value|
+|max_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Maximum progress value|
 
 <br>
