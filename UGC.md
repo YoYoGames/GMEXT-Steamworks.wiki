@@ -42,6 +42,7 @@ The following functions are essentially "wrapper" functions for those supplied i
 * [steam_ugc_set_item_tags](ugc#steam_ugc_set_item_tags)
 * [steam_ugc_set_item_content](ugc#steam_ugc_set_item_content)
 * [steam_ugc_set_item_preview](ugc#steam_ugc_set_item_preview)
+* [steam_ugc_set_item_metadata](ugc#steam_ugc_set_item_metadata)
 * [steam_ugc_submit_item_update](ugc#steam_ugc_submit_item_update)
 * [steam_ugc_get_item_update_progress](ugc#steam_ugc_get_item_update_progress)
 
@@ -72,6 +73,7 @@ There are also a large number of functions available to query the Steam API abou
 * [steam_ugc_set_item_tags](ugc#steam_ugc_set_item_tags)
 * [steam_ugc_set_item_content](ugc#steam_ugc_set_item_content)
 * [steam_ugc_set_item_preview](ugc#steam_ugc_set_item_preview)
+* [steam_ugc_set_item_metadata](ugc#steam_ugc_set_item_metadata)
 * [steam_ugc_submit_item_update](ugc#steam_ugc_submit_item_update)
 * [steam_ugc_get_item_update_progress](ugc#steam_ugc_get_item_update_progress)
 * [steam_ugc_subscribe_item](ugc#steam_ugc_subscribe_item)
@@ -92,6 +94,7 @@ There are also a large number of functions available to query the Steam API abou
 * [steam_ugc_query_add_required_tag](ugc#steam_ugc_query_add_required_tag)
 * [steam_ugc_query_add_excluded_tag](ugc#steam_ugc_query_add_excluded_tag)
 * [steam_ugc_query_set_return_long_description](ugc#steam_ugc_query_set_return_long_description)
+* [steam_ugc_query_set_return_metadata](ugc#steam_ugc_query_set_return_metadata)
 * [steam_ugc_query_set_return_total_only](ugc#steam_ugc_query_set_return_total_only)
 * [steam_ugc_query_set_allow_cached_response](ugc#steam_ugc_query_set_allow_cached_response)
 * [steam_ugc_send_query](ugc#steam_ugc_send_query)
@@ -652,6 +655,82 @@ steam_ugc_set_item_content(_updateHandle, "WorkshopContent1");
 requestId = steam_ugc_submit_item_update(_updateHandle, "Version 1.2");
 ```
 The above code gets the game ID, then uses that along with a previously stored published file ID to generate an update handle for the item. This handle is then used to update various pieces of information before the update is pushed to the Workshop servers.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_set_item_metadata
+
+This function sets the metadata for the given UGC item.
+The function will return `true` if the API was successfully accessed and `false` if there was an issue.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_set_item_metadata(ugc_update_handle, metadata)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|ugc_update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique handle for the UGC to be updated.|
+|metadata|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The metadata to be associated with the current UGC.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_query_set_return_metadata
+
+This function sets whether to return the developer-specified metadata for the items on a pending UGC Query.
+The function will return `true` if the API was successfully accessed and `false` if there was an issue.
+
+> [!NOTE]
+>
+>  This must be set before you send a UGC Query handle using [steam_ugc_send_query](ugc#steam_ugc_send_query).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_query_set_return_metadata(ugc_query_handle, return_metadata)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|ugc_query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query handle to use.|
+|return_metadata|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to have the query return the metadata information.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
 
 <br>
 
