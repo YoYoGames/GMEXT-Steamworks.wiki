@@ -524,7 +524,7 @@ This function is used to retrieve a sequential range of leaderboard entries by l
 
 > [!NOTE]
 >
->  If the function call fails for any reason it will return -1 and the async event will not be triggered.
+>  The function will return 0 if the extension hasn't finished initialisation or -1 in case of some other error.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -558,6 +558,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+Triggered if a leaderboard with the given name is found:
+
 |Key|Type|Description|
 |----|----|----|
 |id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
@@ -566,6 +568,17 @@ This function operates asynchronously, which means that it does not immediately 
 |lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 |num_entries|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of entries returned|
 |entries|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON-formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
+
+<br>
+
+Triggered if no leaderboard could be found:
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"leaderboard_not_found"`|
+|status|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The status of the request|
+|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 
 <br>
 
@@ -648,7 +661,7 @@ This function is used to retrieve leaderboard entries relative to the current us
 
 > [!NOTE]
 >
->  If the function call fails for any reason it will return -1 and the async event will not be triggered.
+>  The function will return 0 if the extension hasn't finished initialisation or -1 in case of some other error.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -682,6 +695,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+Triggered if a leaderboard with the given name is found:
+
 |Key|Type|Description|
 |----|----|----|
 |id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
@@ -690,6 +705,17 @@ This function operates asynchronously, which means that it does not immediately 
 |lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 |num_entries|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of entries returned|
 |entries|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON-formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
+
+<br>
+
+Triggered if no leaderboard with the given name could be found:
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"leaderboard_not_found"`|
+|status|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The status of the request|
+|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 
 <br>
 
@@ -714,7 +740,7 @@ With this function you can retrieve *only* the scores on the leaderboard that be
 
 > [!NOTE]
 >
->  If the function call fails for any reason it will return -1 and the async event will not be triggered.
+>  The function will return 0 if the extension hasn't finished initialisation or -1 in case of some other error.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -746,6 +772,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+Triggered if a leaderboard with the given name is found:
+
 |Key|Type|Description|
 |----|----|----|
 |id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
@@ -754,6 +782,17 @@ This function operates asynchronously, which means that it does not immediately 
 |lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 |num_entries|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of returned entries|
 |entries|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
+
+<br>
+
+Triggered if no leaderboard with the given name could be found:
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"leaderboard_not_found"`|
+|status|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The status of the request|
+|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
 
 <br>
 
