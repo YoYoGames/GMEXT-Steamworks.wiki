@@ -592,7 +592,7 @@ for (var i = 0; i < steam_lobby_get_member_count(); i++)
     }
 }
 ```
-The code example will loop through all the members in a lobby and transfers ownership to the first member that is not the owner.
+The code example will loop through all the members in a lobby and transfer ownership to the first member that is not the owner.
 
 <br>
 
@@ -604,7 +604,12 @@ The code example will loop through all the members in a lobby and transfers owne
 
 # steam_lobby_join_id
 
-This function starts joining the lobby with the given ID. Returns whether or not the API was correctly initialized.
+This function starts joining the lobby with the given ID. Returns whether or not the API was correctly initialised.
+
+> [!NOTE]
+>
+>  The lobby ID value returned by Steam in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) may be different from the one you passed to the function. This is because Steam stores this info in a type `CSteamID`, which internally is an int64 that not only contains the lobby ID but also other fields in the remaining bits. Of these fields, Steam might change the `Instance` field, leading to a different value being returned. The lobby ID part will be unchanged, however.
+> You should always make sure to use this modified lobby ID value returned by Steam in subsequent function calls.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -628,7 +633,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> N/A
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
