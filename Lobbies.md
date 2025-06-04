@@ -63,8 +63,7 @@ These are the constants used by this API:
 
 # steam_lobby_activate_invite_overlay
 
-This function displays an invitation overlay if currently in a lobby.
-The invitation overlay is much akin to the friends-list overlay, but only shows online friends, and shows an "invite" button on each row.
+This function activates the [Steam-overlay](https://partner.steamgames.com/doc/features/overlay) to open the invite dialog. Invitations sent from this dialog will be for the provided lobby.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 

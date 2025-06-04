@@ -4,6 +4,10 @@
 
 The Steam utility functions provide access to gamepad keyboard UI and Steam Deck getters.
 
+> [!TIP]
+>
+>  If you turn on Big Picture mode on Steam, you can use the text input functions with the Steam virtual keyboard, also when running your game from the IDE.
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -27,7 +31,7 @@ This module offers a collection of functions designed to address specific tasks 
 
 # steam_show_floating_gamepad_text_input
 
-With this function you can show a floating gamepad keyboard window, all input is emulated as if it is a physical keyboard, so [keyboard_string](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/keyboard_string.htm) or [keyboard_check](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/keyboard_check.htm) can be used to obtain the input. This function only works in Big Picture or on the Steam Deck. Returns `true` if the keyboard has been shown successfully, `false` otherwise.
+With this function you can show a floating gamepad keyboard window, all input is emulated as if it is a physical keyboard, so [keyboard_string](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/keyboard_string.htm) or [keyboard_check](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/keyboard_check.htm) can be used to obtain the input. This function only works in Big Picture mode or on the Steam Deck. Returns `true` if the keyboard has been shown successfully, `false` otherwise.
 
 > [!WARNING]
 >
