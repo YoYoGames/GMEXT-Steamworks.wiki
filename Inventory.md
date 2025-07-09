@@ -728,7 +728,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|The|[InventoryResultStatus](inventory#inventoryresultstatus)|status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
+|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
@@ -795,7 +795,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|The|[InventoryResultStatus](inventory#inventoryresultstatus)|status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
+|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
@@ -1282,7 +1282,7 @@ if (async_load[? "event_type"] != "inventory_result_ready") exit;
 // Early exit if handle doesn't match
 if (async_load[? "handle"] != handle) exit;
 
-// Early exit if handle doesn't match
+// Get result items if the request was successful
 if (async_load[? "success"])
 {
     var _items = steam_inventory_result_get_items(handle);
