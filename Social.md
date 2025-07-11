@@ -20,6 +20,7 @@ The following functions are provided to work with rich presence:
 The following functions are provided to work with user and friends data:
 
 * [steam_user_set_played_with](social#steam_user_set_played_with)
+* [steam_get_friends](social#steam_get_friends)
 * [steam_get_friends_game_info](social#steam_get_friends_game_info)
 * [steam_get_user_avatar](social#steam_get_user_avatar)
 * [steam_image_get_size](social#steam_image_get_size)
@@ -30,6 +31,7 @@ The following functions are provided to work with user and friends data:
 
 This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
+* [FriendInfo](social#friendinfo)
 * [FriendsGameInfo](social#friendsgameinfo)
 
 ## Constants
@@ -37,6 +39,8 @@ This module offers a collection of structs, which serve as custom data models fo
 This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
 * [AvatarSize](social#avatarsize)
+* [STEAMWORKS_FRIENDS_FLAGS](social#steamworks_friends_flags)
+* [STEAMWORKS_PERSONA_STATE](social#steamworks_persona_state)
 
 <br>
 
@@ -179,9 +183,55 @@ This code will add the specified user ID to the "recently played with" list, of 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_get_friends
+
+This function returns information on the current user's Steam friends.
+
+An optional combination of flags can be provided to further specify which users to include in the result.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_friends(flags=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|flags|[STEAMWORKS_FRIENDS_FLAGS](social#steamworks_friends_flags)|A combination of friend flags (defaults to `STEAMWORKS_FRIENDS_FLAGS.IMMEDIATE`)|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [FriendInfo](social#friendinfo)
+
+<br>
+
+**Example:**
+
+```gml
+var _friends_arr = steam_get_friends();
+array_foreach(_friends_arr, show_debug_message);
+```
+The code above gets the current Steam user's friends list and outputs a debug message for every entry retrieved.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_get_friends_game_info
 
-Returns an array of information about what the current user's Steam friends are playing.
+This function returns an array of information about what the current user's Steam friends are playing.
 Equivalent to what can be seen in Steam Friends UI.
 
 <br>
@@ -784,6 +834,8 @@ Please see [steam_get_friend_rich_presence_key_count](social#steam_get_friend_ri
 
 # AvatarSize
 
+This set of constants specifies the avatar size.
+
 These constants are referenced by the following functions:
 
 * [steam_get_user_avatar](social#steam_get_user_avatar)
@@ -795,6 +847,90 @@ These constants are referenced by the following functions:
 |`steam_user_avatar_size_small`|Small avatar size|
 |`steam_user_avatar_size_medium`|Medium avatar size|
 |`steam_user_avatar_size_large`|Large avatar size|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# STEAMWORKS_FRIENDS_FLAGS
+
+> **Steamworks Enum**: [EFriendFlags](https://partner.steamgames.com/doc/api/ISteamFriends#EFriendFlags)
+
+This enum contains the different flags for enumerating the friends list, or quickly checking the relationship between users.
+
+These constants are referenced by the following functions:
+
+* [steam_get_friends](social#steam_get_friends)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`NONE`|None.|
+|`BLOCKED`|Users that the current user has blocked from contacting.|
+|`FRIENDSHIP_REQUESTED`|Users that have sent a friend invite to the current user.|
+|`IMMEDIATE`|The current user's "regular" friends.|
+|`CLAN_MEMBER`|Users that are in one of the same (small) Steam groups as the current user.|
+|`ON_GAME_SERVER`|Users that are on the same game server; as set by [steam_user_set_played_with](social#steam_user_set_played_with).|
+|`REQUESTING_FRIENDSHIP`|Users that the current user has sent friend invites to.|
+|`REQUESTING_INFO`|Users that are currently sending additional info about themselves after a call to RequestUserInformation.|
+|`IGNORED`|Users that the current user has ignored from contacting them.|
+|`IGNORED_FRIEND`|Users that have ignored the current user; but the current user still knows about them.|
+|`CHAT_MEMBER`|Users in one of the same chats.|
+|`ALL`|Returns all friend flags.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# STEAMWORKS_PERSONA_STATE
+
+> **Steamworks Enum**: [EPersonaState](https://partner.steamgames.com/doc/api/ISteamFriends#EPersonaState)
+
+This enum holds the list of states a Steam friend can be in.
+
+These constants are referenced by the following structs:
+
+* [FriendInfo](social#friendinfo)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`OFFLINE`|Friend is not currently logged on.|
+|`ONLINE`|Friend is logged on.|
+|`BUSY`|Friend is logged on, but set to "Do not disturb."|
+|`AWAY`|Auto-away feature.|
+|`SNOOZE`|Auto-away for a long time.|
+|`LOOKING_TO_TRADE`|Online, trading.|
+|`LOOKING_TO_PLAY`|Online, wanting to play.|
+|`INVISIBLE`|The total number of states. Only used for looping and validation.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# FriendInfo
+
+This struct holds information about a friend.
+
+This struct is referenced by the following functions:
+
+* [steam_get_friends](social#steam_get_friends)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|friendId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID|
+|friendName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the friend|
+|state|[STEAMWORKS_PERSONA_STATE](social#steamworks_persona_state)|The friend's state|
 
 <br>
 
