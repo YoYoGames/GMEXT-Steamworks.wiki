@@ -194,7 +194,7 @@ An optional combination of flags can be provided to further specify which users 
 **Syntax:**
 
 > ```gml
-> steam_get_friends(flags=undefined)
+> steam_get_friends(flags=STEAMWORKS_FRIENDS_FLAGS.IMMEDIATE)
 > ```
 
 |Argument|Type|Description|
