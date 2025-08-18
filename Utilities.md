@@ -37,6 +37,10 @@ With this function you can show a floating gamepad keyboard window, all input is
 >
 >  You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
 
+> [!NOTE]
+>
+>  Steam needs to be in Big Picture mode for this function to work.
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
@@ -155,6 +159,10 @@ With this function you can show a full-screen old-style Big Picture Mode-only ke
 >
 >  You must call [steam_utils_enable_callbacks](utilities#steam_utils_enable_callbacks) prior to calling this function if you wish to receive `Async - Steam` gamepad keyboard events.
 
+> [!NOTE]
+>
+>  Steam needs to be in Big Picture mode for this function to work.
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
@@ -170,7 +178,7 @@ This function operates asynchronously, which means that it does not immediately 
 |mode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_gamepad_text_input_mode_` constant.|
 |lines_mode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A `steam_gamepad_text_input_line_mode_` constant.|
 |description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the window.|
-|chars_max|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum nupber of characters the player can enter.|
+|chars_max|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of characters the player can enter.|
 |existing_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Some existing text to put into the text field or an empty string.|
 
 <br>
@@ -193,6 +201,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string `"gamepad_text_input_dismissed"`.|
 |submitted|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` if the dialog was submitted successfully and `false` if it was cancelled.|
+|submitted_text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The text submitted in the text box.|
 |submitted_text_raw_byte_length|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Raw length of the text in bytes.|
 
 <br>

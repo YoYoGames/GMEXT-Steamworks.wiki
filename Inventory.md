@@ -58,6 +58,8 @@ This set of functions can be used to author items dynamic properties:
 * [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
 * [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
 * [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
+* [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions)
+* [steam_inventory_get_item_definition_property](inventory#steam_inventory_get_item_definition_property)
 
 ## Constants
 
@@ -1006,6 +1008,64 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_inventory_get_item_definition_property
+
+This function gets a string property from the specified item definition.
+
+The function returns the value associated with the property as a string upon success, or an empty string `""` in the following cases:
+
+* The item definitions have not been loaded from the server.
+* No item definitions exist for the current application.
+* The property name was not found in the item definition.
+
+> [!NOTE]
+>
+>  Call [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) first, to ensure that items are ready to be used before calling this function.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_item_definition_property(item_id, prop_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The item definition to use|
+|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the property to get the value of|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+power = 0;
+var _value = steam_inventory_get_item_definition_property(item_id, "power");
+if (_value != "") {
+    power = real(_value);
+}
+```
+The code above shows a call to the function being used to retrieve the value for a property `"power"`. If the returned value is not an empty string, it is converted to a real and assigned to the instance variable `power`.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_inventory_transfer_item_quantity
 
 Transfer items between stacks within a user's inventory.
@@ -1079,12 +1139,15 @@ The above code will trigger a transfer between two item stacks owned by the user
 # steam_inventory_trigger_item_drop
 
 This function triggers an item drop if the user has played a long enough period of time.
+
 This period can be customized in two places:
 
-* At the application level within Inventory Service: Playtime Item Grants. This will automatically apply to all "playtimegenerator" items that do not specify any overrides.
+* At the application level within Inventory Service: Playtime Item Grants. This will automatically apply to all `"playtimegenerator"` items that do not specify any overrides.
 * In an individual "playtimegenerator" item definition. The settings would take precedence over any application-level settings.
 
 Only item definitions which are marked as "playtime item generators" can be spawned.
+
+See [Playtime Item Drops](https://partner.steamgames.com/doc/features/inventory/schema#PlaytimeDrops) for more information.
 
 > [!WARNING]
 >
@@ -1106,7 +1169,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This must refer to an item definition of the type "playtimegenerator". See the [inventory schema](https://partner.steamgames.com/doc/features/inventory/schema) for more details.|
+|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This must refer to an item definition of the type `"playtimegenerator"`. See the [inventory schema](https://partner.steamgames.com/doc/features/inventory/schema) for more details.|
 
 <br>
 
@@ -1220,6 +1283,44 @@ steam_inventory_result_destroy(handle);
 handle = undefined;
 ```
 In the code above we have an example of a asynchronous callback that generates a result handle by the end of which we execute a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_load_item_definitions
+
+This function triggers an asynchronous load and refresh of item definitions.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_load_item_definitions()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+steam_inventory_load_item_definitions();
+```
 
 <br>
 

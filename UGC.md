@@ -100,6 +100,15 @@ There are also a large number of functions available to query the Steam API abou
 * [steam_ugc_send_query](ugc#steam_ugc_send_query)
 * [steam_ugc_download](ugc#steam_ugc_download)
 
+## Voting And Favouriting
+
+The following functions are provided by the extension to work with voting and favouriting:
+
+* [steam_ugc_add_item_to_favorites](ugc#steam_ugc_add_item_to_favorites)
+* [steam_ugc_remove_item_from_favorites](ugc#steam_ugc_remove_item_from_favorites)
+* [steam_ugc_set_user_item_vote](ugc#steam_ugc_set_user_item_vote)
+* [steam_ugc_get_user_item_vote](ugc#steam_ugc_get_user_item_vote)
+
 ## Constants
 
 This section also provides a set of constants to be used along side the functions provided above:
@@ -149,7 +158,7 @@ Please note that if the screenshot key is pressed, this function will only retur
 **Example:**
 
 ```gml
-if steam_is_screenshot_requested()
+if (steam_is_screenshot_requested())
 {
     var _file = "Catch_The_Haggis_" + string(global.scrn_num) + ".png");
     screen_save(_file);
@@ -200,7 +209,7 @@ With this function you can upload a screenshot to the Steam Community profile pa
 **Example:**
 
 ```gml
-if steam_is_screenshot_requested()
+if (steam_is_screenshot_requested())
 {
     var _file = "Catch_The_Haggis_" + string(global.scrn_num) + ".png");
     screen_save(_file);
@@ -276,10 +285,10 @@ This would then send off a request to the Steam API to create the new Workshop i
 
 ```gml
 var _event_id = async_load[? "id"];
-if _event_id == new_item
+if (_event_id == new_item)
 {
     var _type = async_load[? "event_type"];
-    if _type == "ugc_create_item"
+    if (_type == "ugc_create_item")
     {
         global.Publish_ID = async_load[? "published_file_id"];
     }
@@ -1251,7 +1260,7 @@ If the item exists then the function will return `true` and populate the map, ot
 var _info_map = ds_map_create();
 var _info = steam_ugc_get_item_update_info(global.fileID, _info_map);
 
-if _info
+if (_info)
 {
     draw_text(32, 15, "needs_update: " + string(_info_map[? "needs_update"]));
     draw_text(32, 30, "is_downloading: " + string(_info_map[? "is_downloading"]));
@@ -1354,7 +1363,7 @@ The above code will request details on the item with the file ID stored in the g
 ```gml
 var _map_id = async_load[? "id"];
 var _result = async_load[? "result"];
-if (_map_id == steam_details) && (_result == ugc_result_success)
+if (_map_id == steam_details && _result == ugc_result_success)
 {
     mTitle = async_load[? "title"];
     mDesc = async_load[? "description"];
@@ -2163,10 +2172,10 @@ This would then send off a file request to the Steam API, generating an async ev
 
 ```gml
 var _event_id = async_load[? "id"];
-if _event_id == steam_get
+if (_event_id == steam_get)
 {
     var _type = async_load[? "event_type"];
-    if _type == "ugc_download"
+    if (_type == "ugc_download")
     {
         sprite_delete(preview_sprite);
         preview_sprite = sprite_add(async_load[? "dest_filename"], 0, false, false, 0, 0);
@@ -2174,6 +2183,306 @@ if _event_id == steam_get
 }
 ```
 The above code checks the event type and then creates a sprite from the downloaded image.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_add_item_to_favorites
+
+> **Steamworks Function**: [ISteamUGC::AddItemToFavorites](https://partner.steamgames.com/doc/api/ISteamUGC#AddItemToFavorites)
+
+This function adds a workshop item to the user's favorites list.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_add_item_to_favorites(published_file_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to add to the user's favorites list.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The async identifier for the request.
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The async ID returned in the original function call|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"steam_ugc_add_item_to_favorites"`|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result of the operation.|
+|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item which was added.|
+
+<br>
+
+**Example:**
+
+```gml
+/// Mouse Left Pressed Event
+request_id = steam_ugc_add_item_to_favorites(item);
+```
+The code above calls the function and stores the request ID in an instance variable.
+```gml
+/// Async Steam Event
+if (async_load[? "id"] != request_id) { exit; }
+
+var _event_type = async_load[? "event_type"];
+var _id = async_load[? "published_file_id"];
+var _success = (async_load[? "result"] == ugc_result_success) ? "succeeded" : "failed";
+show_debug_message("{0} {1} (published file ID: {2})", _event_type, _success, _id);
+```
+The code above shows the code in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). The event is exited early if the ID for which it is triggered is not the request ID returned in the original function call, otherwise a debug message is output that shows information about the result of the call.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_remove_item_from_favorites
+
+> **Steamworks Function**: [ISteamUGC::RemoveItemFromFavorites](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveItemFromFavorites)
+
+This function removes a workshop item from the user's favorites list.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_remove_item_from_favorites(published_file_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to remove from the user's favorites list.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The async identifier for the request.
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The async ID returned in the original function call|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"steam_ugc_remove_item_from_favorites"`|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result of the operation.|
+|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item which was removed.|
+
+<br>
+
+**Example:**
+
+```gml
+/// Mouse Left Pressed Event
+request_id = steam_ugc_add_item_to_favorites(item);
+```
+The code above calls the function and stores the request ID in an instance variable.
+```gml
+/// Async Steam Event
+if (async_load[? "id"] != request_id) { exit; }
+
+var _event_type = async_load[? "event_type"];
+var _id = async_load[? "published_file_id"];
+var _success = (async_load[? "result"] == ugc_result_success) ? "succeeded" : "failed";
+show_debug_message("{0} {1} (published file ID: {2})", _event_type, _success, _id);
+```
+The code above shows the code in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). The event is exited early if the ID for which it is triggered is not the request ID returned in the original function call, otherwise a debug message is output that shows information about the result of the call.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_set_user_item_vote
+
+> **Steamworks Function**: [ISteamUGC::SetUserItemVote](https://partner.steamgames.com/doc/api/ISteamUGC#SetUserItemVote)
+
+This function allows the user to rate a workshop item up or down.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_set_user_item_vote(published_file_id, vote_up)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item ID to vote on.|
+|vote_up|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Vote up (`true`) or down (`false`)?|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The async identifier for the request.
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The async ID returned in the original function call|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"steam_ugc_set_user_item_vote"`|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result of the operation.|
+|vote_up|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Was the vote up (`true`) or down (`false`)?|
+|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item that the user voted on.|
+
+<br>
+
+**Example:**
+
+```gml
+/// Mouse Left Pressed Event
+request_id = steam_ugc_set_user_item_vote(item, true);
+```
+The code above calls the function and stores the request ID in an instance variable.
+```gml
+/// Async Steam Event
+if (async_load[? "id"] != request_id) { exit; }
+
+var _event_type = async_load[? "event_type"];
+var _id = async_load[? "published_file_id"];
+var _success = (async_load[? "result"] == ugc_result_success) ? "succeeded" : "failed";
+var _up = (async_load[? "vote_up"]) ? "up" : "down";
+show_debug_message("{0} {1} (published file ID: {2}) - voted {3}", _event_type, _success, _id, _up);
+```
+The code above shows the code in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). The event is exited early if the ID for which it is triggered is not the request ID returned in the original function call, otherwise a debug message is output that shows information about the result of the call.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_get_user_item_vote
+
+> **Steamworks Function**: [ISteamUGC::GetUserItemVote](https://partner.steamgames.com/doc/api/ISteamUGC#GetUserItemVote)
+
+This function gets the user's vote status on a workshop item.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_get_user_item_vote(published_file_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item ID to get the user's vote of.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The async identifier for the request.
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The async ID returned in the original function call|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"steam_ugc_get_user_item_vote"`|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result of the operation.|
+|voted_up|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Has the user voted the item up?|
+|voted_down|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Has the user voted the item down?|
+|vote_skipped|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Has the user skipped voting on this item?|
+|published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to get the vote status of.|
+
+<br>
+
+**Example:**
+
+```gml
+/// Mouse Left Pressed Event
+request_id = steam_ugc_get_user_item_vote(item);
+```
+The code above calls the function and stores the request ID in an instance variable.
+```gml
+/// Async Steam Event
+if (async_load[? "id"] != request_id) { exit; }
+
+var _event_type = async_load[? "event_type"];
+var _id = async_load[? "published_file_id"];
+var _success = (async_load[? "result"] == ugc_result_success) ? "succeeded" : "failed";
+var _voted_up = async_load[? "voted_up"];
+var _vote_status = (async_load[? "vote_skipped"] ? "skipped" : ((_voted_up) ? "up" : "down"));
+show_debug_message("{0} {1} (published file ID: {2}) - vote {3}", _event_type, _success, _id, _vote_status);
+```
+The code above shows the code in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm). The event is exited early if the ID for which it is triggered is not the request ID returned in the original function call, otherwise a debug message is output that shows information about the result of the call.
 
 <br>
 
