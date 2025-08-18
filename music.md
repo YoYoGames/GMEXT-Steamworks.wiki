@@ -188,6 +188,17 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+**Example:**
+
+```gml
+if (steam_music_get_status == steam_music_paused) {
+    steam_music_play();
+}
+```
+The above code gets if the Steam music player is paused. If it is, it resumes playback.
+
+<br>
+
 <br>
 
 ---
@@ -217,6 +228,14 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+ * @example
+```gml
+if (steam_music_get_status == steam_music_playing) {
+    steam_music_pause();
+}
+```
+The above code gets if Steam music player is playing. if it is, it pauses playback.
 
 <br>
 
@@ -260,6 +279,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
+ * @example
+```gml
+if (keyboard_check_pressed(vk_right)) {
+    steam_music_play_next();
+}
+```
+The above code checks if the right arrow has been pressed and if it has, it skips to the next track.
+
 <br>
 
 **Triggers:**
@@ -302,6 +329,14 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+ * @example
+```gml
+if (keyboard_check_pressed(vk_left)) {
+    steam_music_play_previous();
+}
+```
+The above code checks if the left arrow has been pressed and if it has, it goes back to the previous track.
 
 <br>
 

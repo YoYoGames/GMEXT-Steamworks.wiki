@@ -438,6 +438,26 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
+**Example:**
+
+```gml
+var _app_id = steam_get_app_id();
+var _updateHandle = steam_ugc_start_item_update(_app_id, global.Publish_ID);
+steam_ugc_set_item_title(_updateHandle, "My workshop item(3)!");
+steam_ugc_set_item_description(_updateHandle, "testing workshop...");
+steam_ugc_set_item_visibility(_updateHandle, ugc_visibility_public);
+var _tagArray;
+_tagArray[0] = "Test";
+_tagArray[1] = "New";
+steam_ugc_set_item_tags(_updateHandle, _tagArray);
+steam_ugc_set_item_preview(_updateHandle, "promo.jpg");
+steam_ugc_set_item_content(_updateHandle, "WorkshopContent1");
+requestId = steam_ugc_submit_item_update(_updateHandle, "Version 1.2");
+```
+The above code gets the game ID, then uses that along with a previously stored published file ID to generate an update handle for the item. This handle is then used to update various pieces of information before the update is pushed to the Workshop servers.
+
+<br>
+
 <br>
 
 ---
@@ -471,6 +491,26 @@ The function will return `true` if the API was successfully accessed and `false`
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _app_id = steam_get_app_id();
+var _updateHandle = steam_ugc_start_item_update(_app_id, global.Publish_ID);
+steam_ugc_set_item_title(_updateHandle, "My workshop item(3)!");
+steam_ugc_set_item_description(_updateHandle, "testing workshop...");
+steam_ugc_set_item_visibility(_updateHandle, ugc_visibility_public);
+var _tagArray;
+_tagArray[0] = "Test";
+_tagArray[1] = "New";
+steam_ugc_set_item_tags(_updateHandle, _tagArray);
+steam_ugc_set_item_preview(_updateHandle, "promo.jpg");
+steam_ugc_set_item_content(_updateHandle, "WorkshopContent1");
+requestId = steam_ugc_submit_item_update(_updateHandle, "Version 1.2");
+```
+The above code gets the game ID, then uses that along with a previously stored published file ID to generate an update handle for the item. This handle is then used to update various pieces of information before the update is pushed to the Workshop servers.
 
 <br>
 
@@ -510,6 +550,26 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
+**Example:**
+
+```gml
+var _app_id = steam_get_app_id();
+var _updateHandle = steam_ugc_start_item_update(_app_id, global.Publish_ID);
+steam_ugc_set_item_title(_updateHandle, "My workshop item(3)!");
+steam_ugc_set_item_description(_updateHandle, "testing workshop...");
+steam_ugc_set_item_visibility(_updateHandle, ugc_visibility_public);
+var _tagArray;
+_tagArray[0] = "Test";
+_tagArray[1] = "New";
+steam_ugc_set_item_tags(_updateHandle, _tagArray);
+steam_ugc_set_item_preview(_updateHandle, "promo.jpg");
+steam_ugc_set_item_content(_updateHandle, "WorkshopContent1");
+requestId = steam_ugc_submit_item_update(_updateHandle, "Version 1.2");
+```
+The above code gets the game ID, then uses that along with a previously stored published file ID to generate an update handle for the item. This handle is then used to update various pieces of information before the update is pushed to the Workshop servers.
+
+<br>
+
 <br>
 
 ---
@@ -543,6 +603,26 @@ The function will return `true` if the API was successfully accessed and `false`
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _app_id = steam_get_app_id();
+var _updateHandle = steam_ugc_start_item_update(_app_id, global.Publish_ID);
+steam_ugc_set_item_title(_updateHandle, "My workshop item(3)!");
+steam_ugc_set_item_description(_updateHandle, "testing workshop...");
+steam_ugc_set_item_visibility(_updateHandle, ugc_visibility_public);
+var _tagArray;
+_tagArray[0] = "Test";
+_tagArray[1] = "New";
+steam_ugc_set_item_tags(_updateHandle, _tagArray);
+steam_ugc_set_item_preview(_updateHandle, "promo.jpg");
+steam_ugc_set_item_content(_updateHandle, "WorkshopContent1");
+requestId = steam_ugc_submit_item_update(_updateHandle, "Version 1.2");
+```
+The above code gets the game ID, then uses that along with a previously stored published file ID to generate an update handle for the item. This handle is then used to update various pieces of information before the update is pushed to the Workshop servers.
 
 <br>
 
