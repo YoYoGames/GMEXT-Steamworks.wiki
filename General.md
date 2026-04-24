@@ -10,6 +10,10 @@ This module offers a collection of functions designed to address specific tasks 
 
 * [steam_initialised](general#steam_initialised)
 * [steam_stats_ready](general#steam_stats_ready)
+* [steam_get_current_beta_name](general#steam_get_current_beta_name)
+* [steam_get_num_betas](general#steam_get_num_betas)
+* [steam_get_beta_info](general#steam_get_beta_info)
+* [steam_set_active_beta](general#steam_set_active_beta)
 * [steam_get_app_id](general#steam_get_app_id)
 * [steam_get_user_account_id](general#steam_get_user_account_id)
 * [steam_get_user_steam_id](general#steam_get_user_steam_id)
@@ -24,6 +28,13 @@ This module offers a collection of functions designed to address specific tasks 
 * [steam_available_languages](general#steam_available_languages)
 * [steam_is_subscribed](general#steam_is_subscribed)
 * [steam_set_warning_message_hook](general#steam_set_warning_message_hook)
+
+## Structs
+
+These are the structs used by the functions in this module:
+
+* [BetaInfo](general#betainfo)
+* [BetaNumInfo](general#betanuminfo)
 
 <br>
 
@@ -114,6 +125,237 @@ if steam_initialised()
 }
 ```
 The above code will set a global variable to `true` if the Steam client API is correctly initialised, along with the Steam statistics and overlay functionality, or it will set the variable to `false` otherwise.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_current_beta_name
+
+This function returns the name of the beta branch the user is currently opted into.
+
+An empty string `""` is returned if:
+* Steam is not initialised
+* The user is not in a beta
+* `SteamApps()->GetCurrentBetaName()` returns `false`
+
+> [!NOTE]
+>
+>  This returns only the active beta name, not all available betas.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_current_beta_name()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+The beta name, or an empty string `""`
+
+<br>
+
+**Example:**
+
+```gml
+var _beta_num = steam_get_num_betas();
+if (_beta_num.available > 0)
+{
+    var _beta_info = steam_get_beta_info(0);
+    var _name = _beta_info.name;
+    var _result = steam_set_active_beta(_name);
+    show_debug_message($"Active beta set to \"{_name}\": {_result}");
+}
+show_debug_message($"Current beta: {steam_get_current_beta_name()}");
+```
+This code first retrieves information on the number of beta branches with a call to [steam_get_num_betas](general#steam_get_num_betas). It then checks if there are any public betas available and, if there are, gets the info of the first beta using [steam_get_beta_info](general#steam_get_beta_info).
+After that, an attempt is made to set the active beta to the beta for which the info was retrieved using [steam_set_active_beta](general#steam_set_active_beta) and a debug message is output to show whether this succeeded or not.
+Finally, another debug message is output showing the name of the current beta.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_num_betas
+
+This function returns the number of beta branches available for this app.
+
+> [!NOTE]
+>
+>  If Steam is not initialized, an empty struct is returned.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_num_betas()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [BetaNumInfo](general#betanuminfo)
+
+<br>
+
+**Example:**
+
+```gml
+var _beta_num = steam_get_num_betas();
+if (_beta_num.available > 0)
+{
+    var _beta_info = steam_get_beta_info(0);
+    var _name = _beta_info.name;
+    var _result = steam_set_active_beta(_name);
+    show_debug_message($"Active beta set to \"{_name}\": {_result}");
+}
+show_debug_message($"Current beta: {steam_get_current_beta_name()}");
+```
+This code first retrieves information on the number of beta branches with a call to [steam_get_num_betas](general#steam_get_num_betas). It then checks if there are any public betas available and, if there are, gets the info of the first beta using [steam_get_beta_info](general#steam_get_beta_info).
+After that, an attempt is made to set the active beta to the beta for which the info was retrieved using [steam_set_active_beta](general#steam_set_active_beta) and a debug message is output to show whether this succeeded or not.
+Finally, another debug message is output showing the name of the current beta.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_get_beta_info
+
+This function retrieves information about a beta branch by its index.
+
+> [!NOTE]
+>
+>  This does not validate the index; invalid indexes return an empty struct.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_get_beta_info(beta_index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beta_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index from 0 to (total_betas - 1), or the index values provided by Steam|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [BetaInfo](general#betainfo)
+
+A struct holding information on the beta, or an empty struct if anything went wrong
+
+<br>
+
+**Example:**
+
+```gml
+var _beta_num = steam_get_num_betas();
+if (_beta_num.available > 0)
+{
+    var _beta_info = steam_get_beta_info(0);
+    var _name = _beta_info.name;
+    var _result = steam_set_active_beta(_name);
+    show_debug_message($"Active beta set to \"{_name}\": {_result}");
+}
+show_debug_message($"Current beta: {steam_get_current_beta_name()}");
+```
+This code first retrieves information on the number of beta branches with a call to [steam_get_num_betas](general#steam_get_num_betas). It then checks if there are any public betas available and, if there are, gets the info of the first beta using [steam_get_beta_info](general#steam_get_beta_info).
+After that, an attempt is made to set the active beta to the beta for which the info was retrieved using [steam_set_active_beta](general#steam_set_active_beta) and a debug message is output to show whether this succeeded or not.
+Finally, another debug message is output showing the name of the current beta.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_set_active_beta
+
+This function attempts to change the current active beta branch to the one specified.
+
+> [!NOTE]
+>
+>  Steam must restart for the change to take effect. This matches `SteamApps()->SetActiveBeta()` behavior.
+
+The functions returns `true` when successfully switched to the beta branch, `false` if switching failed (invalid name, private beta requiring password, Steam not initialised).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_set_active_beta(beta_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beta_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The exact name of the beta branch (e.g., `"public"`, `"experimental"`, `"legacy"`)|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _beta_num = steam_get_num_betas();
+if (_beta_num.available > 0)
+{
+    var _beta_info = steam_get_beta_info(0);
+    var _name = _beta_info.name;
+    var _result = steam_set_active_beta(_name);
+    show_debug_message($"Active beta set to \"{_name}\": {_result}");
+}
+show_debug_message($"Current beta: {steam_get_current_beta_name()}");
+```
+This code first retrieves information on the number of beta branches with a call to [steam_get_num_betas](general#steam_get_num_betas). It then checks if there are any public betas available and, if there are, gets the info of the first beta using [steam_get_beta_info](general#steam_get_beta_info).
+After that, an attempt is made to set the active beta to the beta for which the info was retrieved using [steam_set_active_beta](general#steam_set_active_beta) and a debug message is output to show whether this succeeded or not.
+Finally, another debug message is output showing the name of the current beta.
 
 <br>
 
@@ -785,8 +1027,53 @@ This function sets a warning message hook to receive Steam API warnings and info
 ```gml
 steam_set_warning_message_hook();
 ```
-The above code start Steamworks logging messages in console.
+The above code starts Steamworks logging messages to the console.
 
 <br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# BetaNumInfo
+
+This struct holds info on the number of beta branches.
+
+This struct is referenced by the following functions:
+
+* [steam_get_num_betas](general#steam_get_num_betas)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|total|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of betas (including private ones)|
+|available|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of public betas available|
+|private|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of private betas available|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# BetaInfo
+
+This struct contains information on a beta branch.
+
+This struct is referenced by the following functions:
+
+* [steam_get_beta_info](general#steam_get_beta_info)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beta flags|
+|buildID|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The build ID|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the beta branch|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the beta branch|
 
 <br>

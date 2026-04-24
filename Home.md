@@ -6,7 +6,7 @@ This section is for those users that have been given access to the Steam API for
 
 ## Guides
 
-This section doesn't have a description, yet.
+These are the guides for the Steamworks extension:
 
 * [Setup Guide (IDE/Runtime 2022.6+)](guides)
 
@@ -33,6 +33,8 @@ There are a great number of different functions related to the Steam API. We've 
 * [Social](social)
 * [Inventory](inventory)
 * [Networking](networking)
+* [Networking Sockets](networking_sockets)
+* [Networking Messages](networking_messages)
 * [Input](input)
 * [Music](music)
 * [Timeline](timeline)

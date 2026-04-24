@@ -4,6 +4,10 @@
 
 The following functions and constants allow you to use Steam's Networking functionality.
 
+> [!NOTE]
+>
+>  This module is deprecated. Please see the [Networking Sockets](networking_sockets) and [Networking Messages](networking_messages) modules of the extension for networking functionality.
+
 ## Packets IO
 
 These functions are provided for handling sending and receiving packets:
@@ -30,7 +34,7 @@ The following functions allow handling P2P sessions:
 
 These are the constants used by this API:
 
-* [PacketType](networking#packettype)
+* [steam_net_packet_type](networking#steam_net_packet_type)
 
 <br>
 
@@ -250,7 +254,7 @@ This function sends a packet to the given endpoint and returns whether successfu
 |user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The target user to send the packet to|
 |buffer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Buffer that contains the raw byte array for the packet data to send|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of data to send (default -1, sends the entire buffer)|
-|packet_type|[PacketType](networking#packettype)|The type of packet to be used|
+|packet_type|[steam_net_packet_type](networking#steam_net_packet_type)|The type of packet to be used|
 |channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel which acts as a virtual port to send this packet on and allows you help route a message to different systems. Defaults to 0, the default channel.|
 
 <br>
@@ -297,7 +301,7 @@ This function sets the default connection protocol used when sending the data pa
 
 |Argument|Type|Description|
 |----|----|----|
-|protocol|[PacketType](networking#packettype)|The default connection protocol to be used|
+|protocol|[steam_net_packet_type](networking#steam_net_packet_type)|The default connection protocol to be used|
 
 <br>
 
@@ -483,7 +487,7 @@ if (async_load[?"event_type"] == "lobby_join_requested")
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# PacketType
+# steam_net_packet_type
 
 These constants specify the type of a Steam packet.
 

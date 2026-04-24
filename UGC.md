@@ -160,7 +160,7 @@ Please note that if the screenshot key is pressed, this function will only retur
 ```gml
 if (steam_is_screenshot_requested())
 {
-    var _file = "Catch_The_Haggis_" + string(global.scrn_num) + ".png");
+    var _file = "Catch_The_Haggis_" + string(global.scrn_num) + ".png";
     screen_save(_file);
     steam_send_screenshot(_file, window_get_width(), window_get_height());
     global.scrn_num += 1;
@@ -211,7 +211,7 @@ With this function you can upload a screenshot to the Steam Community profile pa
 ```gml
 if (steam_is_screenshot_requested())
 {
-    var _file = "Catch_The_Haggis_" + string(global.scrn_num) + ".png");
+    var _file = "Catch_The_Haggis_" + string(global.scrn_num) + ".png";
     screen_save(_file);
     steam_send_screenshot(_file, window_get_width(), window_get_height());
     global.scrn_num += 1;

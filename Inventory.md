@@ -91,7 +91,7 @@ This function consumes items from a user's inventory. If the quantity of the giv
 
 > [!TIP]
 >
-> A wrapper around [ConsumeItem](http://partner.steamgames.com/doc/api/ISteamInventory#ConsumeItem).
+> A wrapper around [ConsumeItem](https://partner.steamgames.com/doc/api/ISteamInventory#ConsumeItem).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
