@@ -73,10 +73,6 @@ Examples could include:
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -92,7 +88,6 @@ This sets some description for an event that happened `seconds` seconds ago.
 
 <br>
 
-<br>
 
 ---
 
@@ -116,10 +111,6 @@ Clears the previous set game state in the timeline.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -135,7 +126,6 @@ This clears description for an event that happened `seconds` seconds ago.
 
 <br>
 
-<br>
 
 ---
 
@@ -165,10 +155,6 @@ Use this to mark an event (A) on the Timeline. The event can be instantaneous or
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -192,7 +178,6 @@ This example demonstrates how to add a timeline event.
 
 <br>
 
-<br>
 
 ---
 
@@ -223,10 +208,6 @@ The event in progress can be updated any number of times with [steam_timeline_up
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -249,7 +230,6 @@ This example demonstrates how to start a timeline event (where the duration is u
 
 <br>
 
-<br>
 
 ---
 
@@ -279,10 +259,6 @@ Use this to update the details of an event that was started with [steam_timeline
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -306,7 +282,6 @@ This example demonstrates how to add a timeline event.
 
 <br>
 
-<br>
 
 ---
 
@@ -331,10 +306,6 @@ Use this to identify the end of an event that was started with [steam_timeline_s
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -353,7 +324,6 @@ This example demonstrates how to add a timeline event.
 
 <br>
 
-<br>
 
 ---
 
@@ -377,17 +347,12 @@ Use this to remove a previously created event from the timeline.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -413,10 +378,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -427,6 +388,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+
+
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"steam_timeline_event_recording_exists"`|
@@ -436,7 +399,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-<br>
 
 ---
 
@@ -458,10 +420,6 @@ Game phases are started with `steam_timeline_game_phase_start`, and while a phas
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -477,7 +435,6 @@ This call will start a new game phase.
 
 <br>
 
-<br>
 
 ---
 
@@ -497,10 +454,6 @@ Use this to end a game phase that was started with [steam_timeline_game_phase_st
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -516,7 +469,6 @@ This call will end a current active phase.
 
 <br>
 
-<br>
 
 ---
 
@@ -540,10 +492,6 @@ The phase ID is used to let the game identify which phase it is referring to in 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -559,7 +507,6 @@ This call will set the current phase id to "Chapter I".
 
 <br>
 
-<br>
 
 ---
 
@@ -585,10 +532,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -598,6 +541,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -611,7 +556,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-<br>
 
 ---
 
@@ -638,10 +582,6 @@ Use this to add a game phase tag (F). Phase tags represent data with a well defi
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -657,7 +597,6 @@ This call will set an attribute on the currently active game phase.
 
 <br>
 
-<br>
 
 ---
 
@@ -684,10 +623,6 @@ They are meant to be used for phase metadata that is not part of a well defined 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -703,7 +638,6 @@ This call will set an attribute on the currently active game phase.
 
 <br>
 
-<br>
 
 ---
 
@@ -727,10 +661,6 @@ Opens the Steam overlay to the section of the timeline represented by the game p
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -746,7 +676,6 @@ This call will open the steam overlay showing the requested phase.
 
 <br>
 
-<br>
 
 ---
 
@@ -770,10 +699,6 @@ Changes the color of the timeline bar (C). See [TimelineGameMode](timeline#timel
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -789,7 +714,6 @@ This call will change the current game mode to Playing.
 
 <br>
 
-<br>
 
 ---
 
@@ -816,6 +740,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -841,6 +766,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -865,6 +791,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -887,3 +814,6 @@ These constants are referenced by the following functions:
 |`steam_timeline_max_timeline_event_duration`|Maximum timeline event duration value.|
 
 <br>
+
+
+---

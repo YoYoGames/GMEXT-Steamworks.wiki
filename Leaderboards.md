@@ -64,10 +64,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -77,6 +73,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -96,7 +94,6 @@ The above code will create a leaderboard called "Game Times", and set it to disp
 
 <br>
 
-<br>
 
 ---
 
@@ -127,10 +124,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -140,6 +133,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -196,7 +191,6 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
-<br>
 
 ---
 
@@ -228,10 +222,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -241,6 +231,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -297,7 +289,6 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
-<br>
 
 ---
 
@@ -329,10 +320,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -342,6 +329,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -404,7 +393,6 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
-<br>
 
 ---
 
@@ -437,10 +425,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -450,6 +434,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -512,7 +498,6 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
-<br>
 
 ---
 
@@ -544,10 +529,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -570,6 +551,8 @@ Triggered if a leaderboard with the given name is found:
 |entries|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON-formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
 
 <br>
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 Triggered if no leaderboard could be found:
 
@@ -649,7 +632,6 @@ The code above draws the leaderboard in the Draw GUI event. If the message turns
 
 <br>
 
-<br>
 
 ---
 
@@ -681,10 +663,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -708,6 +686,8 @@ Triggered if a leaderboard with the given name is found:
 
 <br>
 
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
 Triggered if no leaderboard with the given name could be found:
 
 |Key|Type|Description|
@@ -728,7 +708,6 @@ This will send off a request to the Steam Server for a range of 10 scores from t
 
 <br>
 
-<br>
 
 ---
 
@@ -758,10 +737,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -785,6 +760,8 @@ Triggered if a leaderboard with the given name is found:
 
 <br>
 
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
 Triggered if no leaderboard with the given name could be found:
 
 |Key|Type|Description|
@@ -805,7 +782,6 @@ This will send off a request to the Steam Server for the users friends scores fr
 
 <br>
 
-<br>
 
 ---
 
@@ -831,17 +807,12 @@ The function returns -1 in case something went wrong.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -867,17 +838,12 @@ The function returns -1 in case something went wrong.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [LeaderboardDisplayType](leaderboards#leaderboarddisplaytype)
 
 <br>
 
-<br>
 
 ---
 
@@ -903,6 +869,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -925,6 +892,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -946,3 +914,6 @@ This string can be decoded into a [DSMap](https://manual.gamemaker.io/monthly/en
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user ID of the player for this entry<br><br>> [!NOTE]<br>><br>>  If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [steam_download_scores](leaderboards#steam_download_scores) extended code example for further details). This data will be base64-encoded and so you will need to use the function [buffer_base64_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
 
 <br>
+
+
+---

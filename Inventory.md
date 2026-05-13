@@ -110,10 +110,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -123,6 +119,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -142,7 +140,6 @@ The code sample above will try to consume one item (`apple`,  [steam_inventory_i
 
 <br>
 
-<br>
 
 ---
 
@@ -170,10 +167,6 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -189,7 +182,6 @@ The code sample above will return you the price for the specified item definitio
 
 <br>
 
-<br>
 
 ---
 
@@ -219,10 +211,6 @@ After a successful call to [steam_inventory_request_prices](inventory#steam_inve
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
@@ -245,7 +233,6 @@ The code above will get items with prices and if the returning array size is gre
 
 <br>
 
-<br>
 
 ---
 
@@ -275,10 +262,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -288,6 +271,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -308,7 +293,6 @@ For more information on this function call please refer to the official manual.
 
 <br>
 
-<br>
 
 ---
 
@@ -337,10 +321,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -350,6 +330,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -384,7 +366,6 @@ The code above matches the event type and if so shows the currency being used. I
 
 <br>
 
-<br>
 
 ---
 
@@ -413,10 +394,6 @@ The user will be prompted in the Steam Overlay to complete the purchase in their
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -437,7 +414,6 @@ The code above will initialize a purchase intent that will be finalized in the S
 
 <br>
 
-<br>
 
 ---
 
@@ -471,10 +447,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -484,6 +456,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -503,7 +477,6 @@ The above code will grant the user with a specific item. For an example on how t
 
 <br>
 
-<br>
 
 ---
 
@@ -537,10 +510,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -550,6 +519,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -569,7 +540,6 @@ The above code will grant the user with an multiple items specified in an array 
 
 <br>
 
-<br>
 
 ---
 
@@ -610,10 +580,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -623,6 +589,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -674,7 +642,6 @@ The code above matches the event type and checks if the handle ID matches the on
 
 <br>
 
-<br>
 
 ---
 
@@ -712,10 +679,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -725,6 +688,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -749,7 +714,6 @@ The code above will grant the specific items to the current user. For an example
 
 <br>
 
-<br>
 
 ---
 
@@ -779,10 +743,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -793,6 +753,8 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+
+
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
@@ -801,6 +763,8 @@ This function operates asynchronously, which means that it does not immediately 
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
 
 <br>
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 > **:eight_pointed_black_star: OPTIONAL**
 >
@@ -853,7 +817,6 @@ The code above matches the event type and checks if the handle ID matches the on
 
 <br>
 
-<br>
 
 ---
 
@@ -887,10 +850,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -900,6 +859,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -919,7 +880,6 @@ Similar to [steam_inventory_get_all_items](inventory#steam_inventory_get_all_ite
 
 <br>
 
-<br>
 
 ---
 
@@ -953,10 +913,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -966,6 +922,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1002,7 +960,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -1037,10 +994,6 @@ The function returns the value associated with the property as a string upon suc
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1060,7 +1013,6 @@ The code above shows a call to the function being used to retrieve the value for
 
 <br>
 
-<br>
 
 ---
 
@@ -1098,10 +1050,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1111,6 +1059,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1130,7 +1080,6 @@ The above code will trigger a transfer between two item stacks owned by the user
 
 <br>
 
-<br>
 
 ---
 
@@ -1173,10 +1122,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1186,6 +1131,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1205,7 +1152,6 @@ For more information on this function call please refer to the official manual. 
 
 <br>
 
-<br>
 
 ---
 
@@ -1249,10 +1195,6 @@ This handle is returned by the following functions:
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1286,7 +1228,6 @@ In the code above we have an example of a asynchronous callback that generates a
 
 <br>
 
-<br>
 
 ---
 
@@ -1306,10 +1247,6 @@ This function triggers an asynchronous load and refresh of item definitions.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1324,7 +1261,6 @@ steam_inventory_load_item_definitions();
 
 <br>
 
-<br>
 
 ---
 
@@ -1356,10 +1292,6 @@ Property names are always composed of ASCII letters, numbers, and/or underscores
 |inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
 |item_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the item in the result set|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1408,7 +1340,6 @@ The code above matches the event type and checks if the handle ID matches the on
 
 <br>
 
-<br>
 
 ---
 
@@ -1440,10 +1371,6 @@ This function gets the items associated with an inventory result handle.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [ResultItem](inventory#resultitem)
@@ -1466,7 +1393,6 @@ For a more detailed implementation sample please refer to the [steam_inventory_g
 
 <br>
 
-<br>
 
 ---
 
@@ -1498,10 +1424,6 @@ This function returns the status code of a result.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [InventoryResultStatus](inventory#inventoryresultstatus)
@@ -1518,7 +1440,6 @@ For a more detailed implementation sample please refer to the [steam_inventory_r
 
 <br>
 
-<br>
 
 ---
 
@@ -1550,10 +1471,6 @@ This function returns a Unix timestamp for the server time at which the result w
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1569,7 +1486,6 @@ For a more detailed implementation sample please refer to the [steam_inventory_r
 
 <br>
 
-<br>
 
 ---
 
@@ -1597,10 +1513,6 @@ It returns a steam_inventory_update_handle that can be used with the following f
 > ```gml
 > steam_inventory_start_update_properties()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -1633,7 +1545,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -1660,10 +1571,6 @@ This function removes a [dynamic property](https://partner.steamgames.com/doc/fe
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle returned by [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)|
 |item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of the item being modified|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being removed|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1699,7 +1606,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -1729,10 +1635,6 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1765,7 +1667,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -1795,10 +1696,6 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1831,7 +1728,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -1861,10 +1757,6 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1897,7 +1789,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -1924,10 +1815,6 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 |handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
 |prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
 |val|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|value being set.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1963,7 +1850,6 @@ Finishing with the submission of the update using the function call [steam_inven
 
 <br>
 
-<br>
 
 ---
 
@@ -2003,6 +1889,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -2023,6 +1910,7 @@ This struct is referenced by the following functions:
 |quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How much of the said item is to be consumed|
 
 <br>
+
 
 ---
 
@@ -2047,11 +1935,14 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # ResultItem
+
+
 
 This struct is referenced by the following functions:
 
@@ -2067,3 +1958,6 @@ This struct is referenced by the following functions:
 |flags|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This is a bit-masked collection of [ESteamItemFlags](https://partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)|
 
 <br>
+
+
+---

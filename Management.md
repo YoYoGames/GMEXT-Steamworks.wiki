@@ -36,10 +36,6 @@ This function initialises the Steam APIs.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -55,7 +51,6 @@ The above code initialises the Steam API.
 
 <br>
 
-<br>
 
 ---
 
@@ -81,10 +76,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -103,6 +94,8 @@ This event is triggered when Steam Deck has resumed from suspend.
 
 <br>
 
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
 This event is triggered when a local file changes. You can use the functions [steam_get_local_file_change_count](cloud#steam_get_local_file_change_count) and [steam_get_local_file_change](cloud#steam_get_local_file_change) to get the actual change data.
 
 |Key|Type|Description|
@@ -120,7 +113,6 @@ The above code will update the Steam APIs.
 
 <br>
 
-<br>
 
 ---
 
@@ -143,10 +135,6 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_shutdown()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -187,4 +175,5 @@ First we check if the game is not restarting and in that case we know we are act
 
 <br>
 
-<br>
+
+---

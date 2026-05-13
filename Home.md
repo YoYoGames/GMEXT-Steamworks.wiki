@@ -18,6 +18,7 @@ This extension provides the following management functions:
  * [steam_update](management#steam_update) :warning: REQUIRED
  * [steam_shutdown](management#steam_shutdown) :warning: REQUIRED
 
+
 ## Modules
 
 There are a great number of different functions related to the Steam API. We've split them up into the following sections to make it easier to navigate:

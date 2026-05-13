@@ -14,6 +14,10 @@ Before proceeding, please read [this page](https://partner.steamgames.com/doc/fe
 >
 >  This API is designed for **advanced users only**, if you don't know why you need it, please use the native GML `gamepad_` functions instead.
 
+> [!NOTE]
+>
+>  If you experience crashes when a gamepad is connected during game startup (see [GitHub issue #148](https://github.com/YoYoGames/GMEXT-Steamworks/issues/148)), try setting the **Steam Input** extension option to `"Auto"` in the IDE. This will automatically initialize the Steam Input API during startup, preventing conflicts with Steam's input translation layer. Be aware that this may cause native GameMaker `gamepad_` functions to not see controllers.
+
 ## Functions
 
 The following functions can be used to access the Steam Input from within GameMaker:
@@ -101,6 +105,10 @@ With this function you can initialize the Steam Input API. It will return `true`
 >
 >  This function must be called ONLY if you **REALLY wish to use** the Steam Input API, or some other extensions in your project rely on Steam Input, otherwise calling it _may_ make native GameMaker `gamepad_` functions not see any controllers plugged in!
 
+> [!NOTE]
+>
+>  If you have set the **Steam Input** extension option to `"Auto"`, Steam Input is automatically initialized during startup and this function will return `true` without re-initializing. The `explicitly_call_run_frame` argument is ignored in that case, as auto-initialization always uses automatic frame polling (equivalent to passing `false`).
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
 <br>
@@ -117,10 +125,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -130,6 +134,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -164,7 +170,6 @@ The above code checks to see if the Steam Input API was initialized, and throws 
 
 <br>
 
-<br>
 
 ---
 
@@ -184,10 +189,6 @@ With this function you can tell Steam that you are done using the Steam Input AP
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -203,7 +204,6 @@ The above code shuts down the Steam Input API.
 
 <br>
 
-<br>
 
 ---
 
@@ -227,10 +227,6 @@ This function can be used to set the absolute path to the input action manifest,
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -246,7 +242,6 @@ The above code sets the full path to the input action manifest file the game wan
 
 <br>
 
-<br>
 
 ---
 
@@ -266,10 +261,6 @@ With this function you can poll for new input data from Steam Input if it is ava
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -285,7 +276,6 @@ The above code asks Steam Input to poll for new data if available.
 
 <br>
 
-<br>
 
 ---
 
@@ -310,10 +300,6 @@ With this function you can freeze the game until new input data had arrived, ret
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -329,7 +315,6 @@ The above code will freeze the entire game until new input data is received from
 
 <br>
 
-<br>
 
 ---
 
@@ -346,10 +331,6 @@ With this function you can check if there is new input data available since last
 > ```gml
 > steam_input_new_data_available()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -371,7 +352,6 @@ The above code checks if new data has been received since last poll, and sets a 
 
 <br>
 
-<br>
 
 ---
 
@@ -388,10 +368,6 @@ With this function you can get an array of currently connected controller handle
 > ```gml
 > steam_input_get_connected_controllers()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -414,7 +390,6 @@ The above code will poll the current connected controllers array, and throw an e
 
 <br>
 
-<br>
 
 ---
 
@@ -440,10 +415,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -453,6 +424,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -484,7 +457,6 @@ The above code will enable device connection and disconnection events, then it w
 
 <br>
 
-<br>
 
 ---
 
@@ -506,10 +478,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -519,6 +487,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -568,7 +538,6 @@ The above code will activate action input async events, and handle them correctl
 
 <br>
 
-<br>
 
 ---
 
@@ -593,10 +562,6 @@ This function will try to resolve an action set by name, returning the handle of
 |Argument|Type|Description|
 |----|----|----|
 |action_set_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the action set.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -629,7 +594,6 @@ The above code checks if any handle is 0, and if it is, it tries to obtain all h
 
 <br>
 
-<br>
 
 ---
 
@@ -651,10 +615,6 @@ With this function you can activate an action set on a specific controller, or a
 |----|----|----|
 |controller|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The input handle of the controller.|
 |action_set|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set, cannot be zero.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -685,7 +645,6 @@ The above code will activate the appropriate action set based on which state the
 
 <br>
 
-<br>
 
 ---
 
@@ -709,10 +668,6 @@ This function will return the handle of the currently activated action set on a 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -730,7 +685,6 @@ The above code will check to see if there is no action set activated for a contr
 
 <br>
 
-<br>
 
 ---
 
@@ -755,10 +709,6 @@ This function will activate an action set layer on top of the current action set
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -774,7 +724,6 @@ The above code will activate a "sniper" action set layer on top of any currently
 
 <br>
 
-<br>
 
 ---
 
@@ -799,10 +748,6 @@ This function will deactivate a specific action set layer from the specified con
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -818,7 +763,6 @@ The above code will deactivate the "sniper" action set layer from the `player_ha
 
 <br>
 
-<br>
 
 ---
 
@@ -842,10 +786,6 @@ This function will deactivate all action set layers on a specified controller. R
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -861,7 +801,6 @@ The above code will deactivate all action set layers on the `player_handle` cont
 
 <br>
 
-<br>
 
 ---
 
@@ -885,10 +824,6 @@ This function will return an array of currently active action set layer handles 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -907,7 +842,6 @@ The above code will retrieve all currently active action set layers for `player_
 
 <br>
 
-<br>
 
 ---
 
@@ -932,10 +866,6 @@ This function will resolve a digital action by name, and return that action's ha
 |Argument|Type|Description|
 |----|----|----|
 |digital_action_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the digital action.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -964,7 +894,6 @@ The above code will try to obtain handles of digital actions `shoot` and `roll`,
 
 <br>
 
-<br>
 
 ---
 
@@ -989,10 +918,6 @@ This function will return current input data for a given digital action on a giv
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [ActionData](input#actiondata) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1011,7 +936,6 @@ The above code will set the `isShooting` variable in the player object to `true`
 
 <br>
 
-<br>
 
 ---
 
@@ -1034,10 +958,6 @@ This function will retrieve an array of input origins for a specified action and
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
 |action_set|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set.|
 |digital_action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the digital action inside the action set.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1089,7 +1009,6 @@ The above code defines an example of how to turn action origins into a sprite th
 
 <br>
 
-<br>
 
 ---
 
@@ -1113,10 +1032,6 @@ This function will return the localized name of a digital action as specified by
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1132,7 +1047,6 @@ The above code will get the localized name for the shoot action, and store it in
 
 <br>
 
-<br>
 
 ---
 
@@ -1157,10 +1071,6 @@ This function will resolve an analog action by name, and return that action's ha
 |Argument|Type|Description|
 |----|----|----|
 |analog_action_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the analog action.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1189,7 +1099,6 @@ The above code will try to obtain handles of analog actions `move` and `aim`, if
 
 <br>
 
-<br>
 
 ---
 
@@ -1211,10 +1120,6 @@ This function will return the current input data for a given analog action on a 
 |----|----|----|
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
 |action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action to poll for.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1242,7 +1147,6 @@ The above code will move the player object accordingly to the input data for the
 
 <br>
 
-<br>
 
 ---
 
@@ -1265,10 +1169,6 @@ This function will retrieve an array of input origins for a specified action and
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the controller to use.|
 |action_set|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the action set.|
 |action|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle of the analog action inside the action set.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1320,7 +1220,6 @@ The above code defines an example of how to turn action origins into a sprite th
 
 <br>
 
-<br>
 
 ---
 
@@ -1346,10 +1245,6 @@ This function will return a full path to a PNG file of the glyph image of an act
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1366,7 +1261,6 @@ The above code will get a PNG representing an action origin and load it as a spr
 
 <br>
 
-<br>
 
 ---
 
@@ -1391,10 +1285,6 @@ This function will return a full path to an SVG file of the glyph image of an ac
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1411,7 +1301,6 @@ The above code will get the path to an SVG representing an action origin and sto
 
 <br>
 
-<br>
 
 ---
 
@@ -1435,10 +1324,6 @@ This function will return a full path to a PNG file of the glyph image of an act
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1455,7 +1340,6 @@ The above code will get a PNG representing an action origin and load it as a spr
 
 <br>
 
-<br>
 
 ---
 
@@ -1479,10 +1363,6 @@ This function will return a localized name of an action origin, for example `"Y 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1498,7 +1378,6 @@ The above code will get a localized name of the shoot origin and store it in a g
 
 <br>
 
-<br>
 
 ---
 
@@ -1522,10 +1401,6 @@ This function will return the localized name of an analog action as specified by
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1541,7 +1416,6 @@ The above code will get the localized name for the move action, and store it in 
 
 <br>
 
-<br>
 
 ---
 
@@ -1566,10 +1440,6 @@ This function will stop the momentum of an analog action if the input device is,
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1585,7 +1455,6 @@ The above code will stop the analog momentum of the move action.
 
 <br>
 
-<br>
 
 ---
 
@@ -1606,10 +1475,6 @@ This function will obtain raw gyroscope and accelerometer data in the controller
 |Argument|Type|Description|
 |----|----|----|
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1636,7 +1501,6 @@ The above code will rotate and move the object based on the angular velocity dat
 
 <br>
 
-<br>
 
 ---
 
@@ -1662,10 +1526,6 @@ This function will trigger a vibration effect on the target controller. Keep in 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1681,7 +1541,6 @@ The above code will trigger a vibration effect at half the maximum power on both
 
 <br>
 
-<br>
 
 ---
 
@@ -1709,10 +1568,6 @@ This function will trigger an extended vibration effect on the target controller
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1728,7 +1583,6 @@ The above code will trigger a vibration effect at half the maximum power on vibr
 
 <br>
 
-<br>
 
 ---
 
@@ -1757,10 +1611,6 @@ This function will trigger a simple haptic event if the target controller suppor
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1776,7 +1626,6 @@ The above code will trigger a simple haptic event with half intensity and neutra
 
 <br>
 
-<br>
 
 ---
 
@@ -1802,10 +1651,6 @@ This function will set or reset the color of the LED on the controller. Keep in 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1825,7 +1670,6 @@ The above code first sets the LED color to a custom one, then resets the color t
 
 <br>
 
-<br>
 
 ---
 
@@ -1851,10 +1695,6 @@ This function runs a haptic pulse through the legacy API, this is only useful if
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1870,7 +1710,6 @@ The above code runs a haptic pulse on the left motor for two seconds (2000 milli
 
 <br>
 
-<br>
 
 ---
 
@@ -1899,10 +1738,6 @@ This function runs a repeated haptic pulse through the legacy API, this is only 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1918,7 +1753,6 @@ The above code runs a repeated haptic pulse on the left motor for two seconds (2
 
 <br>
 
-<br>
 
 ---
 
@@ -1942,10 +1776,6 @@ This function opens the Steam Input Configurator for the target controller which
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1961,7 +1791,6 @@ The above code opens the Steam Input Configurator for the controller handle stor
 
 <br>
 
-<br>
 
 ---
 
@@ -1982,10 +1811,6 @@ This function returns the type of the target controller. Useful if you want to k
 |Argument|Type|Description|
 |----|----|----|
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input handle of the controller.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -2023,7 +1848,6 @@ The above code prints the type of the controller as a string to debug output.
 
 <br>
 
-<br>
 
 ---
 
@@ -2047,10 +1871,6 @@ This function returns the input handle for an XInput gamepad slot, or 0 if that 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2069,7 +1889,6 @@ The above code prints the controller handle for the first XInput gamepad slot if
 
 <br>
 
-<br>
 
 ---
 
@@ -2093,10 +1912,6 @@ This function is the reverse of [steam_input_get_controller_for_gamepad_index](i
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2115,7 +1930,6 @@ The above code prints the XInput slot for the player controller if it's valid.
 
 <br>
 
-<br>
 
 ---
 
@@ -2139,10 +1953,6 @@ This function turns a [steam_input_xbox_origin](input#steam_input_xbox_origin) c
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -2158,7 +1968,6 @@ The above code prints the localized name of the Xbox 360 A button origin.
 
 <br>
 
-<br>
 
 ---
 
@@ -2182,10 +1991,6 @@ This returns a path to a PNG associated with a [steam_input_xbox_origin](input#s
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -2205,7 +2010,6 @@ The above code loads a PNG file associated with `steam_input_xbox_origin_a` as a
 
 <br>
 
-<br>
 
 ---
 
@@ -2227,10 +2031,6 @@ This function returns the closest origin that maps to the [steam_input_xbox_orig
 |----|----|----|
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Target controller handle to use.|
 |origin|[steam_input_xbox_origin](input#steam_input_xbox_origin)|A `steam_input_xbox_origin_` constant.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -2258,7 +2058,6 @@ The above code loads an input sprite of the Xbox 360 button "Y" in the target co
 
 <br>
 
-<br>
 
 ---
 
@@ -2280,10 +2079,6 @@ This function allows to translate an action origin for a new unknown controller 
 |----|----|----|
 |type|[steam_input_type](input#steam_input_type)|`steam_input_type_` you would like to map to, or `steam_input_type_unknown` to let Steam do a best guess.|
 |origin|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An unknown input action origin you would like to translate.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -2309,7 +2104,6 @@ The above code tries to map an unknown action origin into something that this ex
 
 <br>
 
-<br>
 
 ---
 
@@ -2333,10 +2127,6 @@ This function returns the current action bindings revision as a struct, or `unde
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [BindingRevision](input#bindingrevision) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2353,7 +2143,6 @@ The above code prints the current device bindings revision into debug output.
 
 <br>
 
-<br>
 
 ---
 
@@ -2377,10 +2166,6 @@ This function returns the current Steam Remote Play session ID associated with t
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2397,7 +2182,6 @@ The above code prints the current Steam Remote Play session ID associated with t
 
 <br>
 
-<br>
 
 ---
 
@@ -2414,10 +2198,6 @@ This function returns the Steam Remote Play session opted-in gamepad types bitma
 > ```gml
 > steam_input_get_session_input_configuration_settings()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -2441,7 +2221,6 @@ The above code prints the current Steam Remote Play session input bitmask into t
 
 <br>
 
-<br>
 
 ---
 
@@ -2463,10 +2242,6 @@ This function is for input handles of DualSense controllers only, allows to appl
 |----|----|----|
 |controller|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Input controller handle to use.|
 |param|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|Trigger effect parameter struct, see the example.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -2555,13 +2330,14 @@ The above code demonstrates the use of DualSense adaptive trigger effects in Ste
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_input_glyph_size
+
+
 
 These constants are referenced by the following functions:
 
@@ -2577,11 +2353,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_input_glyph_style
+
+
 
 These constants are referenced by the following functions:
 
@@ -2600,11 +2379,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_input_steam_controller_pad
+
+
 
 These constants are referenced by the following functions:
 
@@ -2620,11 +2402,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_input_xbox_origin
+
+
 
 These constants are referenced by the following functions:
 
@@ -2667,11 +2452,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_input_type
+
+
 
 These constants are referenced by the following functions:
 
@@ -2699,11 +2487,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_input_configuration_enable_type
+
+
 
 <br>
 
@@ -2716,11 +2507,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # MotionData
+
+
 
 This struct is referenced by the following functions:
 
@@ -2743,11 +2537,14 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # ActionData
+
+
 
 This struct is referenced by the following functions:
 
@@ -2762,11 +2559,14 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # AnalogActionData
+
+
 
 This struct is referenced by the following functions:
 
@@ -2783,11 +2583,14 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # BindingRevision
+
+
 
 This struct is referenced by the following functions:
 
@@ -2801,3 +2604,6 @@ This struct is referenced by the following functions:
 |minor|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Minor version digit.|
 
 <br>
+
+
+---

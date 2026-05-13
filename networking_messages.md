@@ -63,10 +63,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -91,6 +87,8 @@ This event is triggered when a remote host is sending us a message, and we do no
 
 <br>
 
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
 This event is triggered when we fail to establish a connection, or we detect that communications have been disrupted in an unusual way.
 
 |Key|Type|Description|
@@ -111,7 +109,6 @@ This event is triggered when we fail to establish a connection, or we detect tha
 
 <br>
 
-<br>
 
 ---
 
@@ -133,17 +130,12 @@ This function unregisters and deletes the callback handler created earlier. Call
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -173,10 +165,6 @@ This function sends a message to a specific Steam user on a given channel.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -185,7 +173,6 @@ This function sends a message to a specific Steam user on a given channel.
 
 <br>
 
-<br>
 
 ---
 
@@ -211,17 +198,12 @@ This function accepts a pending message session request from a user.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -247,17 +229,12 @@ This function closes any active message session with this user.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -283,17 +260,12 @@ This function closes a specific channel for messaging with that user.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -326,17 +298,12 @@ The function returns one of the following:
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -358,17 +325,12 @@ This function returns the FULL size of the last received message (even if it was
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -390,14 +352,11 @@ This function returns the SteamID64 of the sender of the last received message, 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
+
+---

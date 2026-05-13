@@ -38,6 +38,7 @@ Steam will invoke this callback automatically whenever:
 
 The extension will trigger a [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) of `event_type` `"steam_net_message_on_state_change"` for callbacks of this type.
 
+
 ## Basic Sockets
 
 These are the basic functions for working with sockets:
@@ -151,10 +152,6 @@ This function creates a "server" socket that listens for clients to connect to b
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -163,7 +160,6 @@ Listen socket handle (>= 0) or -1
 
 <br>
 
-<br>
 
 ---
 
@@ -194,10 +190,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -223,7 +215,6 @@ This event is triggered whenever a connection is created, destroyed, or changes 
 
 <br>
 
-<br>
 
 ---
 
@@ -249,10 +240,6 @@ This function works like [steam_net_sockets_create_listen_socket_ip](networking_
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -261,7 +248,6 @@ Listen socket handle (>= 0) or -1
 
 <br>
 
-<br>
 
 ---
 
@@ -290,10 +276,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -319,7 +301,6 @@ This event is triggered whenever a connection is created, destroyed, or changes 
 
 <br>
 
-<br>
 
 ---
 
@@ -344,10 +325,6 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |connection|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection handle|
-
-<br>
-
- <br>
 
 <br>
 
@@ -376,7 +353,6 @@ This event is triggered whenever a connection is created, destroyed, or changes 
 
 <br>
 
-<br>
 
 ---
 
@@ -407,10 +383,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -434,7 +406,6 @@ This event is triggered whenever a connection is created, destroyed, or changes 
 
 <br>
 
-<br>
 
 ---
 
@@ -460,17 +431,12 @@ This function destroys a listen socket. All the connections that were accepted o
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -500,10 +466,6 @@ Note that this extension function doesn't support assigning a specific identity 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
@@ -512,7 +474,6 @@ An array holding a struct for each connection, with each struct having `connecti
 
 <br>
 
-<br>
 
 ---
 
@@ -541,10 +502,6 @@ This function sends a single message to the remote host on the specified connect
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
@@ -553,7 +510,6 @@ A struct holding the Steam [EResult](https://partner.steamgames.com/doc/api/stea
 
 <br>
 
-<br>
 
 ---
 
@@ -583,10 +539,6 @@ This function sends the same message to all connections in the provided array. T
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -595,7 +547,6 @@ The Steam [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult) co
 
 <br>
 
-<br>
 
 ---
 
@@ -623,10 +574,6 @@ If Nagle is enabled (it's on by default) then when calling [steam_net_sockets_se
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -635,7 +582,6 @@ The Steam [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult) co
 
 <br>
 
-<br>
 
 ---
 
@@ -668,10 +614,6 @@ A `max_size` value can also be specified to limit the number of bytes written.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
@@ -680,7 +622,6 @@ An array containing structs with the `offset` ([Real](https://manual.gamemaker.i
 
 <br>
 
-<br>
 
 ---
 
@@ -704,10 +645,6 @@ You should destroy the poll group when you are done using [steam_net_sockets_des
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -716,7 +653,6 @@ The poll group handle, or -1 in case something went wrong
 
 <br>
 
-<br>
 
 ---
 
@@ -742,10 +678,6 @@ This function destroys a poll group created with [steam_net_sockets_create_poll_
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -754,7 +686,6 @@ Whether successful or not
 
 <br>
 
-<br>
 
 ---
 
@@ -781,10 +712,6 @@ This function assigns a connection to a poll group. Note that a connection may o
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -793,7 +720,6 @@ Whether successful or not
 
 <br>
 
-<br>
 
 ---
 
@@ -824,10 +750,6 @@ Delivery order of messages among different connections will usually match the or
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
@@ -836,7 +758,6 @@ An array of structs holding `offset` ([Real](https://manual.gamemaker.io/monthly
 
 <br>
 
-<br>
 
 ---
 
@@ -862,10 +783,6 @@ This function returns a struct that holds basic information about the high-level
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [ConnectionInfo](networking_sockets#connectioninfo)
@@ -874,7 +791,6 @@ Connection info struct, `undefined` if the information couldn't be retrieved, or
 
 <br>
 
-<br>
 
 ---
 
@@ -900,10 +816,6 @@ This function returns a small set of information about the real-time state of th
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [ConnectionRealTimeStatus](networking_sockets#connectionrealtimestatus)
@@ -912,7 +824,6 @@ A struct holding real-time info about the connection, the [EResult](https://part
 
 <br>
 
-<br>
 
 ---
 
@@ -939,10 +850,6 @@ This function returns very detailed connection stats in diagnostic text format. 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -951,7 +858,6 @@ A string holding the connection status, or `undefined` if an error occurred
 
 <br>
 
-<br>
 
 ---
 
@@ -982,10 +888,6 @@ This function sets connection user data. The data is used in the following place
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -994,7 +896,6 @@ This function sets connection user data. The data is used in the following place
 
 <br>
 
-<br>
 
 ---
 
@@ -1020,17 +921,12 @@ This fetches connection user data. Returns -1 if the handle is invalid or if you
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -1057,17 +953,12 @@ This function sets a name for the connection, used mostly for debugging.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
 
 <br>
 
-<br>
 
 ---
 
@@ -1093,17 +984,12 @@ This function fetches the connection name, or returns an empty string `""` if th
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -1136,17 +1022,12 @@ Each lane also is assigned a weight, which controls the approximate proportion o
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -1176,10 +1057,6 @@ An IPv6 address of ::ffff:0000:0000 means "any IPv4"
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1188,7 +1065,6 @@ A string holding the address as "ip:port", or an empty string `""` if the handle
 
 <br>
 
-<br>
 
 ---
 
@@ -1212,17 +1088,12 @@ E.g. on Steam, this is the user's SteamID, or for the gameserver interface, the 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Identity](networking_sockets#identity)
 
 <br>
 
-<br>
 
 ---
 
@@ -1248,17 +1119,12 @@ Returns the current value that would be returned from [steam_net_sockets_get_aut
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [steam_net_availability](networking_sockets#steam_net_availability)
 
 <br>
 
-<br>
 
 ---
 
@@ -1280,10 +1146,6 @@ This function queries our readiness to participate in authenticated communicatio
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
@@ -1292,7 +1154,6 @@ A struct containing variables `availability` ([steam_net_availability](networkin
 
 <br>
 
-<br>
 
 ---
 
@@ -1322,6 +1183,7 @@ These constants are referenced by the following functions:
 |`steam_net_fake_ip_type_local_ipv4`|Locally unique IPv4 address. Address space managed by the local process. For internal use only; should not be shared!|
 
 <br>
+
 
 ---
 
@@ -1359,6 +1221,7 @@ These constants are referenced by the following structs:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1392,6 +1255,7 @@ These constants are referenced by the following functions:
 |`steam_net_availability_unknown`|Internal dummy/sentinel, or value is not applicable in this context|
 
 <br>
+
 
 ---
 
@@ -1431,6 +1295,7 @@ These constants are referenced by the following structs:
 |`steam_net_send_flag_reliable_no_nagle`|Send a message reliably, but bypass Nagle's algorithm.|
 
 <br>
+
 
 ---
 
@@ -1476,6 +1341,7 @@ These constants are referenced by the following structs:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1508,6 +1374,7 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1539,6 +1406,7 @@ This struct is referenced by the following functions:
 |debug|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Human-readable, but non-localized explanation for connection termination or problem.  This is intended for debugging / diagnostic purposes only, not to display to users. It might have some details specific to the issue.|
 
 <br>
+
 
 ---
 
@@ -1573,3 +1441,6 @@ This struct is referenced by the following functions:
 |queue_time_usec|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If you queued a message right now, approximately how long would that message wait in the queue before we actually started putting its data on the wire in a packet?|
 
 <br>
+
+
+---

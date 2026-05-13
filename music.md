@@ -43,10 +43,6 @@ This function returns whether Steam music is enabled.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -62,7 +58,6 @@ The above code gets if Steam music player is enabled and stores the result in a 
 
 <br>
 
-<br>
 
 ---
 
@@ -86,10 +81,6 @@ This function returns whether Steam music is playing.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -105,7 +96,6 @@ The above code gets if the Steam music player is playing and stores the result i
 
 <br>
 
-<br>
 
 ---
 
@@ -122,10 +112,6 @@ This function gets the current status of the media player as [SteamMusicStatus](
 > ```gml
 > steam_music_get_status()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -146,7 +132,6 @@ The above code gets if the Steam music player is playing. If it is, it pauses th
 
 <br>
 
-<br>
 
 ---
 
@@ -168,10 +153,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -181,6 +162,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -199,7 +182,6 @@ The above code gets if the Steam music player is paused. If it is, it resumes pl
 
 <br>
 
-<br>
 
 ---
 
@@ -221,10 +203,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -243,13 +221,14 @@ The above code gets if Steam music player is playing. if it is, it pauses playba
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+
+
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
 
 <br>
 
-<br>
 
 ---
 
@@ -271,10 +250,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -293,13 +268,14 @@ The above code checks if the right arrow has been pressed and if it has, it skip
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+
+
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"playback_status_has_changed"`|
 
 <br>
 
-<br>
 
 ---
 
@@ -322,10 +298,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -344,13 +316,14 @@ The above code checks if the left arrow has been pressed and if it has, it goes 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
+
+
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"steam_music_playback_status_has_changed"`|
 
 <br>
 
-<br>
 
 ---
 
@@ -377,10 +350,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -400,7 +369,6 @@ This callback is triggered whenever the volume is changed via the Steam client U
 
 <br>
 
-<br>
 
 ---
 
@@ -420,3 +388,6 @@ These constants represent the status of the music player.
 |`steam_music_playback_idle`|3|
 
 <br>
+
+
+---

@@ -145,10 +145,6 @@ Please note that if the screenshot key is pressed, this function will only retur
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -170,7 +166,6 @@ The above code will poll the Steam API for a screenshot request. If there is one
 
 <br>
 
-<br>
 
 ---
 
@@ -196,10 +191,6 @@ With this function you can upload a screenshot to the Steam Community profile pa
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -221,7 +212,6 @@ The above code will poll the Steam API for a screenshot request. If there is one
 
 <br>
 
-<br>
 
 ---
 
@@ -249,10 +239,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -262,6 +248,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -298,7 +286,6 @@ The above code checks the event type and if it is "ugc_create_item" then it retr
 
 <br>
 
-<br>
 
 ---
 
@@ -325,10 +312,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -338,6 +321,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -356,7 +341,6 @@ The above code creates a deletion request for `ugc_query_handle`.
 
 <br>
 
-<br>
 
 ---
 
@@ -378,10 +362,6 @@ This function must be called before adding or updating information on a UGC item
 |----|----|----|
 |consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique App ID for your game on Steam.|
 |published_file_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique published file ID value for the item.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -411,7 +391,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -437,10 +416,6 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -467,7 +442,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -493,10 +467,6 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -523,7 +493,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -549,10 +518,6 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -579,7 +544,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -605,10 +569,6 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -635,7 +595,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -661,10 +620,6 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -691,7 +646,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -717,10 +671,6 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -747,7 +697,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -773,17 +722,12 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -813,17 +757,12 @@ The function will return `true` if the API was successfully accessed and `false`
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
 
 <br>
 
-<br>
 
 ---
 
@@ -851,10 +790,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -864,6 +799,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -894,7 +831,6 @@ The above code gets the game ID, then uses that along with a previously stored p
 
 <br>
 
-<br>
 
 ---
 
@@ -927,10 +863,6 @@ If there is an error the function will return `false` and the map will be empty,
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -957,7 +889,6 @@ The above code will query the upload status of the item indexed in the global va
 
 <br>
 
-<br>
 
 ---
 
@@ -984,10 +915,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -997,6 +924,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1016,7 +945,6 @@ The above code will subscribe (and download) the item with the file ID stored in
 
 <br>
 
-<br>
 
 ---
 
@@ -1043,10 +971,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1056,6 +980,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1075,7 +1001,6 @@ The above code will unsubscribe (and remove) the item with the file ID stored in
 
 <br>
 
-<br>
 
 ---
 
@@ -1095,10 +1020,6 @@ This function can be used to get the number of items that the current user has s
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1114,7 +1035,6 @@ The above code will store the number of subscribed items in a variable.
 
 <br>
 
-<br>
 
 ---
 
@@ -1139,10 +1059,6 @@ The function will return `true` if everything is correct and the Steam API is in
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1159,7 +1075,6 @@ The above code will create an empty DS list and then populate it with the file I
 
 <br>
 
-<br>
 
 ---
 
@@ -1191,10 +1106,6 @@ If the item exists (i.e.: as been subscribed and download was complete) then the
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1211,7 +1122,6 @@ The above code will query the install status of the item indexed in the global v
 
 <br>
 
-<br>
 
 ---
 
@@ -1244,10 +1154,6 @@ If the item exists then the function will return `true` and populate the map, ot
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1272,7 +1178,6 @@ The above code will query the download status of the item indexed in the global 
 
 <br>
 
-<br>
 
 ---
 
@@ -1303,10 +1208,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1316,6 +1217,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1378,7 +1281,6 @@ if (_map_id == steam_details && _result == ugc_result_success)
 
 <br>
 
-<br>
 
 ---
 
@@ -1406,10 +1308,6 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1425,7 +1323,6 @@ The above code creates a query request and stores its handle in a variable for f
 
 <br>
 
-<br>
 
 ---
 
@@ -1456,10 +1353,6 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1475,7 +1368,6 @@ The above code creates a query request and stores its handle in a variable for f
 
 <br>
 
-<br>
 
 ---
 
@@ -1502,10 +1394,6 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1521,7 +1409,6 @@ The above code creates a general query request and stores its handle in a variab
 
 <br>
 
-<br>
 
 ---
 
@@ -1550,10 +1437,6 @@ The function returns a unique query handle value which should be stored in a var
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1569,7 +1452,6 @@ The above code creates a query request and stores its handle in a variable for f
 
 <br>
 
-<br>
 
 ---
 
@@ -1595,10 +1477,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1619,7 +1497,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1645,10 +1522,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1669,7 +1542,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1695,10 +1567,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1718,7 +1586,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1744,10 +1611,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1767,7 +1630,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1793,10 +1655,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1816,7 +1674,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1842,10 +1699,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1865,7 +1718,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1891,10 +1743,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1913,7 +1761,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1939,10 +1786,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1961,7 +1804,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -1987,10 +1829,6 @@ The function will return `true` if the query filter was correctly set, or `false
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2010,7 +1848,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -2044,10 +1881,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2057,6 +1890,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -2108,7 +1943,6 @@ The above code creates a query request and stores its handle in a local variable
 
 <br>
 
-<br>
 
 ---
 
@@ -2136,10 +1970,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2149,6 +1979,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -2186,7 +2018,6 @@ The above code checks the event type and then creates a sprite from the download
 
 <br>
 
-<br>
 
 ---
 
@@ -2214,10 +2045,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2229,6 +2056,8 @@ The async identifier for the request.
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -2259,7 +2088,6 @@ The code above shows the code in the [Steam Async Event](https://manual.gamemake
 
 <br>
 
-<br>
 
 ---
 
@@ -2287,10 +2115,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2302,6 +2126,8 @@ The async identifier for the request.
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -2332,7 +2158,6 @@ The code above shows the code in the [Steam Async Event](https://manual.gamemake
 
 <br>
 
-<br>
 
 ---
 
@@ -2361,10 +2186,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2376,6 +2197,8 @@ The async identifier for the request.
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -2408,7 +2231,6 @@ The code above shows the code in the [Steam Async Event](https://manual.gamemake
 
 <br>
 
-<br>
 
 ---
 
@@ -2436,10 +2258,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -2451,6 +2269,8 @@ The async identifier for the request.
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -2486,7 +2306,6 @@ The code above shows the code in the [Steam Async Event](https://manual.gamemake
 
 <br>
 
-<br>
 
 ---
 
@@ -2512,6 +2331,7 @@ These constants are referenced by the following functions:
 |`ugc_filetype_microtrans`|This is used to describe files that are uploaded but intended only for the game to consider adding as official content|
 
 <br>
+
 
 ---
 
@@ -2540,6 +2360,7 @@ These constants are referenced by the following functions:
 |`ugc_visibility_private`|Set the item to be private|
 
 <br>
+
 
 ---
 
@@ -2571,6 +2392,7 @@ These constants are referenced by the following functions:
 |`ugc_sortorder_ForModeration`|Returns the items that have been reported for moderation|
 
 <br>
+
 
 ---
 
@@ -2604,6 +2426,7 @@ These constants are referenced by the following functions:
 |`ugc_list_Followed`|List of files the user is following updates for|
 
 <br>
+
 
 ---
 
@@ -2643,6 +2466,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -2678,3 +2502,6 @@ These constants are referenced by the following functions:
 |`ugc_query_RankedByTextSearch`|Sort by keyword text search relevancy|
 
 <br>
+
+
+---

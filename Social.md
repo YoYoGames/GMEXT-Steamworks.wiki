@@ -67,10 +67,6 @@ This function sets a Rich Presence key/value for the current user that is automa
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -90,7 +86,6 @@ The code sample above uses sets a couple of values for the local user rich prese
 
 <br>
 
-<br>
 
 ---
 
@@ -107,10 +102,6 @@ Clears all of the current user's Rich Presence key/values.
 > ```gml
 > steam_clear_rich_presence()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -133,7 +124,6 @@ The code sample above uses [steam_set_rich_presence](social#steam_set_rich_prese
 
 <br>
 
-<br>
 
 ---
 
@@ -158,10 +148,6 @@ This is usually something to do on session start for all remote users.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -177,7 +163,6 @@ This code will add the specified user ID to the "recently played with" list, of 
 
 <br>
 
-<br>
 
 ---
 
@@ -203,10 +188,6 @@ An optional combination of flags can be provided to further specify which users 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [FriendInfo](social#friendinfo)
@@ -223,7 +204,6 @@ The code above gets the current Steam user's friends list and outputs a debug me
 
 <br>
 
-<br>
 
 ---
 
@@ -241,10 +221,6 @@ Equivalent to what can be seen in Steam Friends UI.
 > ```gml
 > steam_get_friends_game_info()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -281,7 +257,6 @@ The above code will check all your friends to see if anyone of them is playing t
 
 <br>
 
-<br>
 
 ---
 
@@ -315,10 +290,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -328,6 +299,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -394,7 +367,6 @@ else {
 
 <br>
 
-<br>
 
 ---
 
@@ -416,10 +388,6 @@ If the call succeeds, the return value is a two-element array containing the wid
 |Argument|Type|Description|
 |----|----|----|
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Steam identifier of the image|
-
-<br>
-
- <br>
 
 <br>
 
@@ -452,7 +420,6 @@ The above code shows a code example.
 
 <br>
 
-<br>
 
 ---
 
@@ -480,10 +447,6 @@ Returns whether successful.
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
 |buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
-
-<br>
-
- <br>
 
 <br>
 
@@ -528,7 +491,6 @@ For a more extensive example refer to the [steam_get_user_avatar](social#steam_g
 
 <br>
 
-<br>
 
 ---
 
@@ -556,10 +518,6 @@ Returns whether successful.
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
 |buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
-
-<br>
-
- <br>
 
 <br>
 
@@ -604,7 +562,6 @@ For a more extensive example refer to the [steam_get_user_avatar](social#steam_g
 
 <br>
 
-<br>
 
 ---
 
@@ -638,10 +595,6 @@ Please see the related functions:
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -654,7 +607,6 @@ Please see examples for the related functions such as [steam_get_friend_rich_pre
 
 <br>
 
-<br>
 
 ---
 
@@ -680,10 +632,6 @@ Get a Rich Presence value from a specified friend.
 |----|----|----|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Rich Presence string key, for example "status" or "connect"|
-
-<br>
-
- <br>
 
 <br>
 
@@ -715,7 +663,6 @@ The extended code example above shows how to properly request, wait for and read
 
 <br>
 
-<br>
 
 ---
 
@@ -740,10 +687,6 @@ Gets the number of Rich Presence keys that are set on the specified user. This i
 |Argument|Type|Description|
 |----|----|----|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
-
-<br>
-
- <br>
 
 <br>
 
@@ -781,7 +724,6 @@ The extended code example above shows how to properly request, wait for and iter
 
 <br>
 
-<br>
 
 ---
 
@@ -810,10 +752,6 @@ Obtains a Rich Presence key from an index between 0 and [steam_get_friend_rich_p
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -826,7 +764,6 @@ Please see [steam_get_friend_rich_presence_key_count](social#steam_get_friend_ri
 
 <br>
 
-<br>
 
 ---
 
@@ -849,6 +786,7 @@ These constants are referenced by the following functions:
 |`steam_user_avatar_size_large`|Large avatar size|
 
 <br>
+
 
 ---
 
@@ -887,6 +825,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -920,6 +859,7 @@ These constants are referenced by the following structs:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -942,11 +882,14 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # FriendsGameInfo
+
+
 
 This struct is referenced by the following functions:
 
@@ -962,3 +905,6 @@ This struct is referenced by the following functions:
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The friend's user name|
 
 <br>
+
+
+---

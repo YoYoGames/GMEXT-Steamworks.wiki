@@ -61,10 +61,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -74,6 +70,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -106,7 +104,6 @@ The above code shows a floating keyboard window in the bottom half of the window
 
 <br>
 
-<br>
 
 ---
 
@@ -126,10 +123,6 @@ With this function you can dismiss a floating keyboard window if it is being cur
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -145,7 +138,6 @@ The above code will dismiss the floating keyboard window if it is being displaye
 
 <br>
 
-<br>
 
 ---
 
@@ -183,10 +175,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -196,6 +184,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -233,7 +223,6 @@ The above code will show a modal gamepad keyboard input dialog with `"Some Descr
 
 <br>
 
-<br>
 
 ---
 
@@ -254,10 +243,6 @@ With this function you can obtain the result of the [steam_show_gamepad_text_inp
 > ```gml
 > steam_get_entered_gamepad_text_input()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -282,7 +267,6 @@ The above code will activate the use of gamepad keyboard UI async events.
 
 <br>
 
-<br>
 
 ---
 
@@ -302,10 +286,6 @@ With this function you can activate the dispatch of `Async - Steam` events for g
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -321,7 +301,6 @@ The above code will activate the use of gamepad keyboard UI async events.
 
 <br>
 
-<br>
 
 ---
 
@@ -338,10 +317,6 @@ With this function you can check if your game is currently running on a Steam De
 > ```gml
 > steam_utils_is_steam_running_on_steam_deck()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -362,7 +337,6 @@ The above code will print a message to debug output if the game is running on th
 
 <br>
 
-<br>
 
 ---
 
@@ -382,10 +356,6 @@ This function returns if Steam is running in [Big Picture mode](https://help.ste
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -402,7 +372,6 @@ if (steam_utils_is_steam_in_big_picture_mode()) {
 
 <br>
 
-<br>
 
 ---
 
@@ -426,10 +395,6 @@ This function can be used to set your game to "launcher mode" if your launcher i
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -445,7 +410,6 @@ show_debug_message("Game set to launcher mode");
 
 <br>
 
-<br>
 
 ---
 
@@ -465,10 +429,6 @@ This function returns the Steam server time in Unix epoch format. (Number of sec
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -483,7 +443,6 @@ show_debug_message("Current server time is " + string(steam_utils_get_server_rea
 
 <br>
 
-<br>
 
 ---
 
@@ -503,10 +462,6 @@ This function returns the Steam language string for the language the Steam Clien
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -523,4 +478,5 @@ This example prints the current Steam client UI language into the Debug Output
 
 <br>
 
-<br>
+
+---

@@ -68,10 +68,6 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -90,7 +86,6 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 <br>
 
-<br>
 
 ---
 
@@ -114,10 +109,6 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -136,7 +127,6 @@ The above code checks to see if the user has the Steam Cloud enabled and if it r
 
 <br>
 
-<br>
 
 ---
 
@@ -160,10 +150,6 @@ When using the Steam Cloud to store and synchronize files, you must set up the *
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -182,7 +168,6 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 <br>
 
-<br>
 
 ---
 
@@ -199,10 +184,6 @@ With this function you can find out how much free space is left for the user of 
 > ```gml
 > steam_get_quota_free()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -224,7 +205,6 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 <br>
 
-<br>
 
 ---
 
@@ -248,10 +228,6 @@ With this function you can check to see if a file from the Steam Cloud exists or
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -270,7 +246,6 @@ The above code checks to see if a file exists on the Steam Cloud and if it does,
 
 <br>
 
-<br>
 
 ---
 
@@ -294,10 +269,6 @@ With this function you can check the size of a file stored on the Steam Cloud. T
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -313,7 +284,6 @@ The above code stores the size of a file from the Steam Cloud in the variable "f
 
 <br>
 
-<br>
 
 ---
 
@@ -337,10 +307,6 @@ With this function you can check the given file to see if it has been synchroniz
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -359,7 +325,6 @@ The above code will check to see if a file has been stored to the Steam Cloud, a
 
 <br>
 
-<br>
 
 ---
 
@@ -385,10 +350,6 @@ You can use this function to write data to a file, which will then be synchroniz
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -407,7 +368,6 @@ The above code will prepare a number of local variables and then use them to wri
 
 <br>
 
-<br>
 
 ---
 
@@ -432,10 +392,6 @@ With this function you can copy the contents of a locally saved file to a file t
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -451,7 +407,6 @@ The above code will copy the contents of the file "Koala2.png" to the Steam Clou
 
 <br>
 
-<br>
 
 ---
 
@@ -475,10 +430,6 @@ This function will read the contents of the given file into a string which can l
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -497,7 +448,6 @@ The above code checks to see if a file exists on the Steam Cloud and if it does,
 
 <br>
 
-<br>
 
 ---
 
@@ -527,10 +477,6 @@ This function will read the contents of the given file into a buffer. You can re
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -552,7 +498,6 @@ The above code reads the file "Save.bin" into a buffer and then deletes it.
 
 <br>
 
-<br>
 
 ---
 
@@ -581,10 +526,6 @@ You can use this function to write data to a file, which will then be synchroniz
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -604,7 +545,6 @@ The above code creates a buffer, writes some random data, saves the buffer into 
 
 <br>
 
-<br>
 
 ---
 
@@ -628,10 +568,6 @@ With this function you can force your game to synchronize the given file with th
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -650,7 +586,6 @@ The above code will check to see if a file has been stored to the Steam Cloud, a
 
 <br>
 
-<br>
 
 ---
 
@@ -674,10 +609,6 @@ This function will delete the given file from the Steam Cloud. The function will
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -696,7 +627,6 @@ The above code will check to see if a file exists, and if it does, it deletes th
 
 <br>
 
-<br>
 
 ---
 
@@ -716,17 +646,12 @@ This function gets the changes in a local file.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [SteamLocalFileChange](cloud#steamlocalfilechange)
 
 <br>
 
-<br>
 
 ---
 
@@ -746,17 +671,12 @@ This function gets the number of changes in a local file change event.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-<br>
 
 ---
 
@@ -773,10 +693,6 @@ This function returns a list of all currently stored files in the user's cloud s
 > ```gml
 > steam_file_get_list()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -802,13 +718,14 @@ The above code will enumerate through all cloud files and draw their information
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_local_file_change
+
+
 
 These constants are referenced by the following structs:
 
@@ -824,11 +741,14 @@ These constants are referenced by the following structs:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_local_file_path_type
+
+
 
 These constants are referenced by the following structs:
 
@@ -843,6 +763,7 @@ These constants are referenced by the following structs:
 |`steam_local_file_path_type_api_filename`|A file for the steam_file_* functions. Pass `name` to the steam_file_* functions.|
 
 <br>
+
 
 ---
 
@@ -866,6 +787,7 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -886,3 +808,6 @@ This struct is referenced by the following functions:
 |file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the file in bytes|
 
 <br>
+
+
+---

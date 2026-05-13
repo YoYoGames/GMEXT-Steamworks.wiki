@@ -44,10 +44,6 @@ When using the Steam API, this function can be called to check if the Steam clie
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -70,7 +66,6 @@ The above code will set a global variable to `true` if the Steam client API is c
 
 <br>
 
-<br>
 
 ---
 
@@ -87,10 +82,6 @@ This function can be used to find out if the user has the Steam Overlay active o
 > ```gml
 > steam_is_overlay_activated()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -112,7 +103,6 @@ The above code will check to see if the Steam overlay is active and if it is it 
 
 <br>
 
-<br>
 
 ---
 
@@ -133,10 +123,6 @@ The Steam overlay is a piece of the Steam user interface that can be activated o
 |Argument|Type|Description|
 |----|----|----|
 |overlay_type|[OverlayType](overlay#overlaytype)|The page index of the Steam API UI to show|
-
-<br>
-
- <br>
 
 <br>
 
@@ -164,7 +150,6 @@ The above code polls the last keyboard key pressed. If it is any of the function
 
 <br>
 
-<br>
 
 ---
 
@@ -188,10 +173,6 @@ With this function you can open the Steam game overlay to its web browser and th
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -210,7 +191,6 @@ The above code polls the keyboard for the F1 key. If it was pressed then Steam o
 
 <br>
 
-<br>
 
 ---
 
@@ -234,10 +214,6 @@ With this function you can open the Steam overlay on the store page for a game s
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -256,7 +232,6 @@ The above code polls the keyboard for the F1 key and if it is then Steam overlay
 
 <br>
 
-<br>
 
 ---
 
@@ -287,10 +262,6 @@ Note that Steam IDs can be large numbers and so you may need to cast your ID val
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -311,7 +282,6 @@ The above code polls the last keyboard key pressed. If it is function key 1 or f
 
 <br>
 
-<br>
 
 ---
 
@@ -336,10 +306,6 @@ This function sets the inset of the overlay notification from the corner specifi
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -355,7 +321,6 @@ The code above will inset the overlay 10px on the horizontal axis and 10px on th
 
 <br>
 
-<br>
 
 ---
 
@@ -379,10 +344,6 @@ This function changes the corner in which the overlay notifications will appear.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -398,7 +359,6 @@ The above code will change the notification position to the bottom right corner.
 
 <br>
 
-<br>
 
 ---
 
@@ -425,6 +385,7 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -447,3 +408,6 @@ These constants are referenced by the following functions:
 |`steam_overlay_notification_position_bottom_right`|Point to the bottom right position|
 
 <br>
+
+
+---

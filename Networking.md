@@ -64,10 +64,6 @@ This function copies the contents of the last received packet to the given buffe
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -93,7 +89,6 @@ The code above will check for an incoming packet and get its data into a buffer 
 
 <br>
 
-<br>
 
 ---
 
@@ -111,10 +106,6 @@ It can be used in conjunction with [steam_net_packet_send](networking#steam_net_
 > ```gml
 > steam_net_packet_get_sender_id()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -141,7 +132,6 @@ The above code will show a code example.
 
 <br>
 
-<br>
 
 ---
 
@@ -158,10 +148,6 @@ This function returns the size of the last received packet, in bytes.
 > ```gml
 > steam_net_packet_get_size()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -184,7 +170,6 @@ The code above will display the size of each incoming packet.
 
 <br>
 
-<br>
 
 ---
 
@@ -209,10 +194,6 @@ Other steam_net_* functions can then be used to get packet information/contents.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -231,7 +212,6 @@ The code above will attempt to get the next packet from Steam API. This would be
 
 <br>
 
-<br>
 
 ---
 
@@ -259,10 +239,6 @@ This function sends a packet to the given endpoint and returns whether successfu
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -281,7 +257,6 @@ The code sample will create a buffer and write to it, sending the total length o
 
 <br>
 
-<br>
 
 ---
 
@@ -305,10 +280,6 @@ This function sets the default connection protocol used when sending the data pa
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -324,7 +295,6 @@ The above code will set the current connection to use the `steam_net_packet_type
 
 <br>
 
-<br>
 
 ---
 
@@ -348,10 +318,6 @@ This function accepts a P2P session request from the specified user. Returns whe
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -370,7 +336,6 @@ The code above uses a custom implemented function that will check if a given `us
 
 <br>
 
-<br>
 
 ---
 
@@ -395,10 +360,6 @@ Steam will automatically close sessions after a period of inactivity, but you co
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -417,7 +378,6 @@ The code above check to see if a global variable (`chat_closed`) is true and if 
 
 <br>
 
-<br>
 
 ---
 
@@ -443,10 +403,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -456,6 +412,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -481,7 +439,6 @@ if (async_load[?"event_type"] == "lobby_join_requested")
 
 <br>
 
-<br>
 
 ---
 
@@ -506,3 +463,6 @@ These constants are referenced by the following functions:
 |`steam_net_packet_type_reliable_buffer`|Similar to the "reliable" type, but utilizes [Nagle's algorithm](https://en.wikipedia.org/wiki/Nagle's_algorithm) to reduce the number of packets at the cost of potential delay while the data accumulates until the sending threshold.|
 
 <br>
+
+
+---
