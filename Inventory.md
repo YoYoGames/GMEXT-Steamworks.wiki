@@ -2,6 +2,8 @@
 
 # **Inventory**
 
+> **Steamworks Interface**: [ISteamInventory](https://partner.steamgames.com/doc/api/ISteamInventory)
+
 The Inventory module contains functions, constants and structures that allow you to use the [Steam Inventory Service](https://partner.steamgames.com/doc/features/inventory).
 
 > [!WARNING]
@@ -12,430 +14,73 @@ The Inventory module contains functions, constants and structures that allow you
 > Since the limitation is per stack, you can work around it by transferring any amount over 65535 to a new stack using the function [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity) and add the necessary logic to your game that keeps track of the excess amount on the second stack.
 > For example, an amount of 100000 would be divided over two stacks as follows: the first stack holds 65535, the other the remaining 34465.
 
-## Pricing and Consumables
+## Functions
 
-These functions are provided for handling pricing, purchases and consumables:
-
-* [steam_inventory_consume_item](inventory#steam_inventory_consume_item)
-* [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
-* [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
-* [steam_inventory_request_eligible_promo_item_defs](inventory#steam_inventory_request_eligible_promo_item_defs)
-* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
-* [steam_inventory_start_purchase](inventory#steam_inventory_start_purchase)
-
-## Inventory Management (Async Result)
-
-These asynchronous functions will return an **inventory result handle** that can be used to get additional information (see section below):
+These are the functions of the Inventory module:
 
 * [steam_inventory_add_promo_item](inventory#steam_inventory_add_promo_item)
 * [steam_inventory_add_promo_items](inventory#steam_inventory_add_promo_items)
+* [steam_inventory_check_result_steam_id](inventory#steam_inventory_check_result_steam_id)
+* [steam_inventory_consume_item](inventory#steam_inventory_consume_item)
+* [steam_inventory_deserialize_result](inventory#steam_inventory_deserialize_result)
+* [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result)
 * [steam_inventory_exchange_items](inventory#steam_inventory_exchange_items)
 * [steam_inventory_generate_items](inventory#steam_inventory_generate_items)
 * [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items)
+* [steam_inventory_get_result_items](inventory#steam_inventory_get_result_items)
+* [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status)
+* [steam_inventory_get_result_timestamp](inventory#steam_inventory_get_result_timestamp)
+* [steam_inventory_get_eligible_promo_item_definition_ids](inventory#steam_inventory_get_eligible_promo_item_definition_ids)
+* [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions)
+* [steam_inventory_get_item_definition_ids](inventory#steam_inventory_get_item_definition_ids)
 * [steam_inventory_get_items_by_id](inventory#steam_inventory_get_items_by_id)
+* [steam_inventory_serialize_result](inventory#steam_inventory_serialize_result)
+* [steam_inventory_get_result_item_property_keys_array](inventory#steam_inventory_get_result_item_property_keys_array)
+* [steam_inventory_get_result_item_property](inventory#steam_inventory_get_result_item_property)
+* [steam_inventory_start_purchase](inventory#steam_inventory_start_purchase)
+* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
+* [steam_inventory_get_num_items_with_prices](inventory#steam_inventory_get_num_items_with_prices)
+* [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
+* [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)
+* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
+* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
+* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
+* [steam_inventory_set_property_int64](inventory#steam_inventory_set_property_int64)
+* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
 * [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
 * [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity)
 * [steam_inventory_trigger_item_drop](inventory#steam_inventory_trigger_item_drop)
-
-## Inventory Result Information
-
-These functions can be called with the **inventory result handle** (from previous section) to get additional information:
-
-* [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy)
-* [steam_inventory_result_get_item_property](inventory#steam_inventory_result_get_item_property)
-* [steam_inventory_result_get_items](inventory#steam_inventory_result_get_items)
-* [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)
-* [steam_inventory_result_get_unix_timestamp](inventory#steam_inventory_result_get_unix_timestamp)
-
-## Dynamic Properties
-
-This set of functions can be used to author items dynamic properties:
-
-* [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
-* [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions)
+* [steam_inventory_grant_promo_items](inventory#steam_inventory_grant_promo_items)
 * [steam_inventory_get_item_definition_property](inventory#steam_inventory_get_item_definition_property)
+* [steam_inventory_get_item_definition_property_keys](inventory#steam_inventory_get_item_definition_property_keys)
+* [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
+* [steam_inventory_set_callback_result_ready](inventory#steam_inventory_set_callback_result_ready)
+* [steam_inventory_clear_callback_result_ready](inventory#steam_inventory_clear_callback_result_ready)
+* [steam_inventory_set_callback_full_update](inventory#steam_inventory_set_callback_full_update)
+* [steam_inventory_clear_callback_full_update](inventory#steam_inventory_clear_callback_full_update)
+* [steam_inventory_set_callback_definition_update](inventory#steam_inventory_set_callback_definition_update)
+* [steam_inventory_clear_callback_definition_update](inventory#steam_inventory_clear_callback_definition_update)
 
 ## Constants
 
-These are the constants used by this API:
-
-* [InventoryResultStatus](inventory#inventoryresultstatus)
-
-## Structures
-
-These are the structures used by this API:
-
-* [InventoryItemConsumptionData](inventory#inventoryitemconsumptiondata)
-* [InventoryItemCreationData](inventory#inventoryitemcreationdata)
-* [ResultItem](inventory#resultitem)
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_consume_item
-
-This function consumes items from a user's inventory. If the quantity of the given item goes to zero, it is permanently removed.
-
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [ConsumeItem](http://partner.steamgames.com/doc/api/ISteamInventory#ConsumeItem).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_consume_item(item_id, quantity)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to consume.|
-|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items in that stack to consume.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-**Example:**
-
-```gml
-steam_inventory_consume_item(player.apple, 1);
-```
-The code sample above will try to consume one item (`apple`,  [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t)), and trigger an async event with the task result.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_get_item_price
-
-After a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), you can call this method to get the pricing for a specific item definition.
-
-> [!TIP]
->
-> A wrapper around [GetItemPrice](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemPrice).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_get_item_price(item)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|item|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to get the price of.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-var _price = steam_inventory_get_item_price(item);
-```
-The code sample above will return you the price for the specified item definition. For a more detailed example on using the function check [steam_inventory_request_prices](inventory#steam_inventory_request_prices).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_get_items_with_prices
-
-After a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), you can call this method to get all the prices for applicable item definitions.
-
-> [!TIP]
->
-> A wrapper around [GetItemsWithPrices](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsWithPrices).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_get_items_with_prices(item_def, price, base_price)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
-|price|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The price of the item definition|
-|base_price|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The base price of the item definition :eight_pointed_black_star: WINDOWS ONLY|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)
-
-<br>
-
-**Example:**
-
-```gml
-var _array = steam_inventory_get_items_with_prices(inv_result);
-if(array_length(_array) > 0)
-{
-    var _item_def = _array[0].item_def;
-    var _price = _array[0].price;
-    var base_price = _array[0].base_price;
-    show_debug_message("Found at one item that costs: " + string(_price));
-}
-```
-The code above will get items with prices and if the returning array size is greater than zero (meaning there is at least one item with a configured price) it prints to the console the item's price.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_request_eligible_promo_item_defs
-
-This function requests the list of "eligible" promo items that can be manually granted to the given user.
-
-> [!TIP]
->
-> A wrapper around [RequestEligiblePromoItemDefinitionsIDs](https://partner.steamgames.com/doc/api/ISteamInventory#RequestEligiblePromoItemDefinitionsIDs).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_request_eligible_promo_item_defs(user_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID of the user to request the eligible promo items for.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_request_eligible_promo_item_defs"`|
-|user_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user's unique identifier|
-|item_def_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items|
-|item_def_json|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON array of items identifiers (must be parsed using [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm) or [json_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_decode.htm))|
-|is_cached_data|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the data was retrieved from the cache and not from the server|
-
-<br>
-
-**Example:**
-
-```gml
-steam_inventory_request_eligible_promo_item_defs(user_id);
-```
-For more information on this function call please refer to the official manual.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_request_prices
-
-This function requests prices for all item definitions that can be purchased in the user's local currency.
-
-* [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
-* [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
-
-> [!TIP]
->
-> A wrapper around [RequestPrices](https://partner.steamgames.com/doc/api/ISteamInventory#RequestPrices).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_request_prices()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_request_prices"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|currency|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string representing the user's [local currency](https://partner.steamgames.com/doc/store/pricing/currencies) code.|
-
-<br>
-
-**Example:**
-
-```gml
-steam_inventory_request_prices();
-```
-The code above will request for price information. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
-
-```gml
-// Early exit if event type doesn't match
-if (async_load[? "event_type"] != "inventory_request_prices") exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "success"])
-{
-    show_debug_message("The currency being used is: " + async_load[? "currency"]);
-
-    _var price = steam_inventory_get_item_price(global.swordId);
-}
-
-```
-The code above matches the event type and if so shows the currency being used. It also gets the price for a specific item using the [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price) function.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_start_purchase
-
-This function starts the purchase process for the user, given a "shopping cart" of item definitions that the user would like to buy.
-The user will be prompted in the Steam Overlay to complete the purchase in their local currency, funding their Steam Wallet if necessary, etc.
-
-> [!TIP]
->
-> A wrapper around [StartPurchase](https://partner.steamgames.com/doc/api/ISteamInventory#StartPurchase).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_start_purchase(array)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|array|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be purchased (see [InventoryItemCreationData](inventory#inventoryitemcreationdata))|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-var _arrayCreate = [
-              {item_def: item1, quantity: 3},
-              {item_def: item2, quantity: 5},
-       ];
-
-steam_inventory_start_purchase();
-```
-The code above will initialize a purchase intent that will be finalized in the Steam Overlay.
-
-<br>
+These are the constants and enums of the Inventory module:
+
+* [SteamInventoryItemFlags](inventory#steaminventoryitemflags)
+
+## Structs
+
+These are the structs of the Inventory module:
+
+* [SteamInventoryItemDefQuantity](inventory#steaminventoryitemdefquantity)
+* [SteamInventoryItemInstanceQuantity](inventory#steaminventoryiteminstancequantity)
+* [SteamInventoryItemWithPrice](inventory#steaminventoryitemwithprice)
+* [SteamInventoryItemDetails](inventory#steaminventoryitemdetails)
+* [SteamInventoryDeserializeResult](inventory#steaminventorydeserializeresult)
+* [SteamInventoryItemPrice](inventory#steaminventoryitemprice)
+* [SteamInventoryResultReady](inventory#steaminventoryresultready)
+* [SteamInventoryFullUpdate](inventory#steaminventoryfullupdate)
+* [SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)
+* [SteamInventoryRequestPricesResult](inventory#steaminventoryrequestpricesresult)
 
 <br>
 
@@ -445,33 +90,28 @@ The code above will initialize a purchase intent that will be finalized in the S
 
 # steam_inventory_add_promo_item
 
-This function takes an Item Definition and grants the user the promo item. Item Definitions are integer numbers ranging from 1 to 999999999. Values below the range are invalid and values above the range are reserved.
+> **Steamworks Function**: [ISteamInventory::AddPromoItem](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItem)
 
-> [!WARNING]
+This function grants a specific one-time promotional item to the current user.
+
+This can be safely called from the client because the items it can grant can be locked down via policies in the itemdefs. One of the primary scenarios for this call is to grant an item to users who also own a specific other game. This can be useful if your game has custom UI for showing a specific promo item to the user otherwise if you want to grant multiple promotional items then use [steam_inventory_add_promo_items](inventory#steam_inventory_add_promo_items) or [steam_inventory_grant_promo_items](inventory#steam_inventory_grant_promo_items).
+
+> [!NOTE]
 >
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [AddPromoItem](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItem).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_add_promo_item(item_def)
+> steam_inventory_add_promo_item(item_def_id, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|item_def|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the player (number between 1 and 999999999)|
-
-<br>
-
- <br>
+|item_def_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition id to grant the player.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
 
@@ -479,31 +119,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+The inventory result handle
 
 <br>
 
-**Example:**
-
-```gml
-steam_inventory_add_promo_item(item);
-```
-The above code will grant the user with a specific item. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
-
-<br>
-
-<br>
 
 ---
 
@@ -511,33 +130,28 @@ The above code will grant the user with a specific item. For an example on how t
 
 # steam_inventory_add_promo_items
 
-This function takes an array of Item Definitions and grants the user multiple items. Item Definitions are integer numbers ranging from 1 to 999999999. Values below the range are invalid and values above the range are reserved.
+> **Steamworks Function**: [ISteamInventory::AddPromoItems](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItems)
 
-> [!WARNING]
+This function grants a specific one-time promotional item to the current user.
+
+This can be safely called from the client because the items it can grant can be locked down via policies in the itemdefs. One of the primary scenarios for this call is to grant an item to users who also own a specific other game. If you want to grant a single promotional item then use [steam_inventory_add_promo_item](inventory#steam_inventory_add_promo_item). If you want to grant all possible promo items then use [steam_inventory_grant_promo_items](inventory#steam_inventory_grant_promo_items).
+
+> [!NOTE]
 >
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [AddPromoItems](https://partner.steamgames.com/doc/api/ISteamInventory#AddPromoItems).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_add_promo_items(item_defs)
+> steam_inventory_add_promo_items(item_def_ids, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|item_defs|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|An array of [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) to grant the user with.|
-
-<br>
-
- <br>
+|item_def_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The list of items to grant the user.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
 
@@ -545,31 +159,155 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
+The inventory result handle
+
 <br>
 
-**Triggers:**
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+---
 
-|Key|Type|Description|
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_check_result_steam_id
+
+> **Steamworks Function**: [ISteamInventory::CheckResultSteamID](https://partner.steamgames.com/doc/api/ISteamInventory#CheckResultSteamID)
+
+This function checks whether an inventory result handle belongs to the specified Steam ID.
+
+This is important when using [steam_inventory_deserialize_result](inventory#steam_inventory_deserialize_result), to verify that a remote player is not pretending to have a different user's inventory.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_check_result_steam_id(result_handle, steam_id_expected)
+> ```
+
+|Argument|Type|Description|
 |----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to check the Steam ID on.|
+|steam_id_expected|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID to verify.|
 
 <br>
 
-**Example:**
+**Returns:**
 
-```gml
-steam_inventory_add_promo_items([item1, item2, item3]);
-```
-The above code will grant the user with an multiple items specified in an array format. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_consume_item
+
+> **Steamworks Function**: [ISteamInventory::ConsumeItem](https://partner.steamgames.com/doc/api/ISteamInventory#ConsumeItem)
+
+This function consumes items from a user's inventory. If the quantity of the given item goes to zero, it is permanently removed.
+
+Once an item is removed it cannot be recovered. This is not for the faint of heart - if your game implements item removal at all, a high-friction UI confirmation process is highly recommended.
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
 <br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_consume_item(item_instance_id, quantity, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item instance id to consume.|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of items in that stack to consume.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The inventory result handle
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_deserialize_result
+
+> **Steamworks Function**: [ISteamInventory::DeserializeResult](https://partner.steamgames.com/doc/api/ISteamInventory#DeserializeResult)
+
+This function deserializes a result set and verifies the signature bytes.
+
+You should call [steam_inventory_check_result_steam_id](inventory#steam_inventory_check_result_steam_id) on the result handle when it completes to verify that a remote player is not pretending to have a different user's inventory.
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_deserialize_result(data, buffer_offset=undefined, buffer_count=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer holding the data to deserialise.|
+|buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes. Defaults to 0.|
+|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The length of the data, in bytes. Defaults to the buffer size minus the offset.|
+
+<br>
+
+**Returns:**
+
+> [SteamInventoryDeserializeResult](inventory#steaminventorydeserializeresult)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_destroy_result
+
+> **Steamworks Function**: [ISteamInventory::DestroyResult](https://partner.steamgames.com/doc/api/ISteamInventory#DestroyResult)
+
+This function destroys a result handle and frees all associated memory.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_destroy_result(result_handle)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to destroy.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
 
 ---
 
@@ -577,40 +315,31 @@ The above code will grant the user with an multiple items specified in an array 
 
 # steam_inventory_exchange_items
 
+> **Steamworks Function**: [ISteamInventory::ExchangeItems](https://partner.steamgames.com/doc/api/ISteamInventory#ExchangeItems)
+
 This function grants one item in exchange for a set of other items.
 
-The API currently takes an array of items to generate but at this time the size of that array must be 1 and the quantity of the new item must be 1.
+This can be used to implement crafting recipes or transmutations, or items which unpack themselves into other items (e.g., a chest).
+
+See the [Steam Inventory Schema](https://partner.steamgames.com/doc/features/inventory/schema) documentation for more details.
 
 > [!NOTE]
 >
->  Any items that can be granted MUST have an exchange attribute in their itemdef.
-
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [ExchangeItems](https://partner.steamgames.com/doc/api/ISteamInventory#ExchangeItems).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_exchange_items(create_arr, destroy_arr)
+> steam_inventory_exchange_items(generate_items, destroy_items, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created (must be of size 1 and the item quantity must also be 1)|
-|destroy_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemConsumptionData](inventory#inventoryitemconsumptiondata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be consumed|
-
-<br>
-
- <br>
+|generate_items|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInventoryItemDefQuantity](inventory#steaminventoryitemdefquantity)|An array of structs holding itemdef IDs with their corresponding quantities.|
+|destroy_items|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInventoryItemInstanceQuantity](inventory#steaminventoryiteminstancequantity)|An array of structs holding item instance IDs with their corresponding quantities.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
 
@@ -618,63 +347,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+The inventory result handle
 
 <br>
 
-**Example:**
-
-```gml
-var _arrayDestroy = [
-    { item_id: player.cursed_sword, quantity: 1 },
-    { item_id: player.apple, quantity: 7 },
-];
-
-var _arrayCreate = [
-    { item_def: global.holy_sword, quantity: 1 },
-];
-
-steam_inventory_exchange_items(_arrayCreate, _arrayDestroy);
-```
-Given the provided items to be destroyed and the items to be create the code above will perform an exchange removing the current items (`arrayDestroy`) from the inventory and adding the new (`arrayCreate`) in their place. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
-
-```gml
-// Early exit if event type doesn't match
-if (async_load[? "event_type"] != "inventory_result_ready") exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "handle"] != handle) exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "success"])
-{
-    show_debug_message("Exchange was a success");
-}
-else
-{
-    show_debug_message("Exchange failed");
-}
-
-// Don't forget to clean the ununsed handle
-steam_inventory_result_destroy(handle);
-handle = undefined;
-```
-The code above matches the event type and checks if the handle ID matches the one that initialized the request and if so we print a debug message with the success of the task. In the end we also use a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
-
-<br>
-
-<br>
 
 ---
 
@@ -682,37 +358,28 @@ The code above matches the event type and checks if the handle ID matches the on
 
 # steam_inventory_generate_items
 
-This function generates specific items for the current user.
+> **Steamworks Function**: [ISteamInventory::GenerateItems](https://partner.steamgames.com/doc/api/ISteamInventory#GenerateItems)
+
+This function grants specific items to the current user, for developers only.
+
+This API is only intended for prototyping - it is only usable by Steam accounts that belong to the publisher group for your game.
 
 > [!NOTE]
 >
->  This is only usable by Steam accounts that belong to the publisher group for your game.
-
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [GenerateItems](https://partner.steamgames.com/doc/api/ISteamInventory#GenerateItems).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_generate_items(create_arr)
+> steam_inventory_generate_items(items, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|create_arr|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [InventoryItemCreationData](inventory#inventoryitemcreationdata)|An array of [structs](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm) representing items to be created|
-
-<br>
-
- <br>
+|items|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInventoryItemDefQuantity](inventory#steaminventoryitemdefquantity)|An array of structs holding items to give to the user.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
 
@@ -720,36 +387,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
+The inventory result handle
 
 <br>
 
-**Example:**
-
-```gml
-var _arrayCreate = [
-    {item_def: item1, quantity: 3},
-    {item_def: item2, quantity: 5},
-];
-
-steam_inventory_generate_items(_arrayCreate);
-```
-The code above will grant the specific items to the current user. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
-
-<br>
-
-<br>
 
 ---
 
@@ -757,17 +398,17 @@ The code above will grant the specific items to the current user. For an example
 
 # steam_inventory_get_all_items
 
+> **Steamworks Function**: [ISteamInventory::GetAllItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetAllItems)
+
 This function starts retrieving all items in the current user's inventory.
 
-> [!WARNING]
+> [!NOTE]
 >
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+>  Calls to this function are subject to rate limits and may return cached results if called too frequently. It is suggested that you call this function only when you are about to display the user's full inventory, or if you expect that the inventory may have changed.
 
-> [!TIP]
+> [!NOTE]
 >
-> A wrapper around [GetAllItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetAllItems).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
 <br>
 
@@ -779,7 +420,104 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The inventory result handle
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_result_items
+
+> **Steamworks Function**: [ISteamInventory::GetResultItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItems)
+
+This function gets the items associated with an inventory result handle.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_result_items(result_handle)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to get the items for.|
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInventoryItemDetails](inventory#steaminventoryitemdetails)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_result_status
+
+> **Steamworks Function**: [ISteamInventory::GetResultStatus](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultStatus)
+
+This function finds out the status of an asynchronous inventory result handle.
+
+This is a polling equivalent to registering a callback function for [SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t) (see [steam_inventory_set_callback_result_ready](inventory#steam_inventory_set_callback_result_ready)).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_result_status(result_handle)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to get the status for.|
+
+<br>
+
+**Returns:**
+
+> [SteamApiResult](api#steamapiresult)
+
+Whether the call was successful or not.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_result_timestamp
+
+> **Steamworks Function**: [ISteamInventory::GetResultTimestamp](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultTimestamp)
+
+This function gets the server time at which the result was generated. (as Unix epoch time (Time since Jan 1st, 1970))
+
+You can compare this value against [steam_utils_get_server_real_time](utils#steam_utils_get_server_real_time) to determine the age of the result.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_result_timestamp(result_handle)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to get the timestamp for.|
 
 <br>
 
@@ -789,504 +527,39 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-> **:eight_pointed_black_star: OPTIONAL**
->
-> The asynchronous event presented below is only triggered when the result is newer/fresher than the last known result. It will not trigger if the inventory hasn't changed, or if results from two overlapping calls are reversed in flight and the earlier result is already known to be stale/out-of-date. The regular callback will still be triggered immediately afterwards; this is an additional notification for your convenience.
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_full_update"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_get_all_items();
-```
-The code above will start a query for all the items in current users inventory. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
-
-```gml
-// Early exit if event type doesn't match
-if (async_load[? "event_type"] != "inventory_result_ready") exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "handle"] != handle) exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "success"])
-{
-    var _items = steam_inventory_result_get_items(handle);
-
-    for (var i = 0; i < array_length(_items); i++)
-    {
-        var _item = _items[i];
-        // access item data for each entry
-        //
-        // _item.item_id
-        // _item.item_def
-        // _item.quantity
-        // _item.flags
-    }
-}
-
-// Don't forget to clean the ununsed handle
-steam_inventory_result_destroy(handle);
-handle = undefined;
-```
-The code above matches the event type and checks if the handle ID matches the one that initialized the request and if so gets the items from the result using the function [steam_inventory_result_get_items](inventory#steam_inventory_result_get_items) and loops through them. In the end we also use a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_inventory_get_items_by_id
+# steam_inventory_get_eligible_promo_item_definition_ids
 
-This function requests information about a subset of the current user's inventory.
+> **Steamworks Function**: [ISteamInventory::GetEligiblePromoItemDefinitionIDs](https://partner.steamgames.com/doc/api/ISteamInventory#GetEligiblePromoItemDefinitionIDs)
 
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
+This function gets the list of item definition ids that a user can be granted.
 
-> [!TIP]
->
-> A wrapper around [GetItemsByID](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsByID).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+You should call this while handling a [SteamInventoryEligiblePromoItemDefIDs_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryEligiblePromoItemDefIDs_t) call result to pull out the item definition ids.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_get_items_by_id(item_ids)
+> steam_inventory_get_eligible_promo_item_definition_ids(max_item_defs)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|item_ids|[Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|{array} An array of [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of items to get information of.|
-
-<br>
-
- <br>
+|max_item_defs|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of item definition ids to retrieve.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_get_items_by_id([item1, item2]);
-```
-Similar to [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) but you can specify an array of items to query information instead of querying all of them. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_submit_update_properties
-
-Submits the transaction request to modify [dynamic properties](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) on items for the current user. See [StartUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#StartUpdateProperties).
-
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [SubmitUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#SubmitUpdateProperties).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_submit_update_properties(handle)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-**Example:**
-
-```gml
-var _handle = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(_handle, item_id, "invisible", true);
-steam_inventory_set_property_float(_handle, item_id, "power", 123.54);
-steam_inventory_set_property_int(_handle, item_id, "uses", 5);
-steam_inventory_set_property_string(_handle, item_id, "name", "Big Sword");
-// ...
-steam_inventory_remove_property(_handle, item_id, "invisible");
-// ...
-steam_inventory_submit_update_properties(_handle);
-```
-The code above provides a simple sample on how to set/removed some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties). For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_get_item_definition_property
-
-This function gets a string property from the specified item definition.
-
-The function returns the value associated with the property as a string upon success, or an empty string `""` in the following cases:
-
-* The item definitions have not been loaded from the server.
-* No item definitions exist for the current application.
-* The property name was not found in the item definition.
-
-> [!NOTE]
->
->  Call [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) first, to ensure that items are ready to be used before calling this function.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_get_item_definition_property(item_id, prop_name)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|item_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The item definition to use|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the property to get the value of|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-power = 0;
-var _value = steam_inventory_get_item_definition_property(item_id, "power");
-if (_value != "") {
-    power = real(_value);
-}
-```
-The code above shows a call to the function being used to retrieve the value for a property `"power"`. If the returned value is not an empty string, it is converted to a real and assigned to the instance variable `power`.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_transfer_item_quantity
-
-Transfer items between stacks within a user's inventory.
-
-This can be used to stack, split, and move items. The source and destination items must have the same itemdef id. To move items onto a destination stack specify the source, the quantity to move, and the destination item id. To split an existing stack, pass `steam_item_instance_id_invalid` into `dest_item_id`. A new item stack will be generated with the requested quantity.
-
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [TransferItemQuantity](https://partner.steamgames.com/doc/api/ISteamInventory#TransferItemQuantity).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_transfer_item_quantity(source_item_id, quantity, dest_item_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|source_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The source [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer from|
-|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of the item that will be transferred|
-|dest_item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) to transfer to or `steam_item_instance_id_invalid` to create a new stack|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_transfer_item_quantity(global.apples[0], 2, global.apples[1]);
-```
-The above code will trigger a transfer between two item stacks owned by the user the amount to be transferred in the example, this will move 2 apples from stack 0 to stack 1. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_trigger_item_drop
-
-This function triggers an item drop if the user has played a long enough period of time.
-
-This period can be customized in two places:
-
-* At the application level within Inventory Service: Playtime Item Grants. This will automatically apply to all `"playtimegenerator"` items that do not specify any overrides.
-* In an individual "playtimegenerator" item definition. The settings would take precedence over any application-level settings.
-
-Only item definitions which are marked as "playtime item generators" can be spawned.
-
-See [Playtime Item Drops](https://partner.steamgames.com/doc/features/inventory/schema#PlaytimeDrops) for more information.
-
-> [!WARNING]
->
->  You must call [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) on the returned async result ID when you are done with it.
-
-> [!TIP]
->
-> A wrapper around [TriggerItemDrop](https://partner.steamgames.com/doc/api/ISteamInventory#TriggerItemDrop).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_trigger_item_drop(item_def)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This must refer to an item definition of the type `"playtimegenerator"`. See the [inventory schema](https://partner.steamgames.com/doc/features/inventory/schema) for more details.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"inventory_result_ready"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the async action succeeded|
-|result|[InventoryResultStatus](inventory#inventoryresultstatus)|The status code as returned by [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The associated async result ID, which can be used to tell apart what result this event is for.|
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_trigger_item_drop(item_def);
-```
-For more information on this function call please refer to the official manual. For an example on how to use the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) to read the callback response, refer to the function [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_result_destroy
-
-Destroys a result handle and frees all associated memory.
-This handle is returned by the following functions:
-
-* [steam_inventory_add_promo_item](inventory#steam_inventory_add_promo_item)
-* [steam_inventory_add_promo_items](inventory#steam_inventory_add_promo_items)
-* [steam_inventory_consume_item](inventory#steam_inventory_consume_item)
-* [steam_inventory_exchange_items](inventory#steam_inventory_exchange_items)
-* [steam_inventory_generate_items](inventory#steam_inventory_generate_items)
-* [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items)
-* [steam_inventory_get_items_by_id](inventory#steam_inventory_get_items_by_id)
-* [steam_inventory_trigger_item_drop](inventory#steam_inventory_trigger_item_drop)
-* [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity)
-* [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
-
-> [!NOTE]
->
->  This function can be called using an inventory result handle after the corresponding async event has been triggered.
-
-> [!TIP]
->
-> A wrapper around [DestroyResult](https://partner.steamgames.com/doc/api/ISteamInventory#DestroyResult).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_result_destroy(inv_result)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to destroy|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-// Early exit if event type doesn't match
-if (async_load[? "event_type"] != "inventory_result_ready") exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "handle"] != handle) exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "success"])
-{
-    show_debug_message("Exchange was a success");
-}
-else
-{
-    show_debug_message("Exchange failed");
-}
-
-// Don't forget to clean the unused handle
-steam_inventory_result_destroy(handle);
-handle = undefined;
-```
-In the code above we have an example of a asynchronous callback that generates a result handle by the end of which we execute a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
-
-<br>
-
-<br>
 
 ---
 
@@ -1294,7 +567,13 @@ In the code above we have an example of a asynchronous callback that generates a
 
 # steam_inventory_load_item_definitions
 
+> **Steamworks Function**: [ISteamInventory::LoadItemDefinitions](https://partner.steamgames.com/doc/api/ISteamInventory#LoadItemDefinitions)
+
 This function triggers an asynchronous load and refresh of item definitions.
+
+Item definitions are a mapping of "definition IDs" (integers between 1 and 999999999) to a set of string properties. Some of these properties are required to display items on the Steam community web site. Other properties can be defined by applications. There is no reason to call this function if your game hardcoded the numeric definition IDs (e.g. purple face mask = 20, blue weapon mod = 55) and does not allow for adding new item types without a client patch.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1306,60 +585,193 @@ This function triggers an asynchronous load and refresh of item definitions.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
-
-**Example:**
-
-```gml
-steam_inventory_load_item_definitions();
-```
+This call will always return true.
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryDefinitionUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryDefinitionUpdate_t)
+
+Triggered whenever item definitions have been updated, which could be in response to [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) or any time new item definitions are available (e.g., from the dynamic addition of new item types while players are still in-game).
+
+This callback has no fields.
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_inventory_result_get_item_property
+# steam_inventory_get_item_definition_ids
 
-This function gets the dynamic properties from an item in an inventory result set.
-Property names are always composed of ASCII letters, numbers, and/or underscores.
+> **Steamworks Function**: [ISteamInventory::GetItemDefinitionIDs](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemDefinitionIDs)
 
-> [!NOTE]
->
->  This function can be called using an inventory result handle after the corresponding async event has been triggered.
+This function returns the set of all item definition IDs which are defined in the App Admin panel of the Steamworks website.
 
-> [!TIP]
->
-> A wrapper around [GetResultItemProperty](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItemProperty).
+These item definitions may not necessarily be contiguous integers.
+
+This should be called in response to a [SteamInventoryDefinitionUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryDefinitionUpdate_t) callback. There is no reason to call this function if your game hardcodes the numeric definition IDs (eg, purple face mask = 20, blue weapon mod = 55) and does not allow for adding new item types without a client patch.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_result_get_item_property(inv_result, item_index, prop_name)
+> steam_inventory_get_item_definition_ids(max_item_defs)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
-|item_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Position of the item in the result set|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for|
+|max_item_defs|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of item definition ids to retrieve.|
 
 <br>
 
- <br>
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_items_by_id
+
+> **Steamworks Function**: [ISteamInventory::GetItemsByID](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsByID)
+
+This function gets the state of a subset of the current user's inventory.
+
+The subset is specified by an array of item instance IDs.
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_items_by_id(item_instance_ids, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_instance_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A list of the item instance ids to update the state of.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_serialize_result
+
+> **Steamworks Function**: [ISteamInventory::SerializeResult](https://partner.steamgames.com/doc/api/ISteamInventory#SerializeResult)
+
+This function serialises a result set with a short signature which can't be forged or replayed across different game sessions.
+
+A result set can be serialised on the local client, transmitted to other players via your game networking, and deserialised by the remote players. This is a secure way of preventing hackers from lying about posessing rare/high-value items. Serialises a result set with signature bytes to an output buffer. The size of a serialised result depends on the number of items which are being serialised. When securely transmitting items to other players, it is recommended to use [steam_inventory_get_items_by_id](inventory#steam_inventory_get_items_by_id) first to create a minimal result set.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_serialize_result(result_handle, out_data)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle to serialise.|
+|out_data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer that the serialised result will be copied into.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The number of bytes written.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_result_item_property_keys_array
+
+> **Steamworks Function**: [ISteamInventory::GetResultItemProperty](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItemProperty)
+
+This function gets the list of dynamic property names available on an item in an inventory result set.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_result_item_property_keys_array(result_handle, item_index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result handle containing the item to get the properties of.|
+|item_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the item within the result set to query.|
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_result_item_property
+
+> **Steamworks Function**: [ISteamInventory::GetResultItemProperty](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItemProperty)
+
+This function gets the dynamic properties from an item in an inventory result set.
+
+Property names are always composed of ASCII letters, numbers, and/or underscores.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_result_item_property(result_handle, item_index, property_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The result handle containing the item to get the properties of.|
+|item_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the item within the result set to query.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for.|
 
 <br>
 
@@ -1369,207 +781,165 @@ Property names are always composed of ASCII letters, numbers, and/or underscores
 
 <br>
 
-**Example:**
-
-```gml
-handle = steam_inventory_get_all_items();
-```
-The code above will start a query for all the items in the current user's inventory. The result for this task can be caught inside the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) with the following code:
-
-```gml
-// Early exit if event type doesn't match
-if (async_load[? "event_type"] != "inventory_result_ready") exit;
-
-// Early exit if handle doesn't match
-if (async_load[? "handle"] != handle) exit;
-
-// Get result items if the request was successful
-if (async_load[? "success"])
-{
-    var _items = steam_inventory_result_get_items(handle);
-
-    var _status = steam_inventory_result_get_status(handle);
-    var _timestamp = steam_inventory_result_get_unix_timestamp(handle);
-
-    for (var i = 0; i < array_length(_items); i++)
-    {
-        // It's also possible to get properties from each item using
-        // prop1 = steam_inventory_result_get_item_property(handle, i, "property_name1");
-        // prop2 = steam_inventory_result_get_item_property(handle, i, "property_name2");
-    }
-}
-
-// Don't forget to clean the unused handle
-steam_inventory_result_destroy(handle);
-handle = undefined;
-
-```
-The code above matches the event type and checks if the handle ID matches the one that initialized the request and if so gets the items from the result using the function [steam_inventory_result_get_items](inventory#steam_inventory_result_get_items) and loops through them to get the item properties we want. In the end we also use a call to [steam_inventory_result_destroy](inventory#steam_inventory_result_destroy) to make sure we dispose and free all the used memory.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_inventory_result_get_items
+# steam_inventory_start_purchase
 
-This function gets the items associated with an inventory result handle.
+> **Steamworks Function**: [ISteamInventory::StartPurchase](https://partner.steamgames.com/doc/api/ISteamInventory#StartPurchase)
+
+This function starts the purchase process for the user, given a "shopping cart" of item definitions that the user would like to buy. The user will be prompted in the Steam Overlay to complete the purchase in their local currency, funding their Steam Wallet if necessary, etc.
+
+If the purchase process was started successfully, then `order_id` and `transaction_id` will be valid in the [SteamInventoryStartPurchaseResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryStartPurchaseResult_t) call result.
+
+If the user authorizes the transaction and completes the purchase, then the callback [SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t) will be triggered and you can then retrieve what new items the user has acquired.
 
 > [!NOTE]
 >
->  This function can be called using an inventory result handle after the corresponding async event has been triggered.
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the inventory result for when you are done with it.
 
-> [!TIP]
->
-> A wrapper around [GetResultItems](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultItems).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_result_get_items(inv_result)
+> steam_inventory_start_purchase(items, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
-
-<br>
-
- <br>
+|items|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInventoryItemDefQuantity](inventory#steaminventoryitemdefquantity)|An array of structs holding itemdef IDs with their corresponding quantity.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
 
 **Returns:**
 
-> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [ResultItem](inventory#resultitem)
+> N/A
 
 <br>
 
-**Example:**
+**Triggers:**
 
-```gml
-var _array = steam_inventory_result_get_items(inv_result);
-for(var i = 0 ; i < array_length(_array) ; i++)
-{
-     var _struct = _array[i];
-     var _item_id = _struct.item_id;
-     var _item_def = _struct.item_def;
-     var _quantity = _struct.quantity;
-}
-```
-For a more detailed implementation sample please refer to the [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) function.
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryStartPurchaseResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryStartPurchaseResult_t)
+
+Returned after [steam_inventory_start_purchase](inventory#steam_inventory_start_purchase) is called.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)|The result of the operation.|
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_inventory_result_get_status
+# steam_inventory_request_prices
 
-This function returns the status code of a result.
+> **Steamworks Function**: [ISteamInventory::RequestPrices](https://partner.steamgames.com/doc/api/ISteamInventory#RequestPrices)
 
-> [!NOTE]
->
->  This function can be called using an inventory result handle after the corresponding async event has been triggered.
+This function requests prices for all item definitions that can be purchased in the user's local currency.
 
-> [!TIP]
->
-> A wrapper around [GetResultStatus](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultStatus).
+A [SteamInventoryRequestPricesResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryRequestPricesResult_t) call result will be returned with the user's local currency code. After that, you can call [steam_inventory_get_num_items_with_prices](inventory#steam_inventory_get_num_items_with_prices) and [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices) to get prices for all the known item definitions, or [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price) for a specific item definition.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_result_get_status(inv_result)
+> steam_inventory_request_prices(callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
 
 **Returns:**
 
-> [InventoryResultStatus](inventory#inventoryresultstatus)
+> N/A
 
 <br>
 
-**Example:**
+**Triggers:**
 
-```gml
-if(steam_inventory_result_get_status(inv_result) != steam_inventory_result_status_ok)
-     exit;
-```
-For a more detailed implementation sample please refer to the [steam_inventory_result_get_item_property](inventory#steam_inventory_result_get_item_property) function.
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryRequestPricesResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryRequestPricesResult_t)
+
+Returned after [steam_inventory_request_prices](inventory#steam_inventory_request_prices) is called.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)|The result of the operation.|
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_inventory_result_get_unix_timestamp
+# steam_inventory_get_num_items_with_prices
 
-This function returns a Unix timestamp for the server time at which the result was generated.
+> **Steamworks Function**: [ISteamInventory::GetNumItemsWithPrices](https://partner.steamgames.com/doc/api/ISteamInventory#GetNumItemsWithPrices)
 
-> [!NOTE]
->
->  This function can be called using an inventory result handle after the corresponding async event has been triggered.
-
-> [!TIP]
->
-> A wrapper around [GetResultTimestamp](https://partner.steamgames.com/doc/api/ISteamInventory#GetResultTimestamp).
+This function, after a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), returns the number of item definitions with valid pricing.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_result_get_unix_timestamp(inv_result)
+> steam_inventory_get_num_items_with_prices()
 > ```
-
-|Argument|Type|Description|
-|----|----|----|
-|inv_result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result handle|
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
-**Example:**
 
-```gml
-var _timestamp = steam_inventory_result_get_unix_timestamp(inv_result);
-```
-For a more detailed implementation sample please refer to the [steam_inventory_result_get_item_property](inventory#steam_inventory_result_get_item_property) function.
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_items_with_prices
+
+> **Steamworks Function**: [ISteamInventory::GetItemsWithPrices](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemsWithPrices)
+
+This function, after a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), gets all the pricing for applicable item definitions.
 
 <br>
 
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_items_with_prices()
+> ```
+
 <br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInventoryItemWithPrice](inventory#steaminventoryitemwithprice)
+
+<br>
+
 
 ---
 
@@ -1577,18 +947,15 @@ For a more detailed implementation sample please refer to the [steam_inventory_r
 
 # steam_inventory_start_update_properties
 
-This function starts a transaction request to update dynamic properties on items for the current user.
-It returns a steam_inventory_update_handle that can be used with the following functions:
+> **Steamworks Function**: [ISteamInventory::StartUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#StartUpdateProperties)
 
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
+This function starts a transaction request to update [dynamic properties](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) on items for the current user.
 
-> [!TIP]
+This call is rate-limited by user, so property modifications should be batched as much as possible (e.g. at the end of a map or game session). After calling `steam_inventory_set_property_*` or `steam_inventory_remove_property_*` for all the items that you want to modify, you will need to call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties) to send the request to the Steam servers. A [SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t) callback will be fired with the results of the operation.
+
+> [!NOTE]
 >
-> A wrapper around [StartUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#StartUpdateProperties).
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result for [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties) when you are done with it.
 
 <br>
 
@@ -1600,40 +967,14 @@ It returns a steam_inventory_update_handle that can be used with the following f
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
-> [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The inventory update handle
 
 <br>
 
-**Example:**
-
-```gml
-handle = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(handle, item_id, "invisible", true);
-steam_inventory_set_property_float(handle, item_id, "power", 123.54);
-steam_inventory_set_property_int(handle, item_id, "uses", 5);
-steam_inventory_set_property_string(handle, item_id, "name", "Big Sword");
-steam_inventory_submit_update_properties(handle);
-```
-The code above provides a simple sample on how to set/removed some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties).
-
-<br>
-
-<br>
 
 ---
 
@@ -1641,29 +982,23 @@ Finishing with the submission of the update using the function call [steam_inven
 
 # steam_inventory_remove_property
 
-This function removes a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) of the given item.
+> **Steamworks Function**: [ISteamInventory::RemoveProperty](https://partner.steamgames.com/doc/api/ISteamInventory#RemoveProperty)
 
-> [!TIP]
->
-> A wrapper around [RemoveProperty](https://partner.steamgames.com/doc/api/ISteamInventory#RemoveProperty).
+This function removes a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the given item.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_remove_property(handle, item_id, prop_name)
+> steam_inventory_remove_property(update_handle, item_instance_id, property_name)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle returned by [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties)|
-|item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of the item being modified|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being removed|
-
-<br>
-
- <br>
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request, returned from [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the item being modified.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being removed.|
 
 <br>
 
@@ -1673,231 +1008,6 @@ This function removes a [dynamic property](https://partner.steamgames.com/doc/fe
 
 <br>
 
-**Example:**
-
-```gml
-var _handler = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(_handler, item_id, "invisible", true);
-steam_inventory_set_property_float(_handler, item_id, "power", 123.54);
-steam_inventory_set_property_int(_handler, item_id, "uses", 5);
-steam_inventory_set_property_string(_handler, item_id, "name", "Big Sword");
-// ...
-steam_inventory_remove_property(_handler, item_id, "invisible");
-// ...
-steam_inventory_submit_update_properties(_handler);
-```
-The code above provides a simple sample on how to set/remove some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_set_property_bool
-
-This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the boolean given item.
-
-> [!TIP]
->
-> A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_set_property_bool(handle, prop_name, val)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(handle, item_id, "invisible", true);
-steam_inventory_set_property_float(handle, item_id, "power", 123.54);
-steam_inventory_set_property_int(handle, item_id, "uses", 5);
-steam_inventory_set_property_string(handle, item_id, "name", "Big Sword");
-// ...
-steam_inventory_remove_property(handle, item_id, "invisible");
-// ...
-steam_inventory_submit_update_properties(handle);
-```
-The code above provides a simple sample on how to set/removed some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_set_property_float
-
-This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the float given item.
-
-> [!TIP]
->
-> A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_set_property_float(handle, prop_name, val)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(handle, item_id, "invisible", true);
-steam_inventory_set_property_float(handle, item_id, "power", 123.54);
-steam_inventory_set_property_int(handle, item_id, "uses", 5);
-steam_inventory_set_property_string(handle, item_id, "name", "Big Sword");
-// ...
-steam_inventory_remove_property(handle, item_id, "invisible");
-// ...
-steam_inventory_submit_update_properties(handle);
-```
-The code above provides a simple sample on how to set/removed some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties).
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_inventory_set_property_int
-
-This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the int given item.
-
-> [!TIP]
->
-> A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_inventory_set_property_int(handle, prop_name, val)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|value being set.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Example:**
-
-```gml
-handle = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(handle, item_id, "invisible", true);
-steam_inventory_set_property_float(handle, item_id, "power", 123.54);
-steam_inventory_set_property_int(handle, item_id, "uses", 5);
-steam_inventory_set_property_string(handle, item_id, "name", "Big Sword");
-// ...
-steam_inventory_remove_property(handle, item_id, "invisible");
-// ...
-steam_inventory_submit_update_properties(handle);
-```
-The code above provides a simple sample on how to set/removed some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties).
-
-<br>
-
-<br>
 
 ---
 
@@ -1905,29 +1015,24 @@ Finishing with the submission of the update using the function call [steam_inven
 
 # steam_inventory_set_property_string
 
-This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the string given item.
+> **Steamworks Function**: [ISteamInventory::SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty)
 
-> [!TIP]
->
-> A wrapper around [SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty).
+This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the given item.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_inventory_set_property_string(handle, prop_name, val)
+> steam_inventory_set_property_string(update_handle, item_instance_id, property_name, value)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request|
-|prop_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
-|val|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|value being set.|
-
-<br>
-
- <br>
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request, returned from [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the item being modified.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value being set.|
 
 <br>
 
@@ -1937,79 +1042,631 @@ This function sets a [dynamic property](https://partner.steamgames.com/doc/featu
 
 <br>
 
-**Example:**
-
-```gml
-var _handle = steam_inventory_start_update_properties();
-steam_inventory_set_property_bool(_handle, item_id, "invisible", true);
-steam_inventory_set_property_float(_handle, item_id, "power", 123.54);
-steam_inventory_set_property_int(_handle, item_id, "uses", 5);
-steam_inventory_set_property_string(_handle, item_id, "name", "Big Sword");
-// ...
-steam_inventory_remove_property(_handle, item_id, "invisible");
-// ...
-steam_inventory_submit_update_properties(_handle);
-```
-The code above provides a simple sample on how to set/removed some properties.
-Starting with a [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties) then multiple calls to set/remove property functions:
-
-* [steam_inventory_set_property_bool](inventory#steam_inventory_set_property_bool)
-* [steam_inventory_set_property_float](inventory#steam_inventory_set_property_float)
-* [steam_inventory_set_property_int](inventory#steam_inventory_set_property_int)
-* [steam_inventory_set_property_string](inventory#steam_inventory_set_property_string)
-* [steam_inventory_remove_property](inventory#steam_inventory_remove_property)
-
-Finishing with the submission of the update using the function call [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties).
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# InventoryResultStatus
+# steam_inventory_set_property_bool
 
-These constants represent the status of an inventory result async event.
+> **Steamworks Function**: [ISteamInventory::SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty)
 
-These constants are referenced by the following functions:
+This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the given item.
 
-* [steam_inventory_consume_item](inventory#steam_inventory_consume_item)
-* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
-* [steam_inventory_add_promo_item](inventory#steam_inventory_add_promo_item)
-* [steam_inventory_add_promo_items](inventory#steam_inventory_add_promo_items)
-* [steam_inventory_exchange_items](inventory#steam_inventory_exchange_items)
-* [steam_inventory_generate_items](inventory#steam_inventory_generate_items)
-* [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items)
-* [steam_inventory_get_items_by_id](inventory#steam_inventory_get_items_by_id)
-* [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
-* [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity)
-* [steam_inventory_trigger_item_drop](inventory#steam_inventory_trigger_item_drop)
-* [steam_inventory_result_get_status](inventory#steam_inventory_result_get_status)
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_set_property_bool(update_handle, item_instance_id, property_name, value)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request, returned from [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the item being modified.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|value|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The boolean value being set.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_set_property_int64
+
+> **Steamworks Function**: [ISteamInventory::SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty)
+
+This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the given item.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_set_property_int64(update_handle, item_instance_id, property_name, value)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request, returned from [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the item being modified.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The 64 bit integer value being set.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_set_property_float
+
+> **Steamworks Function**: [ISteamInventory::SetProperty](https://partner.steamgames.com/doc/api/ISteamInventory#SetProperty)
+
+This function sets a [dynamic property](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) for the given item.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_set_property_float(update_handle, item_instance_id, property_name, value)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request, returned from [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the item being modified.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The dynamic property being added or updated.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The floating point number value being set.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_submit_update_properties
+
+> **Steamworks Function**: [ISteamInventory::SubmitUpdateProperties](https://partner.steamgames.com/doc/api/ISteamInventory#SubmitUpdateProperties)
+
+This function submits the transaction request to modify [dynamic properties](https://partner.steamgames.com/doc/features/inventory/dynamicproperties) on items for the current user. See [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result for when you are done with it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_submit_update_properties(update_handle, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The update handle corresponding to the transaction request, returned from [steam_inventory_start_update_properties](inventory#steam_inventory_start_update_properties).|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The new inventory result handle
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_transfer_item_quantity
+
+> **Steamworks Function**: [ISteamInventory::TransferItemQuantity](https://partner.steamgames.com/doc/api/ISteamInventory#TransferItemQuantity)
+
+This function transfers items between stacks within a user's inventory.
+
+This can be used to stack, split, and move items. The source and destination items must have the same itemdef ID. To move items onto a destination stack specify the source, the quantity to move, and the destination item ID. To split an existing stack, pass `STEAM_INVENTORY_ITEM_INSTANCE_ID_INVALID` into `item_instance_id_dest`. A new item stack will be generated with the requested quantity.
+
+> [!NOTE]
+>
+>  Tradability/marketability restrictions are copied along with transferred items. The destination stack receives the latest tradability/marketability date of any item in its composition.
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_transfer_item_quantity(item_instance_id_source, quantity, item_instance_id_dest, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_instance_id_source|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The source item to transfer.|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of the item that will be transferred from `item_instance_id_source` to `item_instance_id_dest`.|
+|item_instance_id_dest|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The destination item.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The inventory result handle
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_trigger_item_drop
+
+> **Steamworks Function**: [ISteamInventory::TriggerItemDrop](https://partner.steamgames.com/doc/api/ISteamInventory#TriggerItemDrop)
+
+This function triggers an item drop if the user has played a long enough period of time.
+
+This period can be customized in two places:
+
+* At the application level within Inventory Service: Playtime Item Grants. This will automatically apply to all "playtimegenerator" items that do not specify any overrides.
+* In an individual "playtimegenerator" item definition. The settings would take precedence over any application-level settings.
+
+Only item definitions which are marked as "playtime item generators" can be spawned.
+
+Typically this function should be called at the end of a game or level or match or any point of significance in the game in which an item drop could occur. The granularity of the playtime generator settings is in minutes, so calling it more frequently than minutes is not useful and will be rate limited in the Steam client. The Steam servers will perform playtime accounting to prevent too-frequent drops. The servers will also manage adding the item to the players inventory.
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_trigger_item_drop(item_def_id, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_def_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition id, which must refer to an itemdefid of the type "playtimegenerator".|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The inventory result handle
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_grant_promo_items
+
+> **Steamworks Function**: [ISteamInventory::GrantPromoItems](https://partner.steamgames.com/doc/api/ISteamInventory#GrantPromoItems)
+
+This function grants all potential one-time promotional items to the current user.
+
+This can be safely called from the client because the items it can grant can be locked down via policies in the itemdefs. One of the primary scenarios for this call is to grant an item to users who also own a specific other game. If you want to grant specific promotional items rather than all of them see: [steam_inventory_add_promo_item](inventory#steam_inventory_add_promo_item) and [steam_inventory_add_promo_items](inventory#steam_inventory_add_promo_items).
+
+> [!NOTE]
+>
+>  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_grant_promo_items(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The inventory result handle
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_item_definition_property
+
+> **Steamworks Function**: [ISteamInventory::GetItemDefinitionProperty](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemDefinitionProperty)
+
+This function gets a string property from the specified item definition, or gets a property value for a specific item definition.
+
+Note that some properties (for example, "name") may be localised and will depend on the current Steam language settings (see [steam_apps_get_current_game_language](apps#steam_apps_get_current_game_language)). Property names are always ASCII alphanumeric and underscores.
+
+> [!NOTE]
+>
+>  Call [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) first, to ensure that items are ready to be used before calling [steam_inventory_get_item_definition_property](inventory#steam_inventory_get_item_definition_property).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_item_definition_property(item_def_id, property_name)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_def_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition to get the property for.|
+|property_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The property name to get the value for.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_item_definition_property_keys
+
+> **Steamworks Function**: [ISteamInventory::GetItemDefinitionProperty](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemDefinitionProperty)
+
+This function gets the list of string property names available on the specified item definition.
+
+Note that some properties (for example, "name") may be localised and will depend on the current Steam language settings (see [steam_apps_get_current_game_language](apps#steam_apps_get_current_game_language)). Property names are always ASCII alphanumeric and underscores.
+
+> [!NOTE]
+>
+>  Call [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) first, to ensure that items are ready to be used before calling [steam_inventory_get_item_definition_property](inventory#steam_inventory_get_item_definition_property).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_item_definition_property_keys(item_def_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_def_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition to get the properties for.|
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_get_item_price
+
+> **Steamworks Function**: [ISteamInventory::GetItemPrice](https://partner.steamgames.com/doc/api/ISteamInventory#GetItemPrice)
+
+This function, after a successful call to [steam_inventory_request_prices](inventory#steam_inventory_request_prices), gets the pricing for a specific item definition.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_get_item_price(item_def_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|item_def_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition id to retrieve the price for.|
+
+<br>
+
+**Returns:**
+
+> [SteamInventoryItemPrice](inventory#steaminventoryitemprice)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_set_callback_result_ready
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be triggered whenever an inventory result transitions from `SteamApiResult.Pending` to any other completed state, see [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status) for the complete list of states. There will always be exactly one callback per handle.
+
+See: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+See: [SteamInventoryResultReady](inventory#steaminventoryresultready)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_set_callback_result_ready(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when an inventory result is ready.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_clear_callback_result_ready
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_inventory_set_callback_result_ready](inventory#steam_inventory_set_callback_result_ready).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_clear_callback_result_ready()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_set_callback_full_update
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be triggered when [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) successfully returns a result which is newer / fresher than the last known result. (It will not trigger if the inventory hasn't changed, or if results from two overlapping calls are reversed in flight and the earlier result is already known to be stale/out-of-date.)
+
+The regular [SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t) callback will still be triggered immediately afterwards; this is an additional notification for your convenience.
+
+See: [ISteamInventory::SteamInventoryFullUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryFullUpdate_t)
+
+See: [SteamInventoryFullUpdate](inventory#steaminventoryfullupdate)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_set_callback_full_update(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when a full inventory update occurs.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_clear_callback_full_update
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_inventory_set_callback_full_update](inventory#steam_inventory_set_callback_full_update).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_clear_callback_full_update()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_set_callback_definition_update
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be triggered whenever item definitions have been updated, which could be in response to [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) or any time new item definitions are available (e.g., from the dynamic addition of new item types while players are still in-game).
+
+See: [ISteamInventory::SteamInventoryDefinitionUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryDefinitionUpdate_t)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_set_callback_definition_update(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when item definitions are updated.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_clear_callback_definition_update
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_inventory_set_callback_definition_update](inventory#steam_inventory_set_callback_definition_update).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_clear_callback_definition_update()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryItemFlags
+
+> **Steamworks Enum**: [ISteamInventory::ESteamItemFlags](partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)
+
+This enum holds bitflags that are set in a `SteamItemDetails_t` callback.
+
+These constants are referenced by the following structs:
+
+* [SteamInventoryItemDetails](inventory#steaminventoryitemdetails)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`steam_inventory_result_status_pending`|Pending|
-|`steam_inventory_result_status_ok`|Ok|
-|`steam_inventory_result_status_expired`|Expired|
-|`steam_inventory_result_status_invalid`|Invalid|
-|`steam_inventory_result_status_fail`|Fail|
-|`steam_inventory_result_status_invalid_param`|Iinvalid|
-|`steam_inventory_result_status_service_unavailable`|Unavailable|
-|`steam_inventory_result_status_limit_exceeded`|Exceeded|
+|`NoTrade`|This item is account-locked and cannot be traded or given away. This is an item status flag which is permanently attached to specific item instances.|
+|`Removed`|The item has been destroyed, traded away, expired, or otherwise invalidated. This is an action confirmation flag which is only set one time, as part of a result set.|
+|`Consumed`|The item quantity has been decreased by 1 via [steam_inventory_consume_item](inventory#steam_inventory_consume_item) API. This is an action confirmation flag which is only set one time, as part of a result set.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# InventoryItemConsumptionData
+# SteamInventoryItemDefQuantity
 
-This struct contains items consumption data. It contains the following details about an item consumption:
+> **Steamworks Struct**: N / A
+
+This struct holds an itemdef ID with a corresponding quantity.
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_exchange_items](inventory#steam_inventory_exchange_items)
+* [steam_inventory_generate_items](inventory#steam_inventory_generate_items)
+* [steam_inventory_start_purchase](inventory#steam_inventory_start_purchase)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|itemdef_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The itemdef ID.|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of this itemdef ID.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryItemInstanceQuantity
+
+> **Steamworks Struct**: N / A
+
+This struct holds an item instance ID with a corresponding quantity.
 
 This struct is referenced by the following functions:
 
@@ -2019,51 +1676,196 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|item_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A [steam_inventory_item_id](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemInstanceID_t) of an item to be consumed|
-|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How much of the said item is to be consumed|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The itemdef ID.|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The quantity of this item instance ID.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# InventoryItemCreationData
+# SteamInventoryItemWithPrice
 
-This struct contains Inventory item creation data. It contains the following details about an item creation/purchase:
+> **Steamworks Struct**: N / A
+
+This struct holds an item definition ID with its current price and its base price.
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_get_items_with_prices](inventory#steam_inventory_get_items_with_prices)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|itemdef_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition ID.|
+|current_price|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current price for the item definition ID.|
+|base_price|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The base price for the item definition ID.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryItemDetails
+
+> **Steamworks Struct**: N / A
+
+This struct holds information about a single result item.
+
+See: [ISteamInventory::SteamItemDetails_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDetails_t)
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_get_result_items](inventory#steam_inventory_get_result_items)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|item_instance_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The globally unique item instance handle.|
+|item_def_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item definition number for the item.|
+|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current quantity of the item.|
+|flags|[SteamInventoryItemFlags](inventory#steaminventoryitemflags)|A bitmasked collection of item flags for the item.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryDeserializeResult
+
+> **Steamworks Struct**: N / A
+
+This struct holds the result of a request to deserialise a result set.
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_deserialize_result](inventory#steam_inventory_deserialize_result)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The new inventory result handle.|
+|status|[SteamApiResult](api#steamapiresult)|Whether the call was successful or not.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryItemPrice
+
+> **Steamworks Struct**: N / A
+
+This struct holds information returned by [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price).
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_get_item_price](inventory#steam_inventory_get_item_price)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|current_price|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item price. Prices are rendered in the user's [local currency](https://partner.steamgames.com/doc/store/pricing/currencies).|
+|base_price|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item's base price.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryResultReady
+
+> **Steamworks Struct**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+This struct holds information received in a `SteamInventoryResultReady_t` callback.
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The inventory result which is now ready.|
+|result|[SteamApiResult](api#steamapiresult)|The new status of the handle. This is equivalent to calling [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryFullUpdate
+
+> **Steamworks Struct**: [ISteamInventory::SteamInventoryFullUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryFullUpdate_t)
+
+This struct holds information returned in a `SteamInventoryFullUpdate_t` callback, which is triggered when [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) successfully returns a result which is newer / fresher than the last known result.
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The new inventory result handle.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryStartPurchaseResult
+
+> **Steamworks Struct**: [ISteamInventory::SteamInventoryStartPurchaseResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryStartPurchaseResult_t)
+
+This struct holds the result of the start of an inventory purchase.
 
 This struct is referenced by the following functions:
 
 * [steam_inventory_start_purchase](inventory#steam_inventory_start_purchase)
-* [steam_inventory_exchange_items](inventory#steam_inventory_exchange_items)
-* [steam_inventory_generate_items](inventory#steam_inventory_generate_items)
+* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|item_def|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A [steam_inventory_item_def](https://partner.steamgames.com/doc/api/ISteamInventory#SteamItemDef_t) representing the item type|
-|quantity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of items of type to be created|
+|result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
+|order_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The auto-generated order id for the initiated purchase.|
+|transaction_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The auto-generated transaction id for the initiated purchase.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# ResultItem
+# SteamInventoryRequestPricesResult
 
-This struct is referenced by the following functions:
+> **Steamworks Struct**: [ISteamInventory::SteamInventoryRequestPricesResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryRequestPricesResult_t)
 
-* [steam_inventory_result_get_items](inventory#steam_inventory_result_get_items)
+This struct holds the result of a request of prices.
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|item_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A representing the item instance|
-|item_def|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A representing the item type|
-|quantity|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How many of the said item there is in the slot|
-|flags|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This is a bit-masked collection of [ESteamItemFlags](https://partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)|
+|result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
+|currency|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string representing the user's [local currency](https://partner.steamgames.com/doc/store/pricing/currencies) code.|
 
 <br>
+
+
+---

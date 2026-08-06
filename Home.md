@@ -6,7 +6,7 @@ This section is for those users that have been given access to the Steam API for
 
 ## Guides
 
-This section doesn't have a description, yet.
+These are the guides for the Steamworks extension:
 
 * [Setup Guide (IDE/Runtime 2022.6+)](guides)
 
@@ -14,29 +14,31 @@ This section doesn't have a description, yet.
 
 This extension provides the following management functions:
 
- * [steam_init](management#steam_init) (automatically called by the extension)
- * [steam_update](management#steam_update) :warning: REQUIRED
- * [steam_shutdown](management#steam_shutdown) :warning: REQUIRED
+ * [steam_api_init](api#steam_api_init)
+ * [steam_api_run_callbacks](api#steam_api_run_callbacks) :warning: REQUIRED
+ * [steam_api_shutdown](api#steam_api_shutdown) :warning: REQUIRED
+
 
 ## Modules
 
 There are a great number of different functions related to the Steam API. We've split them up into the following sections to make it easier to navigate:
 
-* [General](general)
-* [Overlay](overlay)
-* [Leaderboards](leaderboards)
-* [Stats and Achievements](achievements)
-* [Cloud](cloud)
-* [DLC](dlc)
+* [API](api)
+* [Friends](friends)
+* [Apps](apps)
+* [Screenshots](screenshots)
+* [User](user)
+* [Utils](utils)
 * [UGC](ugc)
-* [Lobbies and Matchmaking](lobbies)
-* [Social](social)
-* [Inventory](inventory)
-* [Networking](networking)
 * [Input](input)
+* [UserStats](userstats)
 * [Music](music)
 * [Timeline](timeline)
-* [Utilities](utilities)
+* [Inventory](inventory)
+* [Remote Storage](remote_storage)
+* [Matchmaking](matchmaking)
+* [Networking](networking)
+* [Parties](parties)
 
 <br>
 

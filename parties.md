@@ -1,0 +1,867 @@
+<a id="top"></a>
+
+# **Parties**
+
+> **Steamworks Interface**: [ISteamParties](https://partner.steamgames.com/doc/api/isteamparties)
+
+This API can be used to selectively advertise your multiplayer game session in a Steam chat room group. Tell Steam the number of player spots that are available for your party, and a join-game string, and it will show a beacon in the selected group and allow that many users to “follow” the beacon to your party. Adjust the number of open slots if other players join through alternate matchmaking methods.
+
+## Functions
+
+These are the functions of the Parties module:
+
+* [steam_parties_set_callback_reservation_notification](parties#steam_parties_set_callback_reservation_notification)
+* [steam_parties_clear_callback_reservation_notification](parties#steam_parties_clear_callback_reservation_notification)
+* [steam_parties_set_callback_available_beacon_locations_updated](parties#steam_parties_set_callback_available_beacon_locations_updated)
+* [steam_parties_clear_callback_available_beacon_locations_updated](parties#steam_parties_clear_callback_available_beacon_locations_updated)
+* [steam_parties_set_callback_active_beacons_updated](parties#steam_parties_set_callback_active_beacons_updated)
+* [steam_parties_clear_callback_active_beacons_updated](parties#steam_parties_clear_callback_active_beacons_updated)
+* [steam_parties_get_num_available_beacon_locations](parties#steam_parties_get_num_available_beacon_locations)
+* [steam_parties_get_available_beacon_locations](parties#steam_parties_get_available_beacon_locations)
+* [steam_parties_create_beacon](parties#steam_parties_create_beacon)
+* [steam_parties_on_reservation_completed](parties#steam_parties_on_reservation_completed)
+* [steam_parties_cancel_reservation](parties#steam_parties_cancel_reservation)
+* [steam_parties_change_num_open_slots](parties#steam_parties_change_num_open_slots)
+* [steam_parties_destroy_beacon](parties#steam_parties_destroy_beacon)
+* [steam_parties_get_num_active_beacons](parties#steam_parties_get_num_active_beacons)
+* [steam_parties_get_beacon_by_index](parties#steam_parties_get_beacon_by_index)
+* [steam_parties_get_beacon_details](parties#steam_parties_get_beacon_details)
+* [steam_parties_join_party](parties#steam_parties_join_party)
+* [steam_parties_get_beacon_location_data](parties#steam_parties_get_beacon_location_data)
+
+## Constants
+
+These are the constants and enums of the Parties module:
+
+* [SteamPartiesBeaconLocationType](parties#steampartiesbeaconlocationtype)
+* [SteamPartiesBeaconLocationData](parties#steampartiesbeaconlocationdata)
+
+## Structs
+
+These are the structs of the Parties module:
+
+* [SteamPartiesBeaconLocation](parties#steampartiesbeaconlocation)
+* [SteamPartiesCreateBeaconResult](parties#steampartiescreatebeaconresult)
+* [SteamPartiesJoinPartyResult](parties#steampartiesjoinpartyresult)
+* [SteamPartiesChangeNumOpenSlotsResult](parties#steampartieschangenumopenslotsresult)
+* [SteamPartiesReservationNotification](parties#steampartiesreservationnotification)
+* [SteamPartiesBeaconDetails](parties#steampartiesbeacondetails)
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_set_callback_reservation_notification
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be called by Steam when a user "follows" a previously created beacon. This lets you know that you should be prepared for the user to join your game.
+
+See: [ISteamParties::ReservationNotificationCallback_t](https://partner.steamgames.com/doc/api/isteamparties#ReservationNotificationCallback_t)
+
+See: [SteamPartiesReservationNotification](parties#steampartiesreservationnotification)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_set_callback_reservation_notification(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when a reservation notification event occurs.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_clear_callback_reservation_notification
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_parties_set_callback_reservation_notification](parties#steam_parties_set_callback_reservation_notification).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_clear_callback_reservation_notification()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_set_callback_available_beacon_locations_updated
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be called when the list of available locations for posting a beacon has been updated.
+
+See: [ISteamParties::AvailableBeaconLocationsUpdated_t](https://partner.steamgames.com/doc/api/isteamparties#AvailableBeaconLocationsUpdated_t)
+
+This callback has no members.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_set_callback_available_beacon_locations_updated(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when the available beacon locations are updated.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_clear_callback_available_beacon_locations_updated
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_parties_set_callback_available_beacon_locations_updated](parties#steam_parties_set_callback_available_beacon_locations_updated).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_clear_callback_available_beacon_locations_updated()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_set_callback_active_beacons_updated
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be called when the list of active beacons visible to the current user has changed.
+
+See: [ISteamParties::ActiveBeaconsUpdated_t](https://partner.steamgames.com/doc/api/isteamparties#ActiveBeaconsUpdated_t)
+
+This callback has no members.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_set_callback_active_beacons_updated(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when the active beacons are updated.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_clear_callback_active_beacons_updated
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_parties_set_callback_active_beacons_updated](parties#steam_parties_set_callback_active_beacons_updated).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_clear_callback_active_beacons_updated()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_get_num_available_beacon_locations
+
+> **Steamworks Function**: [ISteamParties::GetNumAvailableBeaconLocations](https://partner.steamgames.com/doc/api/ISteamParties#GetNumAvailableBeaconLocations)
+
+This function gets the number of locations in which you are able to post a party beacon.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_get_num_available_beacon_locations()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_get_available_beacon_locations
+
+> **Steamworks Function**: [ISteamParties::GetAvailableBeaconLocations](https://partner.steamgames.com/doc/api/ISteamParties#GetAvailableBeaconLocations)
+
+This function gets the list of locations in which you can post a party beacon.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_get_available_beacon_locations()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamPartiesBeaconLocation](parties#steampartiesbeaconlocation)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_create_beacon
+
+> **Steamworks Function**: [ISteamParties::CreateBeacon](https://partner.steamgames.com/doc/api/ISteamParties#CreateBeacon)
+
+This function creates a beacon. You can only create one beacon at a time. Steam will display the beacon in the specified location, and let up to `open_slots` users "follow" the beacon to your party.
+
+If users join your party through other matchmaking, adjust the number of remaining open slots using [steam_parties_change_num_open_slots](parties#steam_parties_change_num_open_slots).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_create_beacon(open_slots, beacon_location_type, beacon_location_id, connect_string, metadata, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|open_slots|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of reservation slots to create for the beacon, normally the party size minus one.|
+|beacon_location_type|[SteamPartiesBeaconLocationType](parties#steampartiesbeaconlocationtype)|The type of the beacon location, taken from one of the locations returned by [steam_parties_get_available_beacon_locations](parties#steam_parties_get_available_beacon_locations).|
+|beacon_location_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The location ID of the beacon location, taken from one of the locations returned by [steam_parties_get_available_beacon_locations](parties#steam_parties_get_available_beacon_locations).|
+|connect_string|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The connect string that will be given to the game on launch for a user that follows the beacon.|
+|metadata|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Additional game metadata that can be set on the beacon, and is exposed via [steam_parties_get_beacon_details](parties#steam_parties_get_beacon_details).|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamParties::CreateBeaconCallback_t](https://partner.steamgames.com/doc/api/ISteamParties#CreateBeaconCallback_t)
+
+This callback is returned as the response to a call to create a beacon. A successful result means your beacon has been posted in the desired location and you can begin receiving reservation notifications as users follow it.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamPartiesCreateBeaconResult](parties#steampartiescreatebeaconresult)|The result of the operation.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_on_reservation_completed
+
+> **Steamworks Function**: [ISteamParties::OnReservationCompleted](https://partner.steamgames.com/doc/api/ISteamParties#OnReservationCompleted)
+
+This function notifies Steam that a reserved user has successfully joined your party, once a user who followed your beacon has joined.
+
+See: [SteamPartiesReservationNotification](parties#steampartiesreservationnotification)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_on_reservation_completed(beacon_id, user_steam_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID for the beacon created by your process.|
+|user_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user joining your party.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_cancel_reservation
+
+> **Steamworks Function**: [ISteamParties::CancelReservation](https://partner.steamgames.com/doc/api/ISteamParties#CancelReservation)
+
+This function cancels a reservation, notifying Steam that a reserved user did not join your party and is not still waiting to do so.
+
+See: [SteamPartiesReservationNotification](parties#steampartiesreservationnotification)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_cancel_reservation(beacon_id, user_steam_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID for the beacon created by your process.|
+|user_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user whose reservation is being cancelled.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_change_num_open_slots
+
+> **Steamworks Function**: [ISteamParties::ChangeNumOpenSlots](https://partner.steamgames.com/doc/api/ISteamParties#ChangeNumOpenSlots)
+
+This function reduces the number of open slots that Steam is managing through the party beacon when a user joins your party through other matchmaking.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_change_num_open_slots(beacon_id, open_slots, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID for the beacon created by your process.|
+|open_slots|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The new number of open slots in your party. This value represents the total number of *new* users that you would like Steam to send to your party.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamParties::ChangeNumOpenSlotsCallback_t](https://partner.steamgames.com/doc/api/ISteamParties#ChangeNumOpenSlotsCallback_t)
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamPartiesChangeNumOpenSlotsResult](parties#steampartieschangenumopenslotsresult)|The result of the operation.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_destroy_beacon
+
+> **Steamworks Function**: [ISteamParties::DestroyBeacon](https://partner.steamgames.com/doc/api/ISteamParties#DestroyBeacon)
+
+This function destroys the Steam party beacon. This will immediately cause Steam to stop showing the beacon in the target location. Note that any users currently in-flight may still arrive at your party expecting to join.
+
+Your game should call this method when either the party has been filled and the game is beginning, or the user has decided to abandon creating a party. The beacon will be destroyed automatically when your game exits, but the preferred behavior is for the game to call [steam_parties_destroy_beacon](parties#steam_parties_destroy_beacon) at the right time.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_destroy_beacon(beacon_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID to be destroyed.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_get_num_active_beacons
+
+> **Steamworks Function**: [ISteamParties::GetNumActiveBeacons](https://partner.steamgames.com/doc/api/ISteamParties#GetNumActiveBeacons)
+
+This function gets the number of active party beacons created by other users for your game, that are visible to the current user.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_get_num_active_beacons()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_get_beacon_by_index
+
+> **Steamworks Function**: [ISteamParties::GetBeaconByIndex](https://partner.steamgames.com/doc/api/ISteamParties#GetBeaconByIndex)
+
+This function is used with [steam_parties_get_num_active_beacons](parties#steam_parties_get_num_active_beacons) to iterate the active beacons visible to the current user.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_get_beacon_by_index(index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the beacon.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+Party beacon ID
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_get_beacon_details
+
+> **Steamworks Function**: [ISteamParties::GetBeaconDetails](https://partner.steamgames.com/doc/api/ISteamParties#GetBeaconDetails)
+
+This function gets details about the specified beacon.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_get_beacon_details(beacon_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID to query.|
+
+<br>
+
+**Returns:**
+
+> [SteamPartiesBeaconDetails](parties#steampartiesbeacondetails)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_join_party
+
+> **Steamworks Function**: [ISteamParties::JoinParty](https://partner.steamgames.com/doc/api/ISteamParties#JoinParty)
+
+This function is called when the user indicates they wish to join the party advertised by a given beacon. On success, Steam will reserve a slot for this user in the party and return the necessary "join game" string to use to complete the connection.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_join_party(beacon_id, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID for the party you wish to join.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamParties::JoinPartyCallback_t](https://partner.steamgames.com/doc/api/ISteamParties#JoinPartyCallback_t)
+
+This callback serves as the response to a call to join a party. When it succeeds, you have secured a slot in the beacon owner's party and should use the connect string to link up with their game and finish joining.
+
+|Key|Type|Description|
+|----|----|----|
+|The|[SteamPartiesJoinPartyResult](parties#steampartiesjoinpartyresult)|result of the operation.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_parties_get_beacon_location_data
+
+> **Steamworks Function**: [ISteamParties::GetBeaconLocationData](https://partner.steamgames.com/doc/api/ISteamParties#GetBeaconLocationData)
+
+This function queries general metadata for the given beacon location. For instance the Name, or the URL for an icon if the location type supports icons (for example, the icon for a Steam Chat Room Group).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_parties_get_beacon_location_data(beacon_location_type, beacon_location_id, data_kind)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|beacon_location_type|[SteamPartiesBeaconLocationType](parties#steampartiesbeaconlocationtype)|The type of the beacon location to query.|
+|beacon_location_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The location ID of the beacon location to query.|
+|data_kind|[SteamPartiesBeaconLocationData](parties#steampartiesbeaconlocationdata)|The type of location data you wish to get.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesBeaconLocationType
+
+> **Steamworks Enum**: [ISteamParties::ESteamPartyBeaconLocationType](https://partner.steamgames.com/doc/api/ISteamParties#ESteamPartyBeaconLocationType)
+
+This enum holds the types of locations where beacons can be posted.
+
+These constants are referenced by the following functions:
+
+* [steam_parties_create_beacon](parties#steam_parties_create_beacon)
+* [steam_parties_get_beacon_location_data](parties#steam_parties_get_beacon_location_data)
+
+These constants are referenced by the following structs:
+
+* [SteamPartiesBeaconLocation](parties#steampartiesbeaconlocation)
+* [SteamPartiesBeaconDetails](parties#steampartiesbeacondetails)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid location type.|
+|`ChatGroup`|A Steam Chat Room Group.|
+|`Max`|Value is always one greater than the largest valid location type value.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesBeaconLocationData
+
+> **Steamworks Enum**: [ISteamParties::ESteamPartyBeaconLocationData](partner.steamgames.com/doc/api/ISteamParties#ESteamPartyBeaconLocationData)
+
+This enum holds the types of extended metadata for beacon locations.
+
+These constants are referenced by the following functions:
+
+* [steam_parties_get_beacon_location_data](parties#steam_parties_get_beacon_location_data)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|Invalid location data type.|
+|`Name`|The name, if any, of the location.|
+|`IconURLSmall`|If the location has an associated icon, this is the URL for the small format icon image.|
+|`IconURLMedium`|If the location has an associated icon, this is the URL for the medium format icon image.|
+|`IconURLLarge`|If the location has an associated icon, this is the URL for the small large icon image.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesBeaconLocation
+
+> **Steamworks Struct**: N / A
+
+This struct holds information about a beacon location.
+
+This struct is referenced by the following functions:
+
+* [steam_parties_get_available_beacon_locations](parties#steam_parties_get_available_beacon_locations)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|location_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The location ID.|
+|location_type|[SteamPartiesBeaconLocationType](parties#steampartiesbeaconlocationtype)|The location type.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesCreateBeaconResult
+
+> **Steamworks Struct**: [ISteamParties#CreateBeaconCallback_t](https://partner.steamgames.com/doc/api/isteamparties#CreateBeaconCallback_t)
+
+This struct holds information about the result of creating a beacon.
+
+This struct is referenced by the following functions:
+
+* [steam_parties_create_beacon](parties#steam_parties_create_beacon)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|The result of the attempt to create a beacon.|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Beacon ID of the newly created beacon.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesJoinPartyResult
+
+> **Steamworks Struct**: [ISteamParties::JoinPartyCallback_t](partner.steamgames.com/doc/api/ISteamParties#JoinPartyCallback_t)
+
+This struct holds the data used as a call response for [steam_parties_join_party](parties#steam_parties_join_party). On success, you will have reserved a slot in the beacon-owner's party, and should use `connect_string` to connect to their game and complete the process.
+
+This struct is referenced by the following functions:
+
+* [steam_parties_join_party](parties#steam_parties_join_party)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|The result of the attempt to join the party.|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The beacon ID used in the attempt.|
+|beacon_owner_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Creator of the beacon used in the attempt.|
+|connect_string|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|If successful, a "join game" string for your game to use to complete the process of joining the desired party.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesChangeNumOpenSlotsResult
+
+> **Steamworks Struct**: [ISteamParties::ChangeNumOpenSlotsCallback_t](https://partner.steamgames.com/doc/api/ISteamParties#ChangeNumOpenSlotsCallback_t)
+
+This struct holds the call result for [steam_parties_change_num_open_slots](parties#steam_parties_change_num_open_slots).
+
+This struct is referenced by the following functions:
+
+* [steam_parties_change_num_open_slots](parties#steam_parties_change_num_open_slots)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|The result of the attempt to change the number of open slots.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesReservationNotification
+
+> **Steamworks Struct**: [ISteamParties::ReservationNotificationCallback_t](https://partner.steamgames.com/doc/api/ISteamParties#ReservationNotificationCallback_t)
+
+This struct holds the information passed to a reservation notification callback. When you receive this callback, be sure to call [steam_parties_on_reservation_completed](parties#steam_parties_on_reservation_completed) to let Steam know.
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|beacon_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Beacon ID of your beacon.|
+|joiner_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|SteamID of the user following your beacon.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamPartiesBeaconDetails
+
+> **Steamworks Struct**: N / A
+
+This struct holds the details of a beacon, as requested using [steam_parties_get_beacon_details](parties#steam_parties_get_beacon_details).
+
+This struct is referenced by the following functions:
+
+* [steam_parties_get_beacon_details](parties#steam_parties_get_beacon_details)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|beacon_owner_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Creator of the beacon.|
+|location_type|[SteamPartiesBeaconLocationType](parties#steampartiesbeaconlocationtype)|The location type.|
+|location_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Opaque identifier of this location.|
+|metadata|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Any additional metadata the game has set on this beacon (e.g. game mode). Will hold an empty string `""` if not successful.|
+
+<br>
+
+
+---
