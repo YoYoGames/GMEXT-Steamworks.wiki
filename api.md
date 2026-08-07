@@ -631,6 +631,7 @@ These constants are referenced by the following structs:
 
 |Member|Description|
 |----|----|
+|`None`|No result.|
 |`Ok`|Success.|
 |`Fail`|Generic failure.|
 |`NoConnection`|Your Steam client doesn't have a connection to the back-end.|

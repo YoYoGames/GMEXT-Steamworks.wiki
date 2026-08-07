@@ -391,7 +391,7 @@ This function gets a local path to a PNG file for the on-screen glyph for a part
 |----|----|----|
 |origin|[SteamInputActionOrigin](input#steaminputactionorigin)|The action origin you want to get the glyph image for.|
 |size|[SteamInputGlyphSize](input#steaminputglyphsize)|The size of the PNG glyph to retrieve, from the [SteamInputGlyphSize](input#steaminputglyphsize) enum.|
-|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bit-masked combination of glyph style flags ([SteamInputGlyphStyle](input#steaminputglyphstyle)) that control the visual appearance of the returned glyph.|
+|flags|[SteamInputGlyphStyle](input#steaminputglyphstyle)|A bit-masked combination of glyph style flags ([SteamInputGlyphStyle](input#steaminputglyphstyle)) that control the visual appearance of the returned glyph.|
 
 <br>
 
@@ -423,7 +423,7 @@ This function gets a local path to an SVG file for the on-screen glyph for a par
 |Argument|Type|Description|
 |----|----|----|
 |origin|[SteamInputActionOrigin](input#steaminputactionorigin)|The action origin you want to get the glyph image for.|
-|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bit-masked combination of glyph style flags ([SteamInputGlyphStyle](input#steaminputglyphstyle)) that control the visual appearance of the returned glyph.|
+|flags|[SteamInputGlyphStyle](input#steaminputglyphstyle)|A bit-masked combination of glyph style flags ([SteamInputGlyphStyle](input#steaminputglyphstyle)) that control the visual appearance of the returned glyph.|
 
 <br>
 
@@ -857,7 +857,7 @@ This function sets the controller LED color on supported controllers.
 |color_r|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The red component of the color to set (0-255).|
 |color_g|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The green component of the color to set (0-255).|
 |color_b|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The blue component of the color to set (0-255).|
-|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Bit-masked flags combined from values defined in the [SteamInputControllerLEDFlag](input#steaminputcontrollerledflag) enum.|
+|flags|[SteamInputControllerLEDFlag](input#steaminputcontrollerledflag)|Bit-masked flags combined from values defined in the [SteamInputControllerLEDFlag](input#steaminputcontrollerledflag) enum.|
 
 <br>
 
@@ -1339,6 +1339,10 @@ These constants are referenced by the following structs:
 
 This enum controls the color of a Steam Controller Device's LED (if the device indeed has one).
 
+These constants are referenced by the following functions:
+
+* [steam_input_set_led_color](input#steam_input_set_led_color)
+
 <br>
 
 |Member|Description|
@@ -1384,6 +1388,11 @@ These constants are referenced by the following functions:
 > **Steamworks Enum**: [ESteamInputGlyphStyle]()
 
 This enum holds the different glyph styles that you can use.
+
+These constants are referenced by the following functions:
+
+* [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin)
+* [steam_input_get_glyph_svg_for_action_origin](input#steam_input_get_glyph_svg_for_action_origin)
 
 <br>
 

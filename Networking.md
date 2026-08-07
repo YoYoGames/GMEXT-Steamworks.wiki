@@ -63,6 +63,7 @@ These are the constants and enums of the Networking module:
 * [SteamNetworkingConnectionState](networking#steamnetworkingconnectionstate)
 * [SteamNetworkingSendFlags](networking#steamnetworkingsendflags)
 * [SteamNetworkingConfigValue](networking#steamnetworkingconfigvalue)
+* [SteamNetworkingConnectionInfoFlags](networking#steamnetworkingconnectioninfoflags)
 
 ## Structs
 
@@ -230,7 +231,7 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |steam_id_remote|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identity of the host to send the message to; if a session does not already exist with that user, one is implicitly created.|
 |data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer holding the message data to send.|
-|send_flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bitmask of [SteamNetworkingSendFlags](networking#steamnetworkingsendflags) options that determine the delivery guarantees for the message.|
+|send_flags|[SteamNetworkingSendFlags](networking#steamnetworkingsendflags)|A bitmask of [SteamNetworkingSendFlags](networking#steamnetworkingsendflags) options that determine the delivery guarantees for the message.|
 |remote_channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A routing channel number you can use to help route the message to different systems on the remote host.|
 |buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes. Defaults to 0.|
 |buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write. Defaults to the buffer size minus the offset.|
@@ -1414,7 +1415,12 @@ This enum holds values that are used in bitmask parameters to functions such as 
 
 These constants are referenced by the following functions:
 
+* [steam_networking_messages_send_message_to_user](networking#steam_networking_messages_send_message_to_user)
 * [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection)
+
+These constants are referenced by the following structs:
+
+* [SteamNetworkingMessage](networking#steamnetworkingmessage)
 
 <br>
 
@@ -1463,6 +1469,34 @@ This enumeration holds named identifiers for various config values.
 |`MTUSize`|Maximum Transmission Unit size.|
 |`LogLevelAcknowledged`|Log level for RTT acknowledged.|
 |`LogLevelAlerts`|Log level for alerts.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamNetworkingConnectionInfoFlags
+
+> **Steamworks Flags**: [k_nSteamNetworkConnectionInfoFlags_*](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionInfo_t)
+
+This enum holds the misc flags found on [SteamNetworkingSocketsConnectionInfo](networking#steamnetworkingsocketsconnectioninfo)'s `flags` member.
+
+These constants are referenced by the following structs:
+
+* [SteamNetworkingSocketsConnectionInfo](networking#steamnetworkingsocketsconnectioninfo)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Unauthenticated`|We don't have a certificate for the remote host.|
+|`Unencrypted`|Information is being sent out over a wire unencrypted (by this library).|
+|`LoopbackBuffers`|Internal loopback buffers. Won't be true for localhost. (You can check the address to determine that.) This implies `Fast`.|
+|`Fast`|The connection is "fast" and "reliable". Either internal/localhost (check the address to find out), or the peer is on the same LAN. (Probably. It's based on the address and the ping time, this is actually hard to determine unambiguously).|
+|`Relayed`|The connection is relayed somehow (SDR or TURN).|
+|`DualWifi`|We're taking advantage of dual-wifi multi-path.|
 
 <br>
 
@@ -1540,7 +1574,7 @@ This struct is referenced by the following functions:
 |steam_id_remote|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The SteamID of the user who sent this message.|
 |conn|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|For messages received on connections: what connection did this come from? For outgoing messages: what connection to send it to?|
 |channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel number the message was received on.|
-|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bitmask of [SteamNetworkingSendFlags](networking#steamnetworkingsendflags). For received messages, only the `SteamNetworkingSendFlags.Reliable` bit is valid. For outbound messages, all bits are relevant.|
+|flags|[SteamNetworkingSendFlags](networking#steamnetworkingsendflags)|A bitmask of [SteamNetworkingSendFlags](networking#steamnetworkingsendflags). For received messages, only the `SteamNetworkingSendFlags.Reliable` bit is valid. For outbound messages, all bits are relevant.|
 |usec_time_received|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Local timestamp when the message was received.|
 |message_number|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The message number assigned by the sender. This is not used for outbound messages.|
 |conn_user_data|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Arbitrary user data that you can use when sending messages using [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection).|
@@ -1574,7 +1608,7 @@ This struct is referenced by the following structs:
 |end_reason|[SteamNetworkingConnectionEnd](networking#steamnetworkingconnectionend)|Basic cause of the connection termination or problem.|
 |end_debug|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Human-readable, but non-localized explanation for connection termination or problem.  This is intended for debugging / diagnostic purposes only, not to display to users.  It might have some details specific to the issue.|
 |connection_description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Debug description. This includes the connection handle, connection type (and peer information), and the app name. This string is used in various internal logging messages.|
-|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bitmask of [SteamNetworkingSendFlags](networking#steamnetworkingsendflags).|
+|flags|[SteamNetworkingConnectionInfoFlags](networking#steamnetworkingconnectioninfoflags)|A bitmask of [SteamNetworkingConnectionInfoFlags](networking#steamnetworkingconnectioninfoflags).|
 |state|[SteamNetworkingConnectionState](networking#steamnetworkingconnectionstate)|High level state of the connection.|
 |steam_id_remote|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID associated with the remote identity.|
 |addr_remote|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Remote address. Might be all 0's if we don't know it, or if this is N/A. (E.g. Basically everything except direct UDP connection.)|

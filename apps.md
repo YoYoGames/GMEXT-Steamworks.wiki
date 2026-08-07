@@ -1101,6 +1101,10 @@ This function clears the callback function previously set using [steam_apps_set_
 
 This enum holds the possible flags describing current branch state.
 
+These constants are referenced by the following structs:
+
+* [SteamAppsBetaInfo](apps#steamappsbetainfo)
+
 <br>
 
 |Member|Description|
@@ -1233,7 +1237,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Set of flags ([SteamAppsBetaBranchFlags](apps#steamappsbetabranchflags)) describing current branch state.|
+|flags|[SteamAppsBetaBranchFlags](apps#steamappsbetabranchflags)|Set of flags describing current branch state.|
 |build_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Content BuildID set live on this branch.|
 |beta_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Beta branch name.|
 |description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Beta branch description.|
