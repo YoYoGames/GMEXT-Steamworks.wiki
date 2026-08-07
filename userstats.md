@@ -2270,6 +2270,7 @@ This struct is referenced by the following functions:
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
 |percent|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The percentage of people that have unlocked this achievement from 0 to 100.|
 |achieved|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the current user has unlocked this achievement.|
+|iterator|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Pass this to [steam_userstats_next_most_achieved_achievement_info](userstats#steam_userstats_next_most_achieved_achievement_info) to continue enumerating. `-1` means there are no more achievements to enumerate.|
 
 <br>
 
@@ -2296,6 +2297,7 @@ This struct is referenced by the following functions:
 |global_rank|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The global rank of this entry ranging from [1..N], where N is the number of users with an entry in the leaderboard.|
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score as set in the leaderboard.|
 |details|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An array of int32 values holding details about the entry.|
+|ugc_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle for the UGC attached to this entry, or 0 if none is attached. See [steam_userstats_attach_leaderboard_ugc](userstats#steam_userstats_attach_leaderboard_ugc).|
 
 <br>
 
@@ -2592,6 +2594,7 @@ This struct is referenced by the following functions:
 |achievement_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the achievement.|
 |cur_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Current progress towards the achievement.|
 |max_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total amount of progress required to unlock.|
+|group_achievement|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this is a "group" achievement.|
 
 <br>
 

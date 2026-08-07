@@ -541,13 +541,14 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> steam_user_get_auth_session_ticket(out_ticket, remote_identity=undefined)
+> steam_user_get_auth_session_ticket(out_ticket, identity_type=undefined, identity_value=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
 |out_ticket|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where the new auth ticket will be copied into if the call was successful. Typically a buffer size of 1024 will be sufficient. However, in certain cases (e.g., when an application has a large amount of available DLC), a larger buffer size may be required.|
-|remote_identity|[SteamNetworkingIdentity](networking#steamnetworkingidentity)|The identity of the remote system that will authenticate the ticket. If it is peer-to-peer then the user steam ID. If it is a game server, then the game server steam ID may be used if it was obtained from a trusted 3rd party, otherwise use the IP address. If it is a service, a string identifier of that service if one is provided.|
+|identity_type|[SteamNetworkingIdentityType](networking#steamnetworkingidentitytype)|The type of the remote system's identity that will authenticate the ticket. Omit for no identity. If it is peer-to-peer then the user steam ID (`SteamId`). If it is a game server, then the game server steam ID may be used if it was obtained from a trusted 3rd party (`SteamId`), otherwise use the IP address (`IpAddress`). If it is a service, a string identifier of that service if one is provided (`GenericString`).|
+|identity_value|[Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The identity's payload - shape depends on `identity_type`: `SteamId` is a Real (the steam ID); `IpAddress` is a `{ip: String, port: Real}` struct; `GenericString` is a String; `GenericBytes` is an Array of Real (0-255 each, up to 32 elements). Omit/undefined when `identity_type` is omitted.|
 
 <br>
 
@@ -2362,6 +2363,7 @@ This struct is referenced by the following functions:
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The 'API Name' of the achievement.|
 |percent|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The percentage of people that have unlocked this achievement from 0 to 100.|
 |achieved|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the current user has unlocked this achievement.|
+|iterator|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Pass this to [steam_userstats_next_most_achieved_achievement_info](userstats#steam_userstats_next_most_achieved_achievement_info) to continue enumerating. `-1` means there are no more achievements to enumerate.|
 
 <br>
 
@@ -2388,6 +2390,7 @@ This struct is referenced by the following functions:
 |global_rank|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The global rank of this entry ranging from [1..N], where N is the number of users with an entry in the leaderboard.|
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score as set in the leaderboard.|
 |details|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An array of int32 values holding details about the entry.|
+|ugc_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle for the UGC attached to this entry, or 0 if none is attached. See [steam_userstats_attach_leaderboard_ugc](userstats#steam_userstats_attach_leaderboard_ugc).|
 
 <br>
 
@@ -2684,6 +2687,7 @@ This struct is referenced by the following functions:
 |achievement_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the achievement.|
 |cur_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Current progress towards the achievement.|
 |max_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total amount of progress required to unlock.|
+|group_achievement|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this is a "group" achievement.|
 
 <br>
 

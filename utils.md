@@ -52,6 +52,7 @@ These are the functions of the Utils module:
 * [steam_utils_show_gamepad_text_input](utils#steam_utils_show_gamepad_text_input)
 * [steam_utils_show_floating_gamepad_text_input](utils#steam_utils_show_floating_gamepad_text_input)
 * [steam_utils_dismiss_floating_gamepad_text_input](utils#steam_utils_dismiss_floating_gamepad_text_input)
+* [steam_utils_dismiss_gamepad_text_input](utils#steam_utils_dismiss_gamepad_text_input)
 * [steam_utils_start_vr_dashboard](utils#steam_utils_start_vr_dashboard)
 * [steam_utils_set_game_launcher_mode](utils#steam_utils_set_game_launcher_mode)
 * [steam_utils_set_callback_gamepad_text_input_dismissed](utils#steam_utils_set_callback_gamepad_text_input_dismissed)
@@ -1378,7 +1379,38 @@ This function dismisses the floating keyboard.
 
 **Returns:**
 
-> N/A
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+Whether a floating keyboard was actually open to dismiss.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_utils_dismiss_gamepad_text_input
+
+> **Steamworks Function**: [ISteamUtils::DismissGamepadTextInput]()
+
+This function dismisses the full-screen modal keyboard, as opposed to the floating keyboard dismissed by [steam_utils_dismiss_floating_gamepad_text_input](utils#steam_utils_dismiss_floating_gamepad_text_input).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_utils_dismiss_gamepad_text_input()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+Whether a keyboard was actually open to dismiss.
 
 <br>
 
@@ -1513,11 +1545,9 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 This function sets the function to be called when the floating keyboard invoked from [steam_utils_show_floating_gamepad_text_input](utils#steam_utils_show_floating_gamepad_text_input) has been closed.
 
-> [!NOTE]
->
->  `FloatingGamepadTextInputDismissed_t` carries no fields on the SDK side, so submission is inferred from whether any text was entered.
+See: [ISteamUtils::FloatingGamepadTextInputDismissed_t](https://partner.steamgames.com/doc/api/ISteamUtils#FloatingGamepadTextInputDismissed_t)
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+This callback has no fields. Unlike [steam_utils_show_gamepad_text_input](utils#steam_utils_show_gamepad_text_input)'s full-screen dialog, the floating keyboard sends OS keyboard keys directly to whatever text field the game itself has focused - Steam never sees the typed text, so there is no way to query it or know whether it was submitted or canceled. This is purely a "the floating keyboard just closed" notification.
 
 <br>
 
@@ -1536,20 +1566,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > N/A
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamUtils::FloatingGamepadTextInputDismissed_t](https://partner.steamgames.com/doc/api/ISteamUtils#FloatingGamepadTextInputDismissed_t)
-
-Called when the floating gamepad text input is dismissed.
-
-|Key|Type|Description|
-|----|----|----|
-|submitted|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` if the user entered and accepted text, `false` if the input was canceled.|
 
 <br>
 

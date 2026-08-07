@@ -30,6 +30,7 @@ These are the functions of the Inventory module:
 * [steam_inventory_get_result_items](inventory#steam_inventory_get_result_items)
 * [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status)
 * [steam_inventory_get_result_timestamp](inventory#steam_inventory_get_result_timestamp)
+* [steam_inventory_request_eligible_promo_item_definition_ids](inventory#steam_inventory_request_eligible_promo_item_definition_ids)
 * [steam_inventory_get_eligible_promo_item_definition_ids](inventory#steam_inventory_get_eligible_promo_item_definition_ids)
 * [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions)
 * [steam_inventory_get_item_definition_ids](inventory#steam_inventory_get_item_definition_ids)
@@ -80,6 +81,7 @@ These are the structs of the Inventory module:
 * [SteamInventoryResultReady](inventory#steaminventoryresultready)
 * [SteamInventoryFullUpdate](inventory#steaminventoryfullupdate)
 * [SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)
+* [SteamInventoryEligiblePromoItemDefIdsResult](inventory#steaminventoryeligiblepromoitemdefidsresult)
 * [SteamInventoryRequestPricesResult](inventory#steaminventoryrequestpricesresult)
 
 <br>
@@ -524,6 +526,57 @@ You can compare this value against [steam_utils_get_server_real_time](utils#stea
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_inventory_request_eligible_promo_item_definition_ids
+
+> **Steamworks Function**: [ISteamInventory::RequestEligiblePromoItemDefinitionsIDs](https://partner.steamgames.com/doc/api/ISteamInventory#RequestEligiblePromoItemDefinitionsIDs)
+
+This function requests the list of "eligible" promo items that can be manually granted to the local user. These are promo items of type "manual" that won't be granted automatically.
+
+> [!NOTE]
+>
+>  You must call this and wait for its callback before calling [steam_inventory_get_eligible_promo_item_definition_ids](inventory#steam_inventory_get_eligible_promo_item_definition_ids) - there is no offset/cursor parameter, this just primes Steam's client-side cache for the local user.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_inventory_request_eligible_promo_item_definition_ids(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryEligiblePromoItemDefIDs_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryEligiblePromoItemDefIDs_t)
+
+Returned after [steam_inventory_request_eligible_promo_item_definition_ids](inventory#steam_inventory_request_eligible_promo_item_definition_ids) is called.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryEligiblePromoItemDefIdsResult](inventory#steaminventoryeligiblepromoitemdefidsresult)|The result of the operation.|
 
 <br>
 
@@ -1844,6 +1897,31 @@ This struct is referenced by the following functions:
 |result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
 |order_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The auto-generated order id for the initiated purchase.|
 |transaction_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The auto-generated transaction id for the initiated purchase.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInventoryEligiblePromoItemDefIdsResult
+
+> **Steamworks Struct**: [ISteamInventory::SteamInventoryEligiblePromoItemDefIDs_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryEligiblePromoItemDefIDs_t)
+
+This struct holds the result of [steam_inventory_request_eligible_promo_item_definition_ids](inventory#steam_inventory_request_eligible_promo_item_definition_ids).
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_request_eligible_promo_item_definition_ids](inventory#steam_inventory_request_eligible_promo_item_definition_ids)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
+|num_eligible_promo_item_defs|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of eligible promo item definition ids available - pass this (or less) as `max_item_defs` to [steam_inventory_get_eligible_promo_item_definition_ids](inventory#steam_inventory_get_eligible_promo_item_definition_ids).|
+|cached_data|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the data was retrieved from the cache and not the server.|
 
 <br>
 

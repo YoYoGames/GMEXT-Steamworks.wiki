@@ -617,6 +617,7 @@ These constants are referenced by the following structs:
 * [SteamInventoryDeserializeResult](inventory#steaminventorydeserializeresult)
 * [SteamInventoryResultReady](inventory#steaminventoryresultready)
 * [SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)
+* [SteamInventoryEligiblePromoItemDefIdsResult](inventory#steaminventoryeligiblepromoitemdefidsresult)
 * [SteamInventoryRequestPricesResult](inventory#steaminventoryrequestpricesresult)
 * [SteamRemoteStorageFileShareResult](remote_storage#steamremotestoragefileshareresult)
 * [SteamRemoteStorageFileWriteAsyncResult](remote_storage#steamremotestoragefilewriteasyncresult)

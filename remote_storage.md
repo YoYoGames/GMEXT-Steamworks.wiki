@@ -1302,7 +1302,9 @@ These constants are referenced by the following functions:
 |`OSX`|This file will download on macOS.|
 |`PS3`|This file will download on the Playstation 3.|
 |`Linux`|This file will download on SteamOS/Linux.|
-|`Reserved2`|Reserved.|
+|`Switch`|This file will download on Nintendo Switch.|
+|`Android`|This file will download on Android.|
+|`IOS`|This file will download on iOS.|
 |`All`|This file will download on every platform. This is the default.|
 
 <br>

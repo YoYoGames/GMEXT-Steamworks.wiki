@@ -61,6 +61,8 @@ These are the functions of the UGC module:
 * [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request)
 * [steam_ugc_set_callback_item_installed](ugc#steam_ugc_set_callback_item_installed)
 * [steam_ugc_clear_callback_item_installed](ugc#steam_ugc_clear_callback_item_installed)
+* [steam_ugc_set_callback_download_item_result](ugc#steam_ugc_set_callback_download_item_result)
+* [steam_ugc_clear_callback_download_item_result](ugc#steam_ugc_clear_callback_download_item_result)
 * [steam_ugc_set_allow_cached_response](ugc#steam_ugc_set_allow_cached_response)
 * [steam_ugc_set_cloud_file_name_filter](ugc#steam_ugc_set_cloud_file_name_filter)
 * [steam_ugc_set_item_content](ugc#steam_ugc_set_item_content)
@@ -2172,6 +2174,68 @@ This function clears the callback function previously set using [steam_ugc_set_c
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_ugc_set_callback_download_item_result
+
+> **Steamworks Function**: N / A
+
+This function sets the function to be called when a workshop item download initiated by [steam_ugc_download_item](ugc#steam_ugc_download_item) has finished (successfully or not).
+
+See: [ISteamUGC::DownloadItemResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#DownloadItemResult_t)
+
+See: [SteamUgcDownloadItemResult](ugc#steamugcdownloaditemresult)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_set_callback_download_item_result(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when a workshop item download completes.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_ugc_clear_callback_download_item_result
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_ugc_set_callback_download_item_result](ugc#steam_ugc_set_callback_download_item_result).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_ugc_clear_callback_download_item_result()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_ugc_set_allow_cached_response
 
 > **Steamworks Function**: [ISteamUGC::SetAllowCachedResponse](https://partner.steamgames.com/doc/api/ISteamUGC#SetAllowCachedResponse)
@@ -3906,6 +3970,7 @@ These constants are referenced by the following structs:
 |`Sketchfab`|Sketchfab model ID.|
 |`EnvironmentMap_HorizontalCross`|Standard image file containing a map of an environment in a horizontal cross layout. Supported types: PNG, JPG, and GIF.|
 |`EnvironmentMap_LatLong`|Standard image file containing a map of an environment in a LatLong layout. Supported types: PNG, JPG, and GIF. Not currently used in web views.|
+|`Clip`|Clip ID is stored.|
 |`ReservedMax`|Reserved. You can specify your own types above this value.|
 
 <br>
@@ -4140,6 +4205,7 @@ This struct is referenced by the following functions:
 |file_type|[SteamRemoteStorageWorkshopFileType](remote_storage#steamremotestorageworkshopfiletype)|The type of the item.|
 |creator_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|App Id of the app that created this item.|
 |consumer_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|App Id of the app that will consume this item.|
+|owner_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user who created this content.|
 |time_added_to_user_list|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Time when the user added the published item to their list (not always applicable), provided in Unix epoch format (time since Jan 1st, 1970).|
 |handle_file|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the primary file.|
 |handle_preview_file|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the preview file.|

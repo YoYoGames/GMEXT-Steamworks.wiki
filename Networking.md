@@ -68,7 +68,6 @@ These are the constants and enums of the Networking module:
 
 These are the structs of the Networking module:
 
-* [SteamNetworkingIdentity](networking#steamnetworkingidentity)
 * [SteamNetworkingMessagesSessionRequest](networking#steamnetworkingmessagessessionrequest)
 * [SteamNetworkingMessagesSessionFailed](networking#steamnetworkingmessagessessionfailed)
 * [SteamNetworkingMessage](networking#steamnetworkingmessage)
@@ -1297,9 +1296,9 @@ Returns `false` if the connection handle is invalid, or if the poll group handle
 
 This enum holds the types needed to describe network hosts.
 
-These constants are referenced by the following structs:
+These constants are referenced by the following functions:
 
-* [SteamNetworkingIdentity](networking#steamnetworkingidentity)
+* [steam_user_get_auth_session_ticket](user#steam_user_get_auth_session_ticket)
 
 <br>
 
@@ -1464,33 +1463,6 @@ This enumeration holds named identifiers for various config values.
 |`MTUSize`|Maximum Transmission Unit size.|
 |`LogLevelAcknowledged`|Log level for RTT acknowledged.|
 |`LogLevelAlerts`|Log level for alerts.|
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# SteamNetworkingIdentity
-
-> **Steamworks Struct**: [SteamNetworkingIdentity](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingIdentity)
-
-This struct represents the identity of a network host.
-
-This struct is referenced by the following functions:
-
-* [steam_user_get_auth_session_ticket](user#steam_user_get_auth_session_ticket)
-
-<br>
-
-|Member|Type|Description|
-|----|----|----|
-|type|[SteamNetworkingIdentityType](networking#steamnetworkingidentitytype)|The type of identity.|
-|steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID associated with the identity.|
-|ip|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The IP address of the identity.|
-|port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The network port of the identity.|
-|generic_string|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A generic string associated with the identity.|
 
 <br>
 

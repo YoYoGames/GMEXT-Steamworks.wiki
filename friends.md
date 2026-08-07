@@ -2962,6 +2962,7 @@ These constants are referenced by the following functions:
 |`Snooze`|Auto-away for a long time.|
 |`LookingToTrade`|Online, trading.|
 |`LookingToPlay`|Online, wanting to play.|
+|`Invisible`|Online, but appears offline to friends. This status is never published to clients.|
 
 <br>
 
