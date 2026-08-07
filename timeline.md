@@ -30,10 +30,6 @@ These are the functions of the Timeline module:
 * [steam_timeline_set_timeline_game_mode](timeline#steam_timeline_set_timeline_game_mode)
 * [steam_timeline_open_overlay_to_game_phase](timeline#steam_timeline_open_overlay_to_game_phase)
 * [steam_timeline_open_overlay_to_timeline_event](timeline#steam_timeline_open_overlay_to_timeline_event)
-* [steam_timeline_set_callback_game_phase_recording_exists](timeline#steam_timeline_set_callback_game_phase_recording_exists)
-* [steam_timeline_clear_callback_game_phase_recording_exists](timeline#steam_timeline_clear_callback_game_phase_recording_exists)
-* [steam_timeline_set_callback_event_recording_exists](timeline#steam_timeline_set_callback_event_recording_exists)
-* [steam_timeline_clear_callback_event_recording_exists](timeline#steam_timeline_clear_callback_event_recording_exists)
 
 ## Constants
 
@@ -343,18 +339,19 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> steam_timeline_does_event_recording_exist(event_handle)
+> steam_timeline_does_event_recording_exist(event_handle, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
 |event_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the event to check for recordings.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call with the result.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
@@ -479,18 +476,19 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> steam_timeline_does_game_phase_recording_exist(phase_id)
+> steam_timeline_does_game_phase_recording_exist(phase_id, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
 |phase_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A game-provided persistent ID for a game phase.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call with the result.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
@@ -659,130 +657,6 @@ This function opens the Steam overlay to the section of the timeline represented
 |Argument|Type|Description|
 |----|----|----|
 |event_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the event to show in the overlay.|
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_timeline_set_callback_game_phase_recording_exists
-
-> **Steamworks Function**: N / A
-
-This function sets the function to be called when asking if recordings exist for a game phase ID.
-
-See: [ISteamTimeline::SteamTimelineGamePhaseRecordingExists_t](https://partner.steamgames.com/doc/api/ISteamTimeline#SteamTimelineGamePhaseRecordingExists_t)
-
-See: [SteamTimelineGamePhaseRecordingExists](timeline#steamtimelinegamephaserecordingexists)
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_timeline_set_callback_game_phase_recording_exists(callback)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when a game phase recording exists event occurs.|
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_timeline_clear_callback_game_phase_recording_exists
-
-> **Steamworks Function**: N / A
-
-This function clears the callback function previously set using [steam_timeline_set_callback_game_phase_recording_exists](timeline#steam_timeline_set_callback_game_phase_recording_exists).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_timeline_clear_callback_game_phase_recording_exists()
-> ```
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_timeline_set_callback_event_recording_exists
-
-> **Steamworks Function**: N / A
-
-This function sets the function to be called when asking if recordings exist for an event handle.
-
-See: [ISteamTimeline::SteamTimelineEventRecordingExists_t](https://partner.steamgames.com/doc/api/ISteamTimeline#SteamTimelineEventRecordingExists_t)
-
-See: [SteamTimelineEventRecordingExists](timeline#steamtimelineeventrecordingexists)
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_timeline_set_callback_event_recording_exists(callback)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when an event recording exists event occurs.|
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_timeline_clear_callback_event_recording_exists
-
-> **Steamworks Function**: N / A
-
-This function clears the callback function previously set using [steam_timeline_set_callback_event_recording_exists](timeline#steam_timeline_set_callback_event_recording_exists).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_timeline_clear_callback_event_recording_exists()
-> ```
 
 <br>
 

@@ -53,6 +53,10 @@ These are the functions of the Matchmaking module:
 * [steam_matchmaking_set_lobby_game_server](matchmaking#steam_matchmaking_set_lobby_game_server)
 * [steam_matchmaking_set_linked_lobby](matchmaking#steam_matchmaking_set_linked_lobby)
 * [steam_matchmaking_get_lobby_game_server](matchmaking#steam_matchmaking_get_lobby_game_server)
+* [steam_matchmaking_get_favorite_game_count](matchmaking#steam_matchmaking_get_favorite_game_count)
+* [steam_matchmaking_get_favorite_game](matchmaking#steam_matchmaking_get_favorite_game)
+* [steam_matchmaking_add_favorite_game](matchmaking#steam_matchmaking_add_favorite_game)
+* [steam_matchmaking_remove_favorite_game](matchmaking#steam_matchmaking_remove_favorite_game)
 
 ## Constants
 
@@ -79,6 +83,7 @@ These are the structs of the Matchmaking module:
 * [SteamMatchmakingLobbyDataEntry](matchmaking#steammatchmakinglobbydataentry)
 * [SteamMatchmakingLobbyChatEntry](matchmaking#steammatchmakinglobbychatentry)
 * [SteamMatchmakingLobbyGameServer](matchmaking#steammatchmakinglobbygameserver)
+* [SteamMatchmakingFavoriteGame](matchmaking#steammatchmakingfavoritegame)
 
 <br>
 
@@ -1603,6 +1608,139 @@ Either the IP/Port or the Steam ID of the game server has to be valid, depending
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_matchmaking_get_favorite_game_count
+
+> **Steamworks Function**: [ISteamMatchmaking::GetFavoriteGameCount](https://partner.steamgames.com/doc/api/ISteamMatchmaking#GetFavoriteGameCount)
+
+This function returns the number of favorite (and recent) game servers the user has stored locally.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_matchmaking_get_favorite_game_count()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_matchmaking_get_favorite_game
+
+> **Steamworks Function**: [ISteamMatchmaking::GetFavoriteGame](https://partner.steamgames.com/doc/api/ISteamMatchmaking#GetFavoriteGame)
+
+This function gets the details of one of the favorite (or recent) game servers the user has stored locally.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_matchmaking_get_favorite_game(index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the favorite game server to retrieve, in the range [0, [steam_matchmaking_get_favorite_game_count](matchmaking#steam_matchmaking_get_favorite_game_count)).|
+
+<br>
+
+**Returns:**
+
+> [SteamMatchmakingFavoriteGame](matchmaking#steammatchmakingfavoritegame)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_matchmaking_add_favorite_game
+
+> **Steamworks Function**: [ISteamMatchmaking::AddFavoriteGame](https://partner.steamgames.com/doc/api/ISteamMatchmaking#AddFavoriteGame)
+
+This function adds the game server to the local favorites list, or updates its last-played time if it's already in the list.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_matchmaking_add_favorite_game(app_id, ip, conn_port, query_port, flags, last_played_time)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The App ID of the game.|
+|ip|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The IP address of the game server, in host order (i.e 127.0.0.1 == 0x7f000001).|
+|conn_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection port of the game server, in host order.|
+|query_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query port of the game server, in host order.|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bitmask of `STEAM_MATCHMAKING_FAVORITE_FLAG_*` values specifying whether to store this as an explicit favorite or as connection history.|
+|last_played_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time (as a Unix timestamp) the favorite was last played.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The new number of entries in the favorites list.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_matchmaking_remove_favorite_game
+
+> **Steamworks Function**: [ISteamMatchmaking::RemoveFavoriteGame](https://partner.steamgames.com/doc/api/ISteamMatchmaking#RemoveFavoriteGame)
+
+This function removes the game server from the local favorites list.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_matchmaking_remove_favorite_game(app_id, ip, conn_port, query_port, flags)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The App ID of the game.|
+|ip|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The IP address of the game server, in host order.|
+|conn_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection port of the game server, in host order.|
+|query_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query port of the game server, in host order.|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bitmask of `STEAM_MATCHMAKING_FAVORITE_FLAG_*` values matching the entry to remove.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+Whether an entry was removed.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamMatchmakingLobbyType
 
 > **Steamworks Enum**: [ISteamMatchmaking::ELobbyType](https://partner.steamgames.com/doc/api/ISteamMatchmaking#ELobbyType)
@@ -2006,6 +2144,34 @@ This struct is referenced by the following functions:
 |ip|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The IP address of the game server, in host order, i.e 127.0.0.1 == 0x7f000001, if it's set.|
 |port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection port of the game server, in host order, if it's set.|
 |steam_id_gs|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the game server, if it's set.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamMatchmakingFavoriteGame
+
+> **Steamworks Struct**: N / A
+
+This struct holds information about one entry in the local favorites (or recent connection history) list, as returned by [steam_matchmaking_get_favorite_game](matchmaking#steam_matchmaking_get_favorite_game).
+
+This struct is referenced by the following functions:
+
+* [steam_matchmaking_get_favorite_game](matchmaking#steam_matchmaking_get_favorite_game)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The App ID of the game.|
+|ip|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The IP address of the game server, in host order.|
+|conn_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection port of the game server, in host order.|
+|query_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The query port of the game server, in host order.|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A bitmask of `STEAM_MATCHMAKING_FAVORITE_FLAG_*` values - whether this entry is an explicit favorite or connection history.|
+|last_played_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time (as a Unix timestamp) the favorite was last played.|
 
 <br>
 
