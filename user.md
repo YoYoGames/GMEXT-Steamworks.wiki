@@ -1171,7 +1171,7 @@ Called when a store authentication URL has been received.
 
 |Key|Type|Description|
 |----|----|----|
-|The|[SteamUserStoreAuthUrlResponse](user#steamuserstoreauthurlresponse)|result of the operation.|
+|result|[SteamUserStoreAuthUrlResponse](user#steamuserstoreauthurlresponse)|The result of the operation.|
 
 <br>
 

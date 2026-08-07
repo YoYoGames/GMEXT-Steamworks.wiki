@@ -573,6 +573,7 @@ These constants are referenced by the following functions:
 
 * [steam_api_run_callbacks](api#steam_api_run_callbacks)
 * [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status)
+* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
 * [steam_networking_sockets_accept_connection](networking#steam_networking_sockets_accept_connection)
 * [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection)
 * [steam_networking_sockets_flush_messages_on_connection](networking#steam_networking_sockets_flush_messages_on_connection)

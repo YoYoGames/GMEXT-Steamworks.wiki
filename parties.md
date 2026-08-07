@@ -625,7 +625,7 @@ This callback serves as the response to a call to join a party. When it succeeds
 
 |Key|Type|Description|
 |----|----|----|
-|The|[SteamPartiesJoinPartyResult](parties#steampartiesjoinpartyresult)|result of the operation.|
+|result|[SteamPartiesJoinPartyResult](parties#steampartiesjoinpartyresult)|The result of the operation.|
 
 <br>
 

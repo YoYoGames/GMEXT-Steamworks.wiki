@@ -197,7 +197,7 @@ Triggered upon completion.
 
 |Key|Type|Description|
 |----|----|----|
-|The|[SteamUgcAddAppDependencyResult](ugc#steamugcaddappdependencyresult)|result of the operation.|
+|result|[SteamUgcAddAppDependencyResult](ugc#steamugcaddappdependencyresult)|The result of the operation.|
 
 <br>
 

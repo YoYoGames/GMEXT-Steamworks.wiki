@@ -935,7 +935,8 @@ Returned after [steam_inventory_request_prices](inventory#steam_inventory_reques
 
 |Key|Type|Description|
 |----|----|----|
-|result|[SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)|The result of the operation.|
+|result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
+|currency|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's local currency code (e.g. "USD").|
 
 <br>
 
@@ -1888,7 +1889,6 @@ This struct holds the result of the start of an inventory purchase.
 This struct is referenced by the following functions:
 
 * [steam_inventory_start_purchase](inventory#steam_inventory_start_purchase)
-* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
 
 <br>
 
