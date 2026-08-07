@@ -506,7 +506,7 @@ These constants are referenced by the following structs:
 
 # SteamApiUserHasLicenseForAppResult
 
-> **Steamworks Enum**: [EUserHasLicenseForAppResult](partner.steamgames.com/doc/api/steam_api#EUserHasLicenseForAppResult)
+> **Steamworks Enum**: [EUserHasLicenseForAppResult](https://partner.steamgames.com/doc/api/steam_api#EUserHasLicenseForAppResult)
 
 This enum holds the possible results of [steam_user_user_has_license_for_app](user#steam_user_user_has_license_for_app).
 
@@ -565,7 +565,7 @@ These constants are referenced by the following structs:
 
 # SteamApiResult
 
-> **Steamworks Enum**: [EResult](partner.steamgames.com/doc/api/steam_api#EResult)
+> **Steamworks Enum**: [EResult](https://partner.steamgames.com/doc/api/steam_api#EResult)
 
 This enum holds the possible Steam error result codes.
 

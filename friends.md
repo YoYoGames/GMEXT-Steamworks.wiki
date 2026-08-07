@@ -2942,7 +2942,7 @@ These constants are referenced by the following functions:
 
 # SteamFriendsPersonaState
 
-> **Steamworks Enum**: [ISteamFriends::EPersonaState](partner.steamgames.com/doc/api/ISteamFriends#EPersonaState)
+> **Steamworks Enum**: [ISteamFriends::EPersonaState](https://partner.steamgames.com/doc/api/ISteamFriends#EPersonaState)
 
 This enum contains the possible states a Steam friend can be in.
 
@@ -3316,7 +3316,7 @@ This struct is referenced by the following functions:
 
 # SteamFriendsGameOverlayActivated
 
-> **Steamworks Struct**: [ISteamFriends::GameOverlayActivated_t](partner.steamgames.com/doc/api/ISteamFriends#GameOverlayActivated_t)
+> **Steamworks Struct**: [ISteamFriends::GameOverlayActivated_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameOverlayActivated_t)
 
 This struct holds information posted when the [Steam Overlay](https://partner.steamgames.com/doc/features/overlay) activates or deactivates.
 

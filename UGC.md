@@ -3949,7 +3949,7 @@ These constants are referenced by the following functions:
 
 # SteamUgcItemPreviewType
 
-> **Steamworks Enum**: [ISteamUGC::EItemPreviewType](partner.steamgames.com/doc/api/ISteamUGC#EItemPreviewType)
+> **Steamworks Enum**: [ISteamUGC::EItemPreviewType](https://partner.steamgames.com/doc/api/ISteamUGC#EItemPreviewType)
 
 This enum holds the flags that specify the type of preview an item has. Set with [steam_ugc_add_item_preview_file](ugc#steam_ugc_add_item_preview_file), and received with [steam_ugc_get_query_ugc_additional_preview](ugc#steam_ugc_get_query_ugc_additional_preview).
 
@@ -3982,7 +3982,7 @@ These constants are referenced by the following structs:
 
 # SteamUgcContentDescriptorId
 
-> **Steamworks Enum**: [ISteamUGC::EUGCContentDescriptorID](partner.steamgames.com/doc/api/ISteamUGC#EUGCContentDescriptorID)
+> **Steamworks Enum**: [ISteamUGC::EUGCContentDescriptorID](https://partner.steamgames.com/doc/api/ISteamUGC#EUGCContentDescriptorID)
 
 This enum holds the filters that define what user-generated content users want to see under the *Mature Content Filtering* section in their preferences.
 
@@ -4277,7 +4277,7 @@ This struct is referenced by the following functions:
 
 # SteamUgcItemInstalled
 
-> **Steamworks Struct**: [ISteamUGC::ItemInstalled_t](partner.steamgames.com/doc/api/ISteamUGC#ItemInstalled_t)
+> **Steamworks Struct**: [ISteamUGC::ItemInstalled_t](https://partner.steamgames.com/doc/api/ISteamUGC#ItemInstalled_t)
 
 This struct holds information passed to a `ISteamUGC::ItemInstalled_t` callback, which is called when a workshop item has been installed or updated.
 
@@ -4301,7 +4301,7 @@ This struct holds information passed to a `ISteamUGC::ItemInstalled_t` callback,
 
 # SteamUgcUserSubscribedItemsListChanged
 
-> **Steamworks Struct**: [ISteamUGC::UserSubscribedItemsListChanged_t](partner.steamgames.com/doc/api/ISteamUGC#UserSubscribedItemsListChanged_t)
+> **Steamworks Struct**: [ISteamUGC::UserSubscribedItemsListChanged_t](https://partner.steamgames.com/doc/api/ISteamUGC#UserSubscribedItemsListChanged_t)
 
 This struct holds information about when the user has added or removed an item to/from their subscriptions for the returned app ID.
 
@@ -4645,7 +4645,7 @@ This struct is referenced by the following functions:
 
 # SteamUgcRemoveUGCDependencyResult
 
-> **Steamworks Struct**: [ISteamUGC::RemoveUGCDependencyResult_t](partner.steamgames.com/doc/api/ISteamUGC#RemoveUGCDependencyResult_t)
+> **Steamworks Struct**: [ISteamUGC::RemoveUGCDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveUGCDependencyResult_t)
 
 This struct holds information about the result of a dependency removal.
 

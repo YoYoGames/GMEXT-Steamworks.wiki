@@ -700,7 +700,7 @@ These constants are referenced by the following structs:
 
 # SteamPartiesBeaconLocationData
 
-> **Steamworks Enum**: [ISteamParties::ESteamPartyBeaconLocationData](partner.steamgames.com/doc/api/ISteamParties#ESteamPartyBeaconLocationData)
+> **Steamworks Enum**: [ISteamParties::ESteamPartyBeaconLocationData](https://partner.steamgames.com/doc/api/ISteamParties#ESteamPartyBeaconLocationData)
 
 This enum holds the types of extended metadata for beacon locations.
 
@@ -775,7 +775,7 @@ This struct is referenced by the following functions:
 
 # SteamPartiesJoinPartyResult
 
-> **Steamworks Struct**: [ISteamParties::JoinPartyCallback_t](partner.steamgames.com/doc/api/ISteamParties#JoinPartyCallback_t)
+> **Steamworks Struct**: [ISteamParties::JoinPartyCallback_t](https://partner.steamgames.com/doc/api/ISteamParties#JoinPartyCallback_t)
 
 This struct holds the data used as a call response for [steam_parties_join_party](parties#steam_parties_join_party). On success, you will have reserved a slot in the beacon-owner's party, and should use `connect_string` to connect to their game and complete the process.
 

@@ -826,7 +826,7 @@ These constants are referenced by the following functions:
 
 # SteamTimelineEventClipPriority
 
-> **Steamworks Enum**: [ISteamTimeline::ETimelineEventClipPriority](partner.steamgames.com/doc/api/ISteamTimeline#ETimelineEventClipPriority)
+> **Steamworks Enum**: [ISteamTimeline::ETimelineEventClipPriority](https://partner.steamgames.com/doc/api/ISteamTimeline#ETimelineEventClipPriority)
 
 This enum is used in [steam_timeline_add_instantaneous_timeline_event](timeline#steam_timeline_add_instantaneous_timeline_event) and [steam_timeline_add_range_timeline_event](timeline#steam_timeline_add_range_timeline_event), where Featured events will be offered before Standard events.
 

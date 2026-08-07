@@ -2057,7 +2057,7 @@ This struct is referenced by the following functions:
 
 # SteamInputDigitalActionData
 
-> **Steamworks Struct**: [ISteamInput:InputDigitalActionData_t](partner.steamgames.com/doc/api/ISteamInput#InputDigitalActionData_t)
+> **Steamworks Struct**: [ISteamInput:InputDigitalActionData_t](https://partner.steamgames.com/doc/api/ISteamInput#InputDigitalActionData_t)
 
 This struct holds the current state of a digital action.
 
@@ -2081,7 +2081,7 @@ This struct is referenced by the following functions:
 
 # SteamInputMotionData
 
-> **Steamworks Struct**: [ISteamInput::InputMotionData_t](partner.steamgames.com/doc/api/ISteamInput#InputMotionData_t)
+> **Steamworks Struct**: [ISteamInput::InputMotionData_t](https://partner.steamgames.com/doc/api/ISteamInput#InputMotionData_t)
 
 This struct holds the current state of a device's motion sensor(s).
 

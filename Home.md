@@ -8,7 +8,8 @@ This section is for those users that have been given access to the Steam API for
 
 These are the guides for the Steamworks extension:
 
-* [Setup Guide (IDE/Runtime 2022.6+)](guides)
+* [Getting Started (IDE/Runtime 2022.6+)](getting_started)
+* [Extension Options](extension_options)
 
 ## Management
 

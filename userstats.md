@@ -1370,7 +1370,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-> **Steamworks Callback**: [ISteamUserStats::LeaderboardUGCSet_t](partner.steamgames.com/doc/api/ISteamUserStats#LeaderboardUGCSet_t)
+> **Steamworks Callback**: [ISteamUserStats::LeaderboardUGCSet_t](https://partner.steamgames.com/doc/api/ISteamUserStats#LeaderboardUGCSet_t)
 
 |Key|Type|Description|
 |----|----|----|
@@ -2068,7 +2068,7 @@ This function clears the callback function previously set using [steam_userstats
 
 This function sets the function to call to indicate that a user's stats have been unloaded.
 
-See: [ISteamUserStats::UserStatsUnloaded_t](partner.steamgames.com/doc/api/ISteamUserStats#UserStatsUnloaded_t)
+See: [ISteamUserStats::UserStatsUnloaded_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsUnloaded_t)
 
 See: [SteamUserStatsUnloaded](userstats#steamuserstatsunloaded)
 
@@ -2151,7 +2151,7 @@ These constants are referenced by the following functions:
 
 # SteamLeaderboardSortMethod
 
-> **Steamworks Enum**: [ISteamUserStats::ELeaderboardSortMethod](partner.steamgames.com/doc/api/ISteamUserStats#ELeaderboardSortMethod)
+> **Steamworks Enum**: [ISteamUserStats::ELeaderboardSortMethod](https://partner.steamgames.com/doc/api/ISteamUserStats#ELeaderboardSortMethod)
 
 This enum defines the sort method used to set whether a higher or lower score is better. You can set the sort method when creating a leaderboard with [steam_userstats_find_or_create_leaderboard](userstats#steam_userstats_find_or_create_leaderboard) or in App Admin on the Steamworks website. You can retrieve the sort method for a given leaderboard with [GetLeaderboardSortMethod](https://partner.steamgames.com/doc/api/ISteamUserStats#GetLeaderboardSortMethod).
 
@@ -2204,7 +2204,7 @@ These constants are referenced by the following functions:
 
 # SteamLeaderboardUploadScoreMethod
 
-> **Steamworks Enum**: [ISteamUserStats::ELeaderboardUploadScoreMethod](partner.steamgames.com/doc/api/ISteamUserStats#ELeaderboardUploadScoreMethod)
+> **Steamworks Enum**: [ISteamUserStats::ELeaderboardUploadScoreMethod](https://partner.steamgames.com/doc/api/ISteamUserStats#ELeaderboardUploadScoreMethod)
 
 This enum holds the possible sort methods used to set whether a higher or lower score is better. You can set the sort method when creating a leaderboard with [steam_userstats_find_or_create_leaderboard](userstats#steam_userstats_find_or_create_leaderboard) or in App Admin on the Steamworks website. You can retrieve the sort method for a given leaderboard with [GetLeaderboardSortMethod](https://partner.steamgames.com/doc/api/ISteamUserStats#GetLeaderboardSortMethod).
 
@@ -2456,7 +2456,7 @@ This struct is referenced by the following functions:
 
 # SteamUserStatsAttachLeaderboardUgcResult
 
-> **Steamworks Struct**: [ISteamUserStats::LeaderboardUGCSet_t](partner.steamgames.com/doc/api/ISteamUserStats#LeaderboardUGCSet_t)
+> **Steamworks Struct**: [ISteamUserStats::LeaderboardUGCSet_t](https://partner.steamgames.com/doc/api/ISteamUserStats#LeaderboardUGCSet_t)
 
 This struct holds a result indicating that user generated content has been attached to one of the current user's leaderboard entries.
 
@@ -2554,7 +2554,7 @@ This struct is referenced by the following functions:
 
 # SteamUserStatsUserStatsStored
 
-> **Steamworks Struct**: [ISteamUserStats::UserStatsStored_t](partner.steamgames.com/doc/api/ISteamUserStats#UserStatsStored_t)
+> **Steamworks Struct**: [ISteamUserStats::UserStatsStored_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsStored_t)
 
 This struct holds the result of a request to store the user stats.
 

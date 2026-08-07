@@ -1667,7 +1667,7 @@ This function clears the callback function previously set using [steam_inventory
 
 # SteamInventoryItemFlags
 
-> **Steamworks Enum**: [ISteamInventory::ESteamItemFlags](partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)
+> **Steamworks Enum**: [ISteamInventory::ESteamItemFlags](https://partner.steamgames.com/doc/api/ISteamInventory#ESteamItemFlags)
 
 This enum holds bitflags that are set in a `SteamItemDetails_t` callback.
 

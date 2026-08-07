@@ -1672,7 +1672,7 @@ This function clears the callback previously set with [steam_user_set_callback_m
 
 This function sets the function to call when an auth session ticket has been created.
 
-See: [ISteamUser::GetAuthSessionTicketResponse_t](partner.steamgames.com/doc/api/ISteamUser#GetAuthSessionTicketResponse_t)
+See: [ISteamUser::GetAuthSessionTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#GetAuthSessionTicketResponse_t)
 
 See: [SteamUserGetAuthSessionTicketResponse](user#steamusergetauthsessionticketresponse)
 
@@ -1734,7 +1734,7 @@ This function clears the callback previously set with [steam_user_set_callback_g
 
 This function sets the function to be called when an auth ticket has been validated.
 
-See: [ISteamUser::ValidateAuthTicketResponse_t](partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
+See: [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
 
 See: [SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)
 
@@ -1904,7 +1904,7 @@ These constants are referenced by the following functions:
 
 # SteamUserUgcList
 
-> **Steamworks Enum**: [ISteamUGC::EUserUGCList](partner.steamgames.com/doc/api/ISteamUGC#EUserUGCList)
+> **Steamworks Enum**: [ISteamUGC::EUserUGCList](https://partner.steamgames.com/doc/api/ISteamUGC#EUserUGCList)
 
 This enum is used with [steam_ugc_create_query_user_ugc_request](ugc#steam_ugc_create_query_user_ugc_request) to obtain different lists of published UGC for a user.
 
@@ -2239,7 +2239,7 @@ This struct is referenced by the following functions:
 
 # SteamUserSteamServersDisconnected
 
-> **Steamworks Struct**: [ISteamUser::SteamServersDisconnected_t](partner.steamgames.com/doc/api/ISteamUser#SteamServersDisconnected_t)
+> **Steamworks Struct**: [ISteamUser::SteamServersDisconnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersDisconnected_t)
 
 This struct holds information about the reason the client has lost connection to the Steam servers.
 
@@ -2301,7 +2301,7 @@ This struct holds information Sent by the Steam server to the client telling it 
 
 # SteamUserMicroTxnAuthorizationResponse
 
-> **Steamworks Struct**: [ISteamUser::MicroTxnAuthorizationResponse_t](partner.steamgames.com/doc/api/ISteamUser#MicroTxnAuthorizationResponse_t)
+> **Steamworks Struct**: [ISteamUser::MicroTxnAuthorizationResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#MicroTxnAuthorizationResponse_t)
 
 This struct holds information passed in a `ISteamUser::MicroTxnAuthorizationResponse_t` callback, which is called when a user has responded to a microtransaction authorization request.
 
@@ -2549,7 +2549,7 @@ This struct is referenced by the following functions:
 
 # SteamUserStatsAttachLeaderboardUgcResult
 
-> **Steamworks Struct**: [ISteamUserStats::LeaderboardUGCSet_t](partner.steamgames.com/doc/api/ISteamUserStats#LeaderboardUGCSet_t)
+> **Steamworks Struct**: [ISteamUserStats::LeaderboardUGCSet_t](https://partner.steamgames.com/doc/api/ISteamUserStats#LeaderboardUGCSet_t)
 
 This struct holds a result indicating that user generated content has been attached to one of the current user's leaderboard entries.
 
@@ -2647,7 +2647,7 @@ This struct is referenced by the following functions:
 
 # SteamUserStatsUserStatsStored
 
-> **Steamworks Struct**: [ISteamUserStats::UserStatsStored_t](partner.steamgames.com/doc/api/ISteamUserStats#UserStatsStored_t)
+> **Steamworks Struct**: [ISteamUserStats::UserStatsStored_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsStored_t)
 
 This struct holds the result of a request to store the user stats.
 

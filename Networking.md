@@ -1291,7 +1291,7 @@ Returns `false` if the connection handle is invalid, or if the poll group handle
 
 # SteamNetworkingIdentityType
 
-> **Steamworks Enum**: [ESteamNetworkingIdentityType](partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingIdentityType)
+> **Steamworks Enum**: [ESteamNetworkingIdentityType](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingIdentityType)
 
 This enum holds the types needed to describe network hosts.
 
@@ -1318,7 +1318,7 @@ These constants are referenced by the following functions:
 
 # SteamNetworkingConnectionEnd
 
-> **Steamworks Struct**: [ESteamNetConnectionEnd](partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetConnectionEnd)
+> **Steamworks Struct**: [ESteamNetConnectionEnd](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetConnectionEnd)
 
 These constants are referenced by the following functions:
 
@@ -1553,7 +1553,7 @@ This struct is referenced by the following functions:
 
 # SteamNetworkingMessage
 
-> **Steamworks Struct**: [SteamNetworkingMessage_t](partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingMessage_t)
+> **Steamworks Struct**: [SteamNetworkingMessage_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingMessage_t)
 
 This struct holds information about a message that has been received.
 
@@ -1586,7 +1586,7 @@ This struct is referenced by the following functions:
 
 # SteamNetworkingSocketsConnectionInfo
 
-> **Steamworks Struct**: [SteamNetConnectionInfo_t](partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionInfo_t)
+> **Steamworks Struct**: [SteamNetConnectionInfo_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionInfo_t)
 
 This struct describes the state of a connection.
 
