@@ -841,7 +841,7 @@ This function sets the trigger effect for a DualSense controller.
 
 > **Steamworks Function**: [ISteamInput::SetLEDColor](https://partner.steamgames.com/doc/api/ISteamInput#SetLEDColor)
 
-This function sets the controller LED color on supported controllers.
+This function sets the controller LED colour on supported controllers.
 
 <br>
 
@@ -854,9 +854,9 @@ This function sets the controller LED color on supported controllers.
 |Argument|Type|Description|
 |----|----|----|
 |input_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller to affect.|
-|color_r|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The red component of the color to set (0-255).|
-|color_g|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The green component of the color to set (0-255).|
-|color_b|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The blue component of the color to set (0-255).|
+|color_r|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The red component of the colour to set (0-255).|
+|color_g|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The green component of the colour to set (0-255).|
+|color_b|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The blue component of the colour to set (0-255).|
 |flags|[SteamInputControllerLEDFlag](input#steaminputcontrollerledflag)|Bit-masked flags combined from values defined in the [SteamInputControllerLEDFlag](input#steaminputcontrollerledflag) enum.|
 
 <br>
@@ -974,13 +974,9 @@ This function stops the momentum of an analog action (where applicable, i.e. a t
 
 This function triggers a vibration event on supported controllers.
 
-> Notes
+> [!NOTE]
 >
-> 
-> 
-> * This API call will be ignored for incompatible controller models.
-> * This generates the traditional "rumble" vibration effect.
-> * The VSC will emulate traditional rumble using its haptics.
+>  This call is ignored for incompatible controller models. It generates the traditional "rumble" vibration effect; the Steam Controller emulates it using its haptics.
 
 <br>
 
@@ -1015,9 +1011,9 @@ This function triggers a vibration event on supported controllers.
 
 This function triggers a vibration event on supported controllers, including Xbox Impulse Trigger motor values.
 
-> Notes
+> [!NOTE]
 >
->  On Windows support for Xbox Impulse Trigger motor values requires user installation of the Xbox Extended Feature support driver. The Steam Controller and Steam Deck will emulate traditional rumble using their haptics.
+>  On Windows, support for Xbox Impulse Trigger motor values requires user installation of the Xbox Extended Feature support driver. The Steam Controller and Steam Deck will emulate traditional rumble using their haptics.
 
 <br>
 
@@ -1178,9 +1174,9 @@ This function gets the Steam Remote Play session ID associated with a device, or
 
 > **Steamworks Function**: N / A
 
-This function sets the function to be called when an new device connects.
+This function sets the function to be called when a new device connects.
 
-See: [SteamInputDeviceEvent](input#steaminputdeviceevent)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1199,6 +1195,20 @@ See: [SteamInputDeviceEvent](input#steaminputdeviceevent)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: N / A
+
+Called once for every controller that connects, with its input handle.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInputDeviceEvent](input#steaminputdeviceevent)|The details of the connected controller.|
 
 <br>
 
@@ -1240,7 +1250,7 @@ This function clears the callback function previously set using [steam_input_set
 
 This function sets the function to be called when a device disconnects.
 
-See: [SteamInputDeviceEvent](input#steaminputdeviceevent)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1259,6 +1269,20 @@ See: [SteamInputDeviceEvent](input#steaminputdeviceevent)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: N / A
+
+Called once for every controller that disconnects, with its input handle.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInputDeviceEvent](input#steaminputdeviceevent)|The details of the disconnected controller.|
 
 <br>
 
@@ -1311,7 +1335,7 @@ These constants are referenced by the following structs:
 |`None`|No input mode.|
 |`Dpad`|A digital pad -- four digital directional buttons fused together in a cross pattern, such that only one button from each axis can be pressed at any given time.|
 |`Buttons`|Buttons.|
-|`FourButtons`|Four digital face buttons, any of which can be pressed simultaneously|
+|`FourButtons`|Four digital face buttons, any of which can be pressed simultaneously.|
 |`AbsoluteMouse`|AbsoluteMouse.|
 |`RelativeMouse`|RelativeMouse.|
 |`JoystickMove`|JoystickMove.|
@@ -1337,7 +1361,7 @@ These constants are referenced by the following structs:
 
 > **Steamworks Enum**: [ISteamInput::ESteamControllerLEDFlag](https://partner.steamgames.com/doc/api/ISteamInput#ESteamControllerLEDFlag)
 
-This enum controls the color of a Steam Controller Device's LED (if the device indeed has one).
+This enum controls the colour of a Steam Controller Device's LED (if the device indeed has one).
 
 These constants are referenced by the following functions:
 
@@ -1347,8 +1371,8 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`SetColor`|Set the color to the specified values.|
-|`RestoreUserDefault`|Restore the color to default (out-of-game) settings.|
+|`SetColor`|Set the colour to the specified values.|
+|`RestoreUserDefault`|Restore the colour to default (out-of-game) settings.|
 
 <br>
 
@@ -1401,7 +1425,7 @@ These constants are referenced by the following functions:
 |`Knockout`|Face buttons will have colored labels/outlines on a knocked out background. Rest of inputs will have white detail/borders on a knocked out background.|
 |`Light`|Black detail/borders on a white background.|
 |`Dark`|White detail/borders on a black background.|
-|`NeutralColorABXY`|ABXY Buttons will match the base style color instead of their normal associated color.|
+|`NeutralColorABXY`|ABXY Buttons will match the base style colour instead of their normal associated colour.|
 |`SolidABXY`|ABXY Buttons will have a solid fill.|
 
 <br>
@@ -2166,6 +2190,11 @@ This struct is referenced by the following functions:
 This struct holds the handle of the controller that connected (in device connected callback, `SteamInputDeviceConnected_t`) or disconnected (in device disconnected callback, `SteamInputDeviceDisconnected_t`).
 
 See: [steam_input_run_frame](input#steam_input_run_frame), [steam_input_set_callback_device_connected](input#steam_input_set_callback_device_connected), [steam_input_set_callback_device_disconnected](input#steam_input_set_callback_device_disconnected)
+
+This struct is referenced by the following functions:
+
+* [steam_input_set_callback_device_connected](input#steam_input_set_callback_device_connected)
+* [steam_input_set_callback_device_disconnected](input#steam_input_set_callback_device_disconnected)
 
 <br>
 

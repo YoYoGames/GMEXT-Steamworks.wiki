@@ -102,6 +102,8 @@ This can be safely called from the client because the items it can grant can be 
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
 <br>
 
 **Syntax:**
@@ -125,6 +127,20 @@ The inventory result handle
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
+
+<br>
+
 
 ---
 
@@ -141,6 +157,8 @@ This can be safely called from the client because the items it can grant can be 
 > [!NOTE]
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -162,6 +180,20 @@ This can be safely called from the client because the items it can grant can be 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 The inventory result handle
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
 
 <br>
 
@@ -216,6 +248,8 @@ Once an item is removed it cannot be recovered. This is not for the faint of hea
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
 <br>
 
 **Syntax:**
@@ -237,6 +271,20 @@ Once an item is removed it cannot be recovered. This is not for the faint of hea
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 The inventory result handle
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
 
 <br>
 
@@ -329,6 +377,8 @@ See the [Steam Inventory Schema](https://partner.steamgames.com/doc/features/inv
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
 <br>
 
 **Syntax:**
@@ -353,6 +403,20 @@ The inventory result handle
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
+
+<br>
+
 
 ---
 
@@ -369,6 +433,8 @@ This API is only intended for prototyping - it is only usable by Steam accounts 
 > [!NOTE]
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -390,6 +456,20 @@ This API is only intended for prototyping - it is only usable by Steam accounts 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 The inventory result handle
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
 
 <br>
 
@@ -626,7 +706,7 @@ This function triggers an asynchronous load and refresh of item definitions.
 
 Item definitions are a mapping of "definition IDs" (integers between 1 and 999999999) to a set of string properties. Some of these properties are required to display items on the Steam community web site. Other properties can be defined by applications. There is no reason to call this function if your game hardcoded the numeric definition IDs (e.g. purple face mask = 20, blue weapon mod = 55) and does not allow for adding new item types without a client patch.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the completion of the load is signalled through the callback set with [steam_inventory_set_callback_definition_update](inventory#steam_inventory_set_callback_definition_update).
 
 <br>
 
@@ -643,18 +723,6 @@ This function operates asynchronously, which means that it does not immediately 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 This call will always return true.
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamInventory::SteamInventoryDefinitionUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryDefinitionUpdate_t)
-
-Triggered whenever item definitions have been updated, which could be in response to [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) or any time new item definitions are available (e.g., from the dynamic addition of new item types while players are still in-game).
-
-This callback has no fields.
 
 <br>
 
@@ -710,6 +778,8 @@ The subset is specified by an array of item instance IDs.
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
 
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
 <br>
 
 **Syntax:**
@@ -728,6 +798,20 @@ The subset is specified by an array of item instance IDs.
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
 
 <br>
 
@@ -935,8 +1019,7 @@ Returned after [steam_inventory_request_prices](inventory#steam_inventory_reques
 
 |Key|Type|Description|
 |----|----|----|
-|result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
-|currency|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user's local currency code (e.g. "USD").|
+|result|[SteamInventoryRequestPricesResult](inventory#steaminventoryrequestpricesresult)|The result of the operation.|
 
 <br>
 
@@ -1213,6 +1296,8 @@ This function submits the transaction request to modify [dynamic properties](htt
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result for when you are done with it.
 
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
 <br>
 
 **Syntax:**
@@ -1236,6 +1321,20 @@ The new inventory result handle
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
+
+<br>
+
 
 ---
 
@@ -1256,6 +1355,8 @@ This can be used to stack, split, and move items. The source and destination ite
 > [!NOTE]
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1282,6 +1383,20 @@ The inventory result handle
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
+
+<br>
+
 
 ---
 
@@ -1293,7 +1408,7 @@ The inventory result handle
 
 This function triggers an item drop if the user has played a long enough period of time.
 
-This period can be customized in two places:
+This period can be customised in two places:
 
 * At the application level within Inventory Service: Playtime Item Grants. This will automatically apply to all "playtimegenerator" items that do not specify any overrides.
 * In an individual "playtimegenerator" item definition. The settings would take precedence over any application-level settings.
@@ -1305,6 +1420,8 @@ Typically this function should be called at the end of a game or level or match 
 > [!NOTE]
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1329,6 +1446,20 @@ The inventory result handle
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
+
+<br>
+
 
 ---
 
@@ -1345,6 +1476,8 @@ This can be safely called from the client because the items it can grant can be 
 > [!NOTE]
 >
 >  You must call [steam_inventory_destroy_result](inventory#steam_inventory_destroy_result) on the provided inventory result when you are done with it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1365,6 +1498,20 @@ This can be safely called from the client because the items it can grant can be 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 The inventory result handle
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called once when the result handle returned by this function leaves the `SteamApiResult.Pending` state.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
 
 <br>
 
@@ -1485,9 +1632,7 @@ This function, after a successful call to [steam_inventory_request_prices](inven
 
 This function sets the function to be triggered whenever an inventory result transitions from `SteamApiResult.Pending` to any other completed state, see [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status) for the complete list of states. There will always be exactly one callback per handle.
 
-See: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
-
-See: [SteamInventoryResultReady](inventory#steaminventoryresultready)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1506,6 +1651,20 @@ See: [SteamInventoryResultReady](inventory#steaminventoryresultready)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t)
+
+Called when an inventory result handle leaves the `SteamApiResult.Pending` state, for results that were not given their own callback.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryResultReady](inventory#steaminventoryresultready)|The handle and status of the completed result.|
 
 <br>
 
@@ -1549,9 +1708,7 @@ This function sets the function to be triggered when [steam_inventory_get_all_it
 
 The regular [SteamInventoryResultReady_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryResultReady_t) callback will still be triggered immediately afterwards; this is an additional notification for your convenience.
 
-See: [ISteamInventory::SteamInventoryFullUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryFullUpdate_t)
-
-See: [SteamInventoryFullUpdate](inventory#steaminventoryfullupdate)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1570,6 +1727,20 @@ See: [SteamInventoryFullUpdate](inventory#steaminventoryfullupdate)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryFullUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryFullUpdate_t)
+
+Called when [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) returns a result that is newer than the last known one.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInventoryFullUpdate](inventory#steaminventoryfullupdate)|The handle of the new result.|
 
 <br>
 
@@ -1611,7 +1782,7 @@ This function clears the callback function previously set using [steam_inventory
 
 This function sets the function to be triggered whenever item definitions have been updated, which could be in response to [steam_inventory_load_item_definitions](inventory#steam_inventory_load_item_definitions) or any time new item definitions are available (e.g., from the dynamic addition of new item types while players are still in-game).
 
-See: [ISteamInventory::SteamInventoryDefinitionUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryDefinitionUpdate_t)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1630,6 +1801,18 @@ See: [ISteamInventory::SteamInventoryDefinitionUpdate_t](https://partner.steamga
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamInventory::SteamInventoryDefinitionUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryDefinitionUpdate_t)
+
+Called whenever the item definitions have been updated.
+
+This callback receives no arguments.
 
 <br>
 
@@ -1847,6 +2030,20 @@ This struct is referenced by the following functions:
 
 This struct holds information received in a `SteamInventoryResultReady_t` callback.
 
+This struct is referenced by the following functions:
+
+* [steam_inventory_add_promo_item](inventory#steam_inventory_add_promo_item)
+* [steam_inventory_add_promo_items](inventory#steam_inventory_add_promo_items)
+* [steam_inventory_consume_item](inventory#steam_inventory_consume_item)
+* [steam_inventory_exchange_items](inventory#steam_inventory_exchange_items)
+* [steam_inventory_generate_items](inventory#steam_inventory_generate_items)
+* [steam_inventory_get_items_by_id](inventory#steam_inventory_get_items_by_id)
+* [steam_inventory_submit_update_properties](inventory#steam_inventory_submit_update_properties)
+* [steam_inventory_transfer_item_quantity](inventory#steam_inventory_transfer_item_quantity)
+* [steam_inventory_trigger_item_drop](inventory#steam_inventory_trigger_item_drop)
+* [steam_inventory_grant_promo_items](inventory#steam_inventory_grant_promo_items)
+* [steam_inventory_set_callback_result_ready](inventory#steam_inventory_set_callback_result_ready)
+
 <br>
 
 |Member|Type|Description|
@@ -1866,6 +2063,10 @@ This struct holds information received in a `SteamInventoryResultReady_t` callba
 > **Steamworks Struct**: [ISteamInventory::SteamInventoryFullUpdate_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryFullUpdate_t)
 
 This struct holds information returned in a `SteamInventoryFullUpdate_t` callback, which is triggered when [steam_inventory_get_all_items](inventory#steam_inventory_get_all_items) successfully returns a result which is newer / fresher than the last known result.
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_set_callback_full_update](inventory#steam_inventory_set_callback_full_update)
 
 <br>
 
@@ -1935,6 +2136,10 @@ This struct is referenced by the following functions:
 > **Steamworks Struct**: [ISteamInventory::SteamInventoryRequestPricesResult_t](https://partner.steamgames.com/doc/api/ISteamInventory#SteamInventoryRequestPricesResult_t)
 
 This struct holds the result of a request of prices.
+
+This struct is referenced by the following functions:
+
+* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
 
 <br>
 

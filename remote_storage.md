@@ -81,9 +81,7 @@ These are the structs of the Remote Storage module:
 
 This function sets the function to call when subscribed to a published file on remote storage.
 
-See: [ISteamRemoteStorage::RemoteStoragePublishedFileSubscribed_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStoragePublishedFileSubscribed_t)
-
-See: [SteamRemoteStoragePublishedFileSubscribed](remote_storage#steamremotestoragepublishedfilesubscribed)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -102,6 +100,20 @@ See: [SteamRemoteStoragePublishedFileSubscribed](remote_storage#steamremotestora
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamRemoteStorage::RemoteStoragePublishedFileSubscribed_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStoragePublishedFileSubscribed_t)
+
+Called when the user subscribes to a published file.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamRemoteStoragePublishedFileSubscribed](remote_storage#steamremotestoragepublishedfilesubscribed)|The details of the subscription.|
 
 <br>
 
@@ -141,11 +153,9 @@ This function clears the callback function previously set using [steam_remote_st
 
 > **Steamworks Function**: N / A
 
-This function sets the function to call when subscribed to a published file on remote storage.
+This function sets the function to call when the user unsubscribes from a published file on remote storage.
 
-See: [ISteamRemoteStorage::RemoteStoragePublishedFileUnsubscribed_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStoragePublishedFileUnsubscribed_t)
-
-See: [SteamRemoteStoragePublishedFileUnsubscribed](remote_storage#steamremotestoragepublishedfileunsubscribed)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -164,6 +174,20 @@ See: [SteamRemoteStoragePublishedFileUnsubscribed](remote_storage#steamremotesto
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamRemoteStorage::RemoteStoragePublishedFileUnsubscribed_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStoragePublishedFileUnsubscribed_t)
+
+Called when the user unsubscribes from a published file.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamRemoteStoragePublishedFileUnsubscribed](remote_storage#steamremotestoragepublishedfileunsubscribed)|The details of the unsubscription.|
 
 <br>
 
@@ -205,9 +229,7 @@ This function clears the callback function previously set using [steam_remote_st
 
 This function sets the function to call in case of a local file change. If a Steam app is flagged for supporting dynamic Steam Cloud sync, and a sync occurs, this callback will be posted to the app if any local files changed.
 
-See: [ISteamRemoteStorage::RemoteStorageLocalFileChange_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStorageLocalFileChange_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -226,6 +248,18 @@ This callback has no fields.
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamRemoteStorage::RemoteStorageLocalFileChange_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStorageLocalFileChange_t)
+
+Called after a Steam Cloud sync changed one or more local files while the game was running.
+
+This callback receives no arguments.
 
 <br>
 
@@ -432,7 +466,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamRemoteStorage::RemoteStorageFileWriteAsyncComplete_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStorageFileWriteAsyncComplete_t)
+> **Steamworks Callback**: [ISteamRemoteStorage::RemoteStorageFileWriteAsyncComplete_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStorageFileWriteAsyncComplete_t)
 
 |Key|Type|Description|
 |----|----|----|
@@ -650,7 +684,7 @@ This function gets the specified file's last modified timestamp in Unix epoch fo
 
 > **Steamworks Function**: [ISteamRemoteStorage::GetFileCount](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#GetFileCount)
 
-This function gets the total number of local files synchronized by Steam Cloud.
+This function gets the total number of local files synchronised by Steam Cloud.
 
 Used for enumeration with [steam_remote_storage_get_file_name_and_size](remote_storage#steam_remote_storage_get_file_name_and_size).
 
@@ -1539,6 +1573,10 @@ This struct is referenced by the following functions:
 
 This struct holds information passed in a `RemoteStoragePublishedFileSubscribed_t` callback.
 
+This struct is referenced by the following functions:
+
+* [steam_remote_storage_set_callback_published_file_subscribed](remote_storage#steam_remote_storage_set_callback_published_file_subscribed)
+
 <br>
 
 |Member|Type|Description|
@@ -1558,6 +1596,10 @@ This struct holds information passed in a `RemoteStoragePublishedFileSubscribed_
 > **Steamworks Struct**: [ISteamRemoteStorage::RemoteStoragePublishedFileUnsubscribed_t](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#RemoteStoragePublishedFileUnsubscribed_t)
 
 This struct holds information passed in a `RemoteStoragePublishedFileUnsubscribed_t` callback.
+
+This struct is referenced by the following functions:
+
+* [steam_remote_storage_set_callback_published_file_unsubscribed](remote_storage#steam_remote_storage_set_callback_published_file_unsubscribed)
 
 <br>
 

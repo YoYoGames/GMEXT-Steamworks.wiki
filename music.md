@@ -304,9 +304,7 @@ This function gets the current volume of the Steam Music player.
 
 This function sets the function to call when the playback status has changed.
 
-See: [ISteamMusic::PlaybackStatusHasChanged_t](https://partner.steamgames.com/doc/api/ISteamMusic#PlaybackStatusHasChanged_t)
-
-See: [SteamMusicPlaybackStatusHasChanged](music#steammusicplaybackstatushaschanged)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -325,6 +323,20 @@ See: [SteamMusicPlaybackStatusHasChanged](music#steammusicplaybackstatushaschang
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamMusic::PlaybackStatusHasChanged_t](https://partner.steamgames.com/doc/api/ISteamMusic#PlaybackStatusHasChanged_t)
+
+Called when the playback status of the Steam music player changes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamMusicPlaybackStatusHasChanged](music#steammusicplaybackstatushaschanged)|The details of the status change.|
 
 <br>
 
@@ -366,9 +378,7 @@ This function clears the callback function previously set using [steam_music_set
 
 This function sets the function to call when the volume has changed.
 
-See: [ISteamMusic::VolumeHasChanged_t](https://partner.steamgames.com/doc/api/ISteamMusic#VolumeHasChanged_t)
-
-See: [SteamMusicVolumeHasChanged](music#steammusicvolumehaschanged)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -387,6 +397,20 @@ See: [SteamMusicVolumeHasChanged](music#steammusicvolumehaschanged)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamMusic::VolumeHasChanged_t](https://partner.steamgames.com/doc/api/ISteamMusic#VolumeHasChanged_t)
+
+Called when the volume of the Steam music player changes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamMusicVolumeHasChanged](music#steammusicvolumehaschanged)|The new volume.|
 
 <br>
 
@@ -458,6 +482,10 @@ These constants are referenced by the following structs:
 
 This struct holds information about a `ISteamMusic::PlaybackStatusHasChanged_t` callback.
 
+This struct is referenced by the following functions:
+
+* [steam_music_set_callback_playback_status_has_changed](music#steam_music_set_callback_playback_status_has_changed)
+
 <br>
 
 |Member|Type|Description|
@@ -476,6 +504,10 @@ This struct holds information about a `ISteamMusic::PlaybackStatusHasChanged_t` 
 > **Steamworks Struct**: [ISteamMusic::VolumeHasChanged_t](https://partner.steamgames.com/doc/api/ISteamMusic#VolumeHasChanged_t)
 
 This struct holds information about a `ISteamMusic::VolumeHasChanged_t` callback.
+
+This struct is referenced by the following functions:
+
+* [steam_music_set_callback_volume_has_changed](music#steam_music_set_callback_volume_has_changed)
 
 <br>
 

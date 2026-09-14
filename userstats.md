@@ -458,7 +458,7 @@ If you have stats or achievements that you have saved locally but haven't upload
 
 This function gets the icon for an achievement.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that when the icon is not yet available, it is delivered through the callback set with [steam_userstats_set_callback_user_achievement_icon_fetched](userstats#steam_userstats_set_callback_user_achievement_icon_fetched) once fetched.
 
 <br>
 
@@ -480,20 +480,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-**Steamworks Callback**: [ISteamUserStats::UserAchievementIconFetched_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserAchievementIconFetched_t)
-
-Triggered as a result of an achievement icon that has been fetched.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUserStatsAchievementIconFetched](userstats#steamuserstatsachievementiconfetched)|The result of the operation.|
-
-<br>
-
 
 ---
 
@@ -506,8 +492,8 @@ Triggered as a result of an achievement icon that has been fetched.
 This function gets general attributes for an achievement. Currently provides: Name, Description, and Hidden status.
 
 This receives the value from a dictionary/map keyvalue store, so you must provide one of the following keys.
-`"name"` to retrieve the localized achievement name in UTF-8
-`"desc"` to retrieve the localized achievement description in UTF-8
+`"name"` to retrieve the localised achievement name in UTF-8
+`"desc"` to retrieve the localised achievement description in UTF-8
 `"hidden"` for retrieving if an achievement is hidden. Returns "0" when not hidden, "1" when hidden.
 
 This localisation is provided based on the game's language if it's set, otherwise it checks if a localisation is avilable for the users Steam UI Language. If that fails too, then it falls back to English.
@@ -544,9 +530,9 @@ This localisation is provided based on the game's language if it's set, otherwis
 
 This function shows the user a pop-up notification with the current progress of an achievement.
 
-Calling this function will NOT set the progress or unlock the achievement, the game must do that manually by calling [steam_userstats_set_stat_float](userstats#steam_userstats_set_stat_float)/[steam_userstats_set_stat_int](userstats#steam_userstats_set_stat_int)!
+Note that calling this function does not set the progress or unlock the achievement; the game must do that itself by calling [steam_userstats_set_stat_float](userstats#steam_userstats_set_stat_float) or [steam_userstats_set_stat_int](userstats#steam_userstats_set_stat_int).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the outcome is delivered through the callbacks set with [steam_userstats_set_callback_user_stats_stored](userstats#steam_userstats_set_callback_user_stats_stored) and [steam_userstats_set_callback_user_achievement_stored](userstats#steam_userstats_set_callback_user_achievement_stored).
 
 <br>
 
@@ -567,28 +553,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUserStatsUserStatsStored](userstats#steamuserstatsuserstatsstored)|The result of the request to store the user stats.|
-
-<br>
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUserStatsUserAchievementStored](userstats#steamuserstatsuserachievementstored)|The result of the "indicate progress" call.|
 
 <br>
 
@@ -667,7 +631,7 @@ This function asynchronously downloads stats and achievements for the specified 
 
 These stats are not automatically updated; you'll need to call this function again to refresh any data that may have changed.
 
-To keep from using too much memory, a least recently used cache (LRU) is maintained and other users' stats will occasionally be unloaded. When this happens a [UserStatsUnloaded_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsUnloaded_t) callback is sent. After receiving this callback the user's stats will be unavailable until this function is called again.
+To keep from using too much memory, a least recently used cache (LRU) is maintained and other users' stats will occasionally be unloaded. When this happens the callback set with [steam_userstats_set_callback_user_stats_unloaded](userstats#steam_userstats_set_callback_user_stats_unloaded) is called, and the user's stats are unavailable until this function is called again.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -703,20 +667,6 @@ Called when the latest stats and achievements for a user have been received from
 |Key|Type|Description|
 |----|----|----|
 |result|[SteamUserStatsUserStatsReceived](userstats#steamuserstatsuserstatsreceived)|The result of the operation.|
-
-<br>
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamUserStats::UserStatsUnloaded_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsUnloaded_t)
-
-Callback indicating that a user's stats have been unloaded.
-
-Call [steam_userstats_request_user_stats](userstats#steam_userstats_request_user_stats) again before accessing stats for this user.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUserStatsUnloaded](userstats#steamuserstatsunloaded)|The result of the operation.|
 
 <br>
 
@@ -1468,7 +1418,7 @@ Called when the global achievement unlock percentages have been received from th
 
 |Key|Type|Description|
 |----|----|----|
-|result|[SteamUserStatsNumberOfCurrentPlayersResult](userstats#steamuserstatsnumberofcurrentplayersresult)|The result of the operation.|
+|result|[SteamUserStatsGlobalAchievementPercentagesReadyResult](userstats#steamuserstatsglobalachievementpercentagesreadyresult)|The result of the operation.|
 
 <br>
 
@@ -1820,9 +1770,7 @@ This function returns the floating point progress limits (the minimum and maximu
 
 This function sets the function call when the latest stats and achievements for a specific user (including the local user) have been received from the server.
 
-See: [ISteamUserStats::UserStatsReceived_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsReceived_t)
-
-See: [SteamUserStatsUserStatsReceived](userstats#steamuserstatsuserstatsreceived)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1841,6 +1789,20 @@ See: [SteamUserStatsUserStatsReceived](userstats#steamuserstatsuserstatsreceived
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUserStats::UserStatsReceived_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsReceived_t)
+
+Called when the latest stats and achievements for a user have been received from the server.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserStatsUserStatsReceived](userstats#steamuserstatsuserstatsreceived)|The details of the received stats.|
 
 <br>
 
@@ -1882,9 +1844,7 @@ This function clears the callback function previously set using [steam_userstats
 
 This function sets the function to call as a result of a request to store the user stats.
 
-See: [ISteamUserStats::UserStatsStored_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsStored_t)
-
-See: [SteamUserStatsUserStatsStored](userstats#steamuserstatsuserstatsstored)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1903,6 +1863,20 @@ See: [SteamUserStatsUserStatsStored](userstats#steamuserstatsuserstatsstored)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUserStats::UserStatsStored_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsStored_t)
+
+Called when a request to store the user stats has completed.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserStatsUserStatsStored](userstats#steamuserstatsuserstatsstored)|The details of the store operation.|
 
 <br>
 
@@ -1944,9 +1918,7 @@ This function clears the callback function previously set using [steam_userstats
 
 This function sets the function to call as a result of a request to store the achievements on the server, or an "indicate progress" call.
 
-See: [ISteamUserStats::UserAchievementStored_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserAchievementStored_t)
-
-See: [SteamUserStatsUserAchievementStored](userstats#steamuserstatsuserachievementstored)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1965,6 +1937,20 @@ See: [SteamUserStatsUserAchievementStored](userstats#steamuserstatsuserachieveme
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUserStats::UserAchievementStored_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserAchievementStored_t)
+
+Called when a request to store achievements on the server, or an "indicate progress" call, has completed.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserStatsUserAchievementStored](userstats#steamuserstatsuserachievementstored)|The details of the stored achievement.|
 
 <br>
 
@@ -2006,9 +1992,7 @@ This function clears the callback function previously set using [steam_userstats
 
 This function sets the function to call when an achievement icon has been fetched.
 
-See: [ISteamUserStats::UserAchievementIconFetched_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserAchievementIconFetched_t)
-
-See: [SteamUserStatsAchievementIconFetched](userstats#steamuserstatsachievementiconfetched)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2027,6 +2011,20 @@ See: [SteamUserStatsAchievementIconFetched](userstats#steamuserstatsachievementi
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUserStats::UserAchievementIconFetched_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserAchievementIconFetched_t)
+
+Called when an achievement icon requested with [steam_userstats_achievement_icon](userstats#steam_userstats_achievement_icon) has been fetched.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserStatsAchievementIconFetched](userstats#steamuserstatsachievementiconfetched)|The details of the fetched icon.|
 
 <br>
 
@@ -2068,9 +2066,7 @@ This function clears the callback function previously set using [steam_userstats
 
 This function sets the function to call to indicate that a user's stats have been unloaded.
 
-See: [ISteamUserStats::UserStatsUnloaded_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsUnloaded_t)
-
-See: [SteamUserStatsUnloaded](userstats#steamuserstatsunloaded)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2089,6 +2085,20 @@ See: [SteamUserStatsUnloaded](userstats#steamuserstatsunloaded)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUserStats::UserStatsUnloaded_t](https://partner.steamgames.com/doc/api/ISteamUserStats#UserStatsUnloaded_t)
+
+Called when a user's stats have been unloaded.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserStatsUnloaded](userstats#steamuserstatsunloaded)|The user whose stats were unloaded.|
 
 <br>
 
@@ -2394,7 +2404,6 @@ This struct holds information on the current number of players for the current a
 This struct is referenced by the following functions:
 
 * [steam_userstats_number_of_current_players](userstats#steam_userstats_number_of_current_players)
-* [steam_userstats_request_global_achievement_percentages](userstats#steam_userstats_request_global_achievement_percentages)
 
 <br>
 
@@ -2415,6 +2424,10 @@ This struct is referenced by the following functions:
 > **Steamworks Struct**: [ISteamUserStats::GlobalAchievementPercentagesReady_t](https://partner.steamgames.com/doc/api/ISteamUserStats#GlobalAchievementPercentagesReady_t)
 
 This struct holds global achievement unlock percentages that have been received from the server.
+
+This struct is referenced by the following functions:
+
+* [steam_userstats_request_global_achievement_percentages](userstats#steam_userstats_request_global_achievement_percentages)
 
 <br>
 
@@ -2486,7 +2499,7 @@ This struct holds the result of an achievement icon that has been fetched.
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_achievement_icon](userstats#steam_userstats_achievement_icon)
+* [steam_userstats_set_callback_user_achievement_icon_fetched](userstats#steam_userstats_set_callback_user_achievement_icon_fetched)
 
 <br>
 
@@ -2512,7 +2525,7 @@ This struct holds information passed in a `UserStatsUnloaded_t` callback, which 
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_request_user_stats](userstats#steam_userstats_request_user_stats)
+* [steam_userstats_set_callback_user_stats_unloaded](userstats#steam_userstats_set_callback_user_stats_unloaded)
 
 <br>
 
@@ -2536,6 +2549,7 @@ This struct holds the result of stats and achievements for a user having been re
 This struct is referenced by the following functions:
 
 * [steam_userstats_request_user_stats](userstats#steam_userstats_request_user_stats)
+* [steam_userstats_set_callback_user_stats_received](userstats#steam_userstats_set_callback_user_stats_received)
 
 <br>
 
@@ -2560,7 +2574,7 @@ This struct holds the result of a request to store the user stats.
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_indicate_achievement_progress](userstats#steam_userstats_indicate_achievement_progress)
+* [steam_userstats_set_callback_user_stats_stored](userstats#steam_userstats_set_callback_user_stats_stored)
 
 <br>
 
@@ -2584,7 +2598,7 @@ This struct holds the result of a request to store the achievements on the serve
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_indicate_achievement_progress](userstats#steam_userstats_indicate_achievement_progress)
+* [steam_userstats_set_callback_user_achievement_stored](userstats#steam_userstats_set_callback_user_achievement_stored)
 
 <br>
 

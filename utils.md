@@ -242,9 +242,7 @@ This function sets the function to be called when the country of the user change
 
 The country should be updated with [steam_utils_get_ip_country](utils#steam_utils_get_ip_country).
 
-See: [ISteamUtils::IPCountry_t](https://partner.steamgames.com/doc/api/ISteamUtils#IPCountry_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -263,6 +261,18 @@ This callback has no fields.
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::IPCountry_t](https://partner.steamgames.com/doc/api/ISteamUtils#IPCountry_t)
+
+Called when the user's country has changed.
+
+This callback receives no arguments.
 
 <br>
 
@@ -304,9 +314,7 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 This function sets the function to be called when running on a laptop and less than 10 minutes of battery is left. The callback then fires every minute afterwards.
 
-See: [ISteamUtils::LowBatteryPower_t](https://partner.steamgames.com/doc/api/ISteamUtils#LowBatteryPower_t)
-
-See: [SteamUtilsLowBatteryPower](utils#steamutilslowbatterypower)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -325,6 +333,20 @@ See: [SteamUtilsLowBatteryPower](utils#steamutilslowbatterypower)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::LowBatteryPower_t](https://partner.steamgames.com/doc/api/ISteamUtils#LowBatteryPower_t)
+
+Called when the device is running on battery with less than 10 minutes left, and then once per minute.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUtilsLowBatteryPower](utils#steamutilslowbatterypower)|The remaining battery time.|
 
 <br>
 
@@ -366,9 +388,7 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 This function sets the function to be called when a SteamAPICall_t has completed (or failed).
 
-See: [ISteamUtils::SteamAPICallCompleted_t](https://partner.steamgames.com/doc/api/ISteamUtils#SteamAPICallCompleted_t)
-
-See: [SteamUtilsSteamApiCallCompleted](utils#steamutilssteamapicallcompleted)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -387,6 +407,20 @@ See: [SteamUtilsSteamApiCallCompleted](utils#steamutilssteamapicallcompleted)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::SteamAPICallCompleted_t](https://partner.steamgames.com/doc/api/ISteamUtils#SteamAPICallCompleted_t)
+
+Called when a Steam API call has completed or failed.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUtilsSteamApiCallCompleted](utils#steamutilssteamapicallcompleted)|The details of the completed call.|
 
 <br>
 
@@ -428,9 +462,7 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 This function sets the function to be called after the device returns from sleep/suspend mode.
 
-See: [ISteamUtils::AppResumingFromSuspend_t](https://partner.steamgames.com/doc/api/ISteamUtils#AppResumingFromSuspend_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -449,6 +481,18 @@ This callback has no fields.
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::AppResumingFromSuspend_t](https://partner.steamgames.com/doc/api/ISteamUtils#AppResumingFromSuspend_t)
+
+Called after the device returns from sleep or suspend mode.
+
+This callback receives no arguments.
 
 <br>
 
@@ -490,9 +534,7 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 This function sets the function to be called when Steam wants to shutdown.
 
-See: [ISteamUtils::SteamShutdown_t](https://partner.steamgames.com/doc/api/ISteamUtils#SteamShutdown_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -511,6 +553,18 @@ This callback has no fields.
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::SteamShutdown_t](https://partner.steamgames.com/doc/api/ISteamUtils#SteamShutdown_t)
+
+Called when Steam wants to shut down.
+
+This callback receives no arguments.
 
 <br>
 
@@ -958,7 +1012,7 @@ The overlay process could take a few seconds to start & hook the game process, s
 This function checks if Steam & the Steam Overlay are running in Big Picture mode.
 
 Games must be launched through the Steam client to enable the Big Picture overlay.
-During development, a game can be added as a non-Steam game to the developer's library to test this feature.
+During development, you can add the game as a non-Steam game to your library to test this feature.
 
 <br>
 
@@ -1097,7 +1151,7 @@ This function checks if an API Call is completed. Provides the backend of the Ca
 
 > **Steamworks Function**: [ISteamUtils::InitFilterText](https://partner.steamgames.com/doc/api/ISteamUtils#InitFilterText)
 
-This function initializes text filtering, loading dictionaries for the language the game is running in.
+This function initialises text filtering, loading dictionaries for the language the game is running in.
 
 <br>
 
@@ -1483,9 +1537,7 @@ This function sets the game launcher mode, so that Steam Input translates contro
 
 This function sets the function to be called when big picture gamepad text input has been closed.
 
-See: [ISteamUtils::GamepadTextInputDismissed_t](https://partner.steamgames.com/doc/api/ISteamUtils#GamepadTextInputDismissed_t)
-
-See: [SteamUtilsGamepadTextInputDismissed](utils#steamutilsgamepadtextinputdismissed)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1504,6 +1556,20 @@ See: [SteamUtilsGamepadTextInputDismissed](utils#steamutilsgamepadtextinputdismi
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::GamepadTextInputDismissed_t](https://partner.steamgames.com/doc/api/ISteamUtils#GamepadTextInputDismissed_t)
+
+Called when the Big Picture gamepad text input has been closed.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUtilsGamepadTextInputDismissed](utils#steamutilsgamepadtextinputdismissed)|The details of the dismissed input.|
 
 <br>
 
@@ -1545,9 +1611,7 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 This function sets the function to be called when the floating keyboard invoked from [steam_utils_show_floating_gamepad_text_input](utils#steam_utils_show_floating_gamepad_text_input) has been closed.
 
-See: [ISteamUtils::FloatingGamepadTextInputDismissed_t](https://partner.steamgames.com/doc/api/ISteamUtils#FloatingGamepadTextInputDismissed_t)
-
-This callback has no fields. Unlike [steam_utils_show_gamepad_text_input](utils#steam_utils_show_gamepad_text_input)'s full-screen dialog, the floating keyboard sends OS keyboard keys directly to whatever text field the game itself has focused - Steam never sees the typed text, so there is no way to query it or know whether it was submitted or canceled. This is purely a "the floating keyboard just closed" notification.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1566,6 +1630,18 @@ This callback has no fields. Unlike [steam_utils_show_gamepad_text_input](utils#
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUtils::FloatingGamepadTextInputDismissed_t](https://partner.steamgames.com/doc/api/ISteamUtils#FloatingGamepadTextInputDismissed_t)
+
+Called when the floating keyboard opened with [steam_utils_show_floating_gamepad_text_input](utils#steam_utils_show_floating_gamepad_text_input) has been closed.
+
+This callback receives no arguments.
 
 <br>
 
@@ -1605,11 +1681,11 @@ This function clears the callback previously set with [steam_utils_set_callback_
 
 > **Steamworks Function**: [ISteamUtils::SetWarningMessageHook](https://partner.steamgames.com/doc/api/ISteamUtils#SetWarningMessageHook)
 
-This function sets a warning message hook to receive SteamAPI warnings and info messages in a callback function.
+This function sets the function to be called with every warning and info message the Steam API emits.
 
-The callback will receive a struct with members defined in [SteamUtilsWarningMessage](utils#steamutilswarningmessage).
+The callback is called directly after the API function that generated the message.
 
-Callbacks will occur directly after the API function is called that generated the warning or message
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1621,13 +1697,27 @@ Callbacks will occur directly after the API function is called that generated th
 
 |Argument|Type|Description|
 |----|----|----|
-|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when a SteamAPI warning or info message is received.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when a Steam API warning or info message is received.|
 
 <br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: N / A
+
+Called once per warning or info message emitted by the Steam API.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUtilsWarningMessage](utils#steamutilswarningmessage)|The severity and text of the message.|
 
 <br>
 
@@ -1846,6 +1936,10 @@ This struct is referenced by the following functions:
 
 This struct holds information about the battery power left.
 
+This struct is referenced by the following functions:
+
+* [steam_utils_set_callback_low_battery_power](utils#steam_utils_set_callback_low_battery_power)
+
 <br>
 
 |Member|Type|Description|
@@ -1864,6 +1958,10 @@ This struct holds information about the battery power left.
 > **Steamworks Struct**: [ISteamUtils::SteamAPICallCompleted_t](https://partner.steamgames.com/doc/api/ISteamUtils#SteamAPICallCompleted_t)
 
 This struct holds information passed in a `ISteamUtils::SteamAPICallCompleted_t` callback.
+
+This struct is referenced by the following functions:
+
+* [steam_utils_set_callback_steam_api_call_completed](utils#steam_utils_set_callback_steam_api_call_completed)
 
 <br>
 
@@ -1934,11 +2032,15 @@ This struct is referenced by the following functions:
 
 This struct holds information returned in a `ISteamUtils::GamepadTextInputDismissed_t` callback, which is called when the Big Picture gamepad text input has been closed.
 
+This struct is referenced by the following functions:
+
+* [steam_utils_set_callback_gamepad_text_input_dismissed](utils#steam_utils_set_callback_gamepad_text_input_dismissed)
+
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|submitted|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` if user entered & accepted text (Call [steam_utils_get_entered_gamepad_text_input](utils#steam_utils_get_entered_gamepad_text_input) to receive the text), `false` if input was canceled.|
+|submitted|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` if the user entered and accepted text (call [steam_utils_get_entered_gamepad_text_input](utils#steam_utils_get_entered_gamepad_text_input) to receive it), otherwise `false`.|
 |submitted_text_length|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The length in bytes if there was text submitted.|
 
 <br>
@@ -1953,6 +2055,10 @@ This struct holds information returned in a `ISteamUtils::GamepadTextInputDismis
 > **Steamworks Struct**: N / A
 
 This struct holds information passed in a warning message callback.
+
+This struct is referenced by the following functions:
+
+* [steam_utils_set_callback_warning_message](utils#steam_utils_set_callback_warning_message)
 
 <br>
 

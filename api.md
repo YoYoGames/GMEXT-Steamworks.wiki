@@ -108,7 +108,15 @@ This function returns whether the Steam API is currently initialised or not.
 
 > **Steamworks Function**: [SteamAPI_Init](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init)
 
-This function initialises the Steamworks API and returns if this was successful or not.
+This function initialises the Steamworks API for the given app ID and returns whether that succeeded. If the API is already initialised it returns `true` immediately; if it fails, the reason is available from [steam_api_last_error](api#steam_api_last_error).
+
+The extension calls this function itself before the first frame, with the Application ID set in the Extension Options (see [Extension Options](extension_options)), so you do not normally need to call it. It is only useful to retry after the automatic initialisation failed, e.g. because the Steam client was not running.
+
+With the Debug extension option enabled, a `steam_appid.txt` file holding the app ID is written next to the executable so the game can run outside Steam. Otherwise, that file is removed and, if the game was not launched through Steam, it is relaunched through Steam and the current process exits (see [steam_api_restart_app_if_necessary](api#steam_api_restart_app_if_necessary)).
+
+> [!NOTE]
+>
+>  This function is hidden from code completion, since the automatic initialisation covers the normal case.
 
 <br>
 
@@ -120,7 +128,7 @@ This function initialises the Steamworks API and returns if this was successful 
 
 |Argument|Type|Description|
 |----|----|----|
-|own_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID.|
+|own_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID of the game.|
 
 <br>
 
@@ -168,9 +176,15 @@ Most Steamworks API functions allocate a small amount of thread-local memory for
 
 > **Steamworks Function**: [SteamAPI_RestartAppIfNecessary](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_RestartAppIfNecessary)
 
-This function checks if your executable was launched through Steam and relaunches it through Steam if it wasn't.
+This function checks whether the executable was launched through Steam and, if it was not, relaunches it through Steam. It returns `true` when a relaunch was started, in which case the current process should exit; `false` means the game is already running under Steam and can continue.
+
+The extension performs this check itself as part of the automatic initialisation (unless the Debug extension option is enabled), so you do not normally need to call it.
 
 See [Initialization and Shutdown](https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown) for additional information.
+
+> [!NOTE]
+>
+>  This function is hidden from code completion, since the automatic initialisation covers the normal case.
 
 <br>
 
@@ -182,7 +196,7 @@ See [Initialization and Shutdown](https://partner.steamgames.com/doc/sdk/api#ini
 
 |Argument|Type|Description|
 |----|----|----|
-|own_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID.|
+|own_app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID of the game.|
 
 <br>
 
@@ -201,15 +215,15 @@ See [Initialization and Shutdown](https://partner.steamgames.com/doc/sdk/api#ini
 
 > **Steamworks Function**: [SteamAPI_RunCallbacks](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_RunCallbacks)
 
-This function dispatches callbacks and call results to all of the registered listeners.
+This function dispatches the pending Steam callbacks and call results to the functions registered for them.
 
-It's best to call this at >10Hz, the more time between calls, the more potential latency between receiving events or results from the Steamworks API. Most games call this once per render-frame. All registered listener functions will be invoked during this call, in the caller's thread context.
+You must call this function regularly: no callback set with any of the `steam_*_set_callback_*` functions, and no callback passed to an asynchronous function, is called until you do. Every registered callback runs during this call, on the calling thread.
+
+You should call it at least ten times per second, as the time between calls adds latency to every event and result. Most games call it once per frame, from the [Step Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm) of a persistent controller object.
 
 > [!WARNING]
 >
->  This function is required to be called in order for the Steamworks extension to work. Certain callbacks are only triggered when you call this function. We recommend you place this function in a persistent controller object that calls it inside its [Step Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+>  If this function is never called the extension appears to work but no callback ever fires.
 
 <br>
 
@@ -227,33 +241,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamUser::SteamServersConnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersConnected_t)
-
-Called when a connection to the Steam back-end has been established.
-This means the Steam client now has a working connection to the Steam servers. Usually this will have occurred before the game has launched, and should only be seen if the user has dropped connection due to a networking issue or a Steam server update.
-
-This callback has no fields.
-
-<br>
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamUser::SteamServersDisconnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersDisconnected_t)
-
-Called if the client has lost connection to the Steam servers.
-
-Real-time services will be disabled until a matching [SteamServersConnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersConnected_t) has been posted.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamApiResult](api#steamapiresult)|The reason we were disconnected from Steam.|
-
-<br>
-
 
 ---
 
@@ -263,15 +250,11 @@ Real-time services will be disabled until a matching [SteamServersConnected_t](h
 
 > **Steamworks Function**: [SteamAPI_Shutdown](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Shutdown)
 
-This function shuts down the Steamworks API, releases pointers and frees memory.
+This function shuts down the Steamworks API: it clears every registered callback, releases the API's resources and marks the API as no longer initialised. It does nothing when the API is not initialised.
 
-You should call this during process shutdown if possible.
+The extension calls this function itself when the game ends, so you do not normally need to call it. Calling it earlier stops every Steam feature until [steam_api_init](api#steam_api_init) is called again.
 
-This will not unhook the [Steam overlay](https://partner.steamgames.com/doc/features/overlay) from your game as there's no guarantee that your rendering API is done using it.
-
-> [!WARNING]
->
->  This function is required to be called in order for the Steamworks extension to work. We recommend you place this function in the [Game End Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Other_Events.htm) of a controller object. You need to check if this is not a [game_restart](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/General_Game_Control/game_restart.htm).
+Note that this does not unhook the [Steam overlay](https://partner.steamgames.com/doc/features/overlay) from the game, as there is no guarantee that the rendering API has finished using it.
 
 <br>
 
@@ -345,7 +328,7 @@ These constants are referenced by the following structs:
 |`InvalidVersion`|The client and server are not the same version.|
 |`Generic`|Generic.|
 |`NotLoggedOn`|The client is not logged on.|
-|`NoLicense`|The client does not have a license to play this game.|
+|`NoLicense`|The client does not have a licence to play this game.|
 |`Cheater`|The client is VAC banned.|
 |`LoggedInElsewhere`|The client is logged in elsewhere.|
 |`UnknownText`|UnknownText.|
@@ -518,8 +501,8 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`HasLicense`|The user has a license for specified app.|
-|`DoesNotHaveLicense`|The user does not have a license for the specified app.|
+|`HasLicense`|The user has a licence for specified app.|
+|`DoesNotHaveLicense`|The user does not have a licence for the specified app.|
 |`NoAuth`|The user has not been authenticated.|
 
 <br>
@@ -546,7 +529,7 @@ These constants are referenced by the following structs:
 |Member|Description|
 |----|----|
 |`Ok`|The call has completed successfully.|
-|`NotInitialized`|The Steam Voice interface has not been initialized.|
+|`NotInitialized`|The Steam Voice interface has not been initialised.|
 |`NotRecording`|Steam Voice is not currently recording.|
 |`NoData`|There is no voice data available.|
 |`BufferTooSmall`|The provided buffer is too small to receive the data.|
@@ -571,9 +554,7 @@ This enum holds the possible Steam error result codes.
 
 These constants are referenced by the following functions:
 
-* [steam_api_run_callbacks](api#steam_api_run_callbacks)
 * [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status)
-* [steam_inventory_request_prices](inventory#steam_inventory_request_prices)
 * [steam_networking_sockets_accept_connection](networking#steam_networking_sockets_accept_connection)
 * [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection)
 * [steam_networking_sockets_flush_messages_on_connection](networking#steam_networking_sockets_flush_messages_on_connection)
@@ -681,11 +662,11 @@ These constants are referenced by the following structs:
 |`ContentVersion`|A Version mismatch in content transmitted within the Steam protocol.|
 |`TryAnotherCM`|The current CM can't service the user making a request, user should try another.|
 |`PasswordRequiredToKickSession`|You are already logged in elsewhere, this cached credential login has failed.|
-|`AlreadyLoggedInElsewhere`|The user is logged in elsewhere. (Use `SteamApiResult.LoggedInElsewhere` instead!)|
+|`AlreadyLoggedInElsewhere`|The user is logged in elsewhere. (Use `SteamApiResult.LoggedInElsewhere` instead.)|
 |`Suspended`|Long running operation has suspended/paused. (e.g. content download.)|
-|`Cancelled`|Operation has been canceled, typically by user. (e.g. a content download.)|
-|`DataCorruption`|Operation canceled because data is ill formed or unrecoverable.|
-|`DiskFull`|Operation canceled - not enough disk space.|
+|`Cancelled`|Operation has been cancelled, typically by user. (e.g. a content download.)|
+|`DataCorruption`|Operation cancelled because data is ill formed or unrecoverable.|
+|`DiskFull`|Operation cancelled - not enough disk space.|
 |`RemoteCallFailed`|The remote or IPC call has failed.|
 |`PasswordUnset`|Password could not be verified as it's unset server side.|
 |`ExternalAccountUnlinked`|External account (PSN, Facebook...) is not linked to a Steam account.|
@@ -699,7 +680,7 @@ These constants are referenced by the following structs:
 |`InvalidLoginAuthCode`|Account login denied due to auth code invalid.|
 |`AccountLogonDeniedNoMail`|Account login denied due to 2nd factor auth failure - and no mail has been sent.|
 |`HardwareNotCapableOfIPT`|The user's hardware does not support Intel's Identity Protection Technology (IPT).|
-|`IPTInitError`|Intel's Identity Protection Technology (IPT) has failed to initialize.|
+|`IPTInitError`|Intel's Identity Protection Technology (IPT) has failed to initialise.|
 |`ParentalControlRestricted`|Operation failed due to parental control restrictions for current user.|
 |`FacebookQueryError`|Facebook query returned an error.|
 |`ExpiredLoginAuthCode`|Account login denied due to an expired auth code.|
@@ -710,14 +691,14 @@ These constants are referenced by the following structs:
 |`BadResponse`|Bad Response due to a Parse failure, missing field, etc.|
 |`RequirePasswordReEntry`|The user cannot complete the action until they re-enter their password.|
 |`ValueOutOfRange`|The value entered is outside the acceptable range.|
-|`UnexpectedError`|Something happened that we didn't expect to ever happen.|
+|`UnexpectedError`|Something happened that was never expected to happen.|
 |`Disabled`|The requested service has been configured to be unavailable.|
 |`InvalidCEGSubmission`|The files submitted to the CEG server are not valid.|
 |`RestrictedDevice`|The device being used is not allowed to perform this action.|
 |`RegionLocked`|The action could not be complete because it is region restricted.|
 |`RateLimitExceeded`|Temporary rate limit exceeded, try again later, different from `SteamApiResult.LimitExceeded` which may be permanent.|
 |`AccountLoginDeniedNeedTwoFactor`|Need two-factor code to login.|
-|`ItemDeleted`|The thing we're trying to access has been deleted.|
+|`ItemDeleted`|The item being accessed has been deleted.|
 |`AccountLoginDeniedThrottle`|Login attempt failed, try to throttle response to possible attacker.|
 |`TwoFactorCodeMismatch`|Two factor authentication (Steam Guard) code is incorrect.|
 |`TwoFactorActivationCodeMismatch`|The activation code for two-factor authentication (Steam Guard) didn't match.|
@@ -735,11 +716,11 @@ These constants are referenced by the following structs:
 |`NeedCaptcha`|The user needs to provide a valid captcha.|
 |`GSLTDenied`|A game server login token owned by this token's owner has been banned.|
 |`GSOwnerDenied`|Game server owner is denied for some other reason such as account locked, community ban, vac ban, missing phone, etc.|
-|`InvalidItemType`|The type of thing we were requested to act on is invalid.|
+|`InvalidItemType`|The type of the item to act on is invalid.|
 |`IPBanned`|The IP address has been banned from taking this action.|
 |`GSLTExpired`|This Game Server Login Token (GSLT) has expired from disuse; it can be reset for use.|
 |`InsufficientFunds`|User doesn't have enough wallet funds to complete the action.|
-|`TooManyPending`|There are too many of this thing pending already|
+|`TooManyPending`|There are too many of this item pending already.|
 |`NoSiteLicensesFound`|NoSiteLicensesFound.|
 |`WGNetworkSendExceeded`|WGNetworkSendExceeded.|
 |`AccountNotFriends`|AccountNotFriends.|
@@ -787,11 +768,11 @@ These constants are referenced by the following structs:
 |----|----|
 |`OK`|Steam has verified the user is online, the ticket is valid and ticket has not been reused.|
 |`UserNotConnectedToSteam`|The user in question is not connected to Steam.|
-|`NoLicenseOrExpired`|The user doesn't have a license for this App ID or the ticket has expired.|
+|`NoLicenseOrExpired`|The user doesn't have a licence for this App ID or the ticket has expired.|
 |`VACBanned`|The user is VAC banned for this game.|
 |`LoggedInElseWhere`|The user account has logged in elsewhere and the session containing the game instance has been disconnected.|
 |`VACCheckTimedOut`|VAC has been unable to perform anti-cheat checks on this user.|
-|`AuthTicketCanceled`|The ticket has been canceled by the issuer.|
+|`AuthTicketCanceled`|The ticket has been cancelled by the issuer.|
 |`AuthTicketInvalidAlreadyUsed`|This ticket has already been used, it is not valid.|
 |`AuthTicketInvalid`|This ticket is not from a user instance currently connected to Steam.|
 |`PublisherIssuedBan`|The user is banned for this game. The ban came via the web api and not VAC.|
@@ -846,7 +827,9 @@ These constants are referenced by the following structs:
 
 # macros
 
+> **Steamworks Constants**: [steam_api.h](https://partner.steamgames.com/doc/api/steam_api#constants)
 
+These macros hold the constant values that the Steamworks SDK defines for the client API, under the same names with a `STEAM_` prefix.
 
 <br>
 

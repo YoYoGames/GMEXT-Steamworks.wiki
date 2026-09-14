@@ -176,7 +176,7 @@ This function checks if the user owns a specific DLC and if the DLC is installed
 
 > **Steamworks Function**: [ISteamApps::BIsLowViolence](https://partner.steamgames.com/doc/api/ISteamApps#BIsLowViolence)
 
-This function checks if the license owned by the user provides low violence depots.
+This function checks if the licence owned by the user provides low violence depots.
 
 Low violence depots are useful for copies sold in countries that have content restrictions.
 
@@ -196,7 +196,7 @@ See also: [Depot Mounting Rules](https://partner.steamgames.com/doc/store/applic
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-`true` if the license owned by the user provides low violence depots; otherwise, `false`.
+`true` if the licence owned by the user provides low violence depots; otherwise, `false`.
 
 <br>
 
@@ -273,9 +273,9 @@ Only use this if you need to check ownership of another game related to yours, a
 
 > **Steamworks Function**: [ISteamApps::BIsSubscribedFromFamilySharing](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribedFromFamilySharing)
 
-This function checks if the active user is accessing the current app ID via a temporary Family Shared license owned by another user.
+This function checks if the active user is accessing the current app ID via a temporary Family Shared licence owned by another user.
 
-If you need to determine the Steam ID of the permanent owner of the license, use [steam_apps_get_app_owner](apps#steam_apps_get_app_owner).
+If you need to determine the Steam ID of the permanent owner of the licence, use [steam_apps_get_app_owner](apps#steam_apps_get_app_owner).
 
 <br>
 
@@ -905,7 +905,7 @@ Parameter names starting with an underscore `"_"` are reserved for Steam feature
 
 |Argument|Type|Description|
 |----|----|----|
-|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The launch key to test for. Ex: `"param1"`|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The launch key to test for, e.g. `"param1"`.|
 
 <br>
 
@@ -928,7 +928,7 @@ The value associated with the key provided, or an empty string (`""`) if the spe
 
 This function allows you to install an optional DLC.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the result is delivered through the callback set with [steam_apps_set_callback_dlc_installed](apps#steam_apps_set_callback_dlc_installed).
 
 <br>
 
@@ -947,20 +947,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > N/A
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamApps::DlcInstalled_t](https://partner.steamgames.com/doc/api/ISteamApps#DlcInstalled_t)
-
-Triggered after the current user gains ownership of DLC and that DLC is installed.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamAppsDlcInstalled](apps#steamappsdlcinstalled)|The result of the operation.|
 
 <br>
 
@@ -1039,9 +1025,7 @@ This function allows you to uninstall an optional DLC.
 
 This function sets the callback function to be triggered after the current user gains ownership of DLC and that DLC is installed.
 
-See: [ISteamApps::InstallDLC](https://partner.steamgames.com/doc/api/ISteamApps#InstallDLC)
-
-See: [SteamAppsDlcInstalled](apps#steamappsdlcinstalled)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1060,6 +1044,20 @@ See: [SteamAppsDlcInstalled](apps#steamappsdlcinstalled)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamApps::DlcInstalled_t](https://partner.steamgames.com/doc/api/ISteamApps#DlcInstalled_t)
+
+Called after the current user gains ownership of a DLC and that DLC is installed.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamAppsDlcInstalled](apps#steamappsdlcinstalled)|The details of the installed DLC.|
 
 <br>
 
@@ -1281,7 +1279,7 @@ This struct holds information received after the current user gains ownership of
 
 This struct is referenced by the following functions:
 
-* [steam_apps_install_dlc](apps#steam_apps_install_dlc)
+* [steam_apps_set_callback_dlc_installed](apps#steam_apps_set_callback_dlc_installed)
 
 <br>
 

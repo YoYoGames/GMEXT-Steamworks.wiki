@@ -164,7 +164,7 @@ When the multiplayer session terminates you must call [steam_user_end_auth_sessi
 
 See also: [User Authentication and Ownership](https://partner.steamgames.com/doc/features/auth)
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the validation result is delivered through the callback set with [steam_user_set_callback_validate_auth_ticket_response](user#steam_user_set_callback_validate_auth_ticket_response).
 
 <br>
 
@@ -186,20 +186,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [SteamUserBeginAuthSessionResult](user#steamuserbeginauthsessionresult)
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
-
-Called when an auth ticket has been validated.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)|The result of the operation.|
 
 <br>
 
@@ -534,7 +520,7 @@ After calling this you can send the ticket to the entity where they can then cal
 >
 >  This API can not be used to create a ticket for use by the [ISteamUserAuth::AuthenticateUserTicket](https://partner.steamgames.com/doc/webapi/ISteamUserAuth#AuthenticateUserTicket) Web API. Use the [steam_user_request_auth_ticket_for_web_api](user#steam_user_request_auth_ticket_for_web_api) call instead.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the ticket is only ready to be sent once the callback set with [steam_user_set_callback_get_auth_session_ticket_response](user#steam_user_set_callback_get_auth_session_ticket_response) has fired for it.
 
 <br>
 
@@ -555,20 +541,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [SteamUserAuthSessionTicket](user#steamuserauthsessionticket)
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamUser::GetAuthSessionTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#GetAuthSessionTicketResponse_t)
-
-Result when creating an auth session ticket.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUserGetAuthSessionTicketResponse](user#steamusergetauthsessionticketresponse)|The result of the operation.|
 
 <br>
 
@@ -817,7 +789,7 @@ See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more in
 
 # steam_user_get_voice
 
-> **Stermworks Function**: [ISteamUser::GetVoice](https://partner.steamgames.com/doc/api/ISteamUser#GetVoice)
+> **Steamworks Function**: [ISteamUser::GetVoice](https://partner.steamgames.com/doc/api/ISteamUser#GetVoice)
 
 This function reads captured audio data from the microphone buffer.
 
@@ -829,7 +801,7 @@ It is recommended that you pass in an 8 kilobytes or larger destination buffer f
 
 > [!NOTE]
 >
->  Uncompressed" audio is a deprecated feature and should not be used by most applications. It is raw single-channel 16-bit PCM wave data which may have been run through preprocessing filters and/or had silence removed, so the uncompressed audio could have a shorter duration than you expect. There may be no data at all during long periods of silence. Also, fetching uncompressed audio will cause [steam_user_get_voice](user#steam_user_get_voice) to discard any leftover compressed audio, so you must fetch both types at once. Finally, [steam_user_get_available_voice](user#steam_user_get_available_voice) is not precisely accurate when the uncompressed size is requested. So if you really need to use uncompressed audio, you should call [steam_user_get_voice](user#steam_user_get_voice) GetVoice frequently with two very large (20KiB+) output buffers instead of trying to allocate perfectly-sized buffers. But most applications should ignore all of these details and simply leave the "uncompressed" parameters as 0.
+>  "Uncompressed" audio is a deprecated feature and should not be used by most applications. It is raw single-channel 16-bit PCM wave data which may have been run through preprocessing filters and/or had silence removed, so the uncompressed audio could have a shorter duration than you expect. There may be no data at all during long periods of silence. Also, fetching uncompressed audio will cause [steam_user_get_voice](user#steam_user_get_voice) to discard any leftover compressed audio, so you must fetch both types at once. Finally, [steam_user_get_available_voice](user#steam_user_get_available_voice) is not precisely accurate when the uncompressed size is requested. So if you really need to use uncompressed audio, you should call [steam_user_get_voice](user#steam_user_get_voice) GetVoice frequently with two very large (20KiB+) output buffers instead of trying to allocate perfectly-sized buffers. Most applications should ignore all of these details and leave the "uncompressed" parameters as 0.
 
 See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
 
@@ -1128,7 +1100,7 @@ Called when the user's playtime/duration-control information has been received (
 
 This function requests a URL that authenticates an in-game browser for store checkout, then redirects.
 
-As long as the in-game browser accepts and handles session cookies, Steam microtransaction checkout pages will automatically recognize the user instead of presenting a login page.
+As long as the in-game browser accepts and handles session cookies, Steam microtransaction checkout pages will automatically recognise the user instead of presenting a login page.
 
 > [!NOTE]
 >
@@ -1136,7 +1108,7 @@ As long as the in-game browser accepts and handles session cookies, Steam microt
 
 > [!NOTE]
 >
->  The resulting authorization cookie has an expiration time of one day, so it would be a good idea to request and visit a new auth URL every 12 hours.
+>  The resulting authorisation cookie has an expiration time of one day, so it would be a good idea to request and visit a new auth URL every 12 hours.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -1300,9 +1272,7 @@ This can only be called after sending the user's auth ticket to [ISteamGameServe
 
 This function sets the function to be called when a connection to the Steam servers is established.
 
-See: [ISteamUser::SteamServersConnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersConnected_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1321,6 +1291,18 @@ This callback has no fields.
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::SteamServersConnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersConnected_t)
+
+Called when a connection to the Steam servers has been established.
+
+This callback receives no arguments.
 
 <br>
 
@@ -1362,9 +1344,7 @@ This function clears the callback previously set with [steam_user_set_callback_s
 
 This function sets the function to be called when a connection attempt has failed.
 
-See: [ISteamUser::SteamServerConnectFailure_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServerConnectFailure_t)
-
-See: [SteamUserSteamServerConnectFailure](user#steamusersteamserverconnectfailure)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1383,6 +1363,20 @@ See: [SteamUserSteamServerConnectFailure](user#steamusersteamserverconnectfailur
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::SteamServerConnectFailure_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServerConnectFailure_t)
+
+Called when a connection attempt to the Steam servers has failed.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserSteamServerConnectFailure](user#steamusersteamserverconnectfailure)|The details of the failure.|
 
 <br>
 
@@ -1424,9 +1418,7 @@ This function clears the callback previously set with [steam_user_set_callback_s
 
 This function sets the function to be called if the client has lost connection to the Steam servers.
 
-See: [ISteamUser::SteamServersDisconnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersDisconnected_t)
-
-See: [SteamUserSteamServersDisconnected](user#steamusersteamserversdisconnected)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1445,6 +1437,20 @@ See: [SteamUserSteamServersDisconnected](user#steamusersteamserversdisconnected)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::SteamServersDisconnected_t](https://partner.steamgames.com/doc/api/ISteamUser#SteamServersDisconnected_t)
+
+Called when the client has lost its connection to the Steam servers.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserSteamServersDisconnected](user#steamusersteamserversdisconnected)|The reason for the disconnection.|
 
 <br>
 
@@ -1486,9 +1492,7 @@ This function clears the callback previously set with [steam_user_set_callback_s
 
 This function sets the function to be called when a message is sent by the Steam server to the client telling it to disconnect from the specified game server, which it may be in the process of or already connected to. The game client should immediately disconnect upon receiving this message.
 
-See: [ISteamUser::ClientGameServerDeny_t](https://partner.steamgames.com/doc/api/ISteamUser#ClientGameServerDeny_t)
-
-See: [SteamUserClientGameServerDeny](user#steamuserclientgameserverdeny)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1507,6 +1511,20 @@ See: [SteamUserClientGameServerDeny](user#steamuserclientgameserverdeny)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::ClientGameServerDeny_t](https://partner.steamgames.com/doc/api/ISteamUser#ClientGameServerDeny_t)
+
+Called when the Steam servers tell the client to disconnect from the given game server.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserClientGameServerDeny](user#steamuserclientgameserverdeny)|The details of the denial.|
 
 <br>
 
@@ -1546,11 +1564,9 @@ This function clears the callback previously set with [steam_user_set_callback_c
 
 > **Steamworks Function**: N / A
 
-This function sets the function to be called whenever the user's licenses (owned packages) changes.
+This function sets the function to be called whenever the user's licences (owned packages) changes.
 
-See: [ISteamUser::LicensesUpdated_t](https://partner.steamgames.com/doc/api/ISteamUser#LicensesUpdated_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1562,13 +1578,25 @@ This callback has no fields.
 
 |Argument|Type|Description|
 |----|----|----|
-|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when the user's licenses (owned packages) change.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when the user's licences (owned packages) change.|
 
 <br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::LicensesUpdated_t](https://partner.steamgames.com/doc/api/ISteamUser#LicensesUpdated_t)
+
+Called whenever the user's licences (owned packages) change.
+
+This callback receives no arguments.
 
 <br>
 
@@ -1608,11 +1636,9 @@ This function clears the callback previously set with [steam_user_set_callback_l
 
 > **Steamworks Function**: N / A
 
-This function sets the function to be called when a user has responded to a microtransaction authorization request.
+This function sets the function to be called when a user has responded to a microtransaction authorisation request.
 
-See: [ISteamUser::MicroTxnAuthorizationResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#MicroTxnAuthorizationResponse_t)
-
-See: [SteamUserMicroTxnAuthorizationResponse](user#steamusermicrotxnauthorizationresponse)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1624,13 +1650,27 @@ See: [SteamUserMicroTxnAuthorizationResponse](user#steamusermicrotxnauthorizatio
 
 |Argument|Type|Description|
 |----|----|----|
-|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when the user responds to a microtransaction authorization request.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to be called when the user responds to a microtransaction authorisation request.|
 
 <br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::MicroTxnAuthorizationResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#MicroTxnAuthorizationResponse_t)
+
+Called when the user has responded to a microtransaction authorisation request.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserMicroTxnAuthorizationResponse](user#steamusermicrotxnauthorizationresponse)|The details of the response.|
 
 <br>
 
@@ -1672,9 +1712,7 @@ This function clears the callback previously set with [steam_user_set_callback_m
 
 This function sets the function to call when an auth session ticket has been created.
 
-See: [ISteamUser::GetAuthSessionTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#GetAuthSessionTicketResponse_t)
-
-See: [SteamUserGetAuthSessionTicketResponse](user#steamusergetauthsessionticketresponse)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1693,6 +1731,20 @@ See: [SteamUserGetAuthSessionTicketResponse](user#steamusergetauthsessionticketr
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::GetAuthSessionTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#GetAuthSessionTicketResponse_t)
+
+Called when a ticket requested with [steam_user_get_auth_session_ticket](user#steam_user_get_auth_session_ticket) is ready to be used.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserGetAuthSessionTicketResponse](user#steamusergetauthsessionticketresponse)|The details of the ticket.|
 
 <br>
 
@@ -1734,9 +1786,7 @@ This function clears the callback previously set with [steam_user_set_callback_g
 
 This function sets the function to be called when an auth ticket has been validated.
 
-See: [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
-
-See: [SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -1755,6 +1805,20 @@ See: [SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketrespo
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
+
+Called when an auth ticket passed to [steam_user_begin_auth_session](user#steam_user_begin_auth_session) has been validated, and again if its status changes later.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)|The details of the validation.|
 
 <br>
 
@@ -1920,7 +1984,7 @@ These constants are referenced by the following functions:
 |`VotedOn`|List of files the user has voted on. Includes both VotedUp and VotedDown.|
 |`VotedUp`|List of files the user has voted up. (Restricted to the current user only).|
 |`VotedDown`|List of files the user has voted down. (Restricted to the current user only).|
-|`WillVoteLater`|Deprecated. Do not use! (Restricted to the current user only).|
+|`WillVoteLater`|Deprecated, do not use (restricted to the current user only).|
 |`Favorited`|List of files the user has favorited. (equivalent to http://steamcommunity.com/my/myworkshopfiles/?browsesort=myfavorites)|
 |`Subscribed`|List of files the user has subscribed to. (Restricted to the current user only). (equivalent to http://steamcommunity.com/my/myworkshopfiles/?browsesort=mysubscriptions)|
 |`UsedOrPlayed`|List of files the user has spent time in game with. (equivalent to http://steamcommunity.com/my/myworkshopfiles/?browsesort=myplayedfiles)|
@@ -1999,7 +2063,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|result|[SteamApiResult](api#steamapiresult)|Was the call successful? Possible results:<br><br>* `SteamApiResult.Ok` - Success!<br>* `SteamApiResult.NoConnection` - A connection to Steam could not be established.<br>* `SteamApiResult.DuplicateRequest` - There is already a pending request.<br>* `SteamApiResult.LimitExceeded` - This call is subject to a 60 second rate limit, and you have exceeded that.|
+|result|[SteamApiResult](api#steamapiresult)|Was the call successful? Possible results:<br><br>* `SteamApiResult.Ok` - Success.<br>* `SteamApiResult.NoConnection` - A connection to Steam could not be established.<br>* `SteamApiResult.DuplicateRequest` - There is already a pending request.<br>* `SteamApiResult.LimitExceeded` - This call is subject to a 60 second rate limit, and you have exceeded that.|
 
 <br>
 
@@ -2097,7 +2161,7 @@ This struct holds the result when creating an auth session ticket.
 
 This struct is referenced by the following functions:
 
-* [steam_user_get_auth_session_ticket](user#steam_user_get_auth_session_ticket)
+* [steam_user_set_callback_get_auth_session_ticket_response](user#steam_user_set_callback_get_auth_session_ticket_response)
 
 <br>
 
@@ -2216,11 +2280,11 @@ This struct is referenced by the following functions:
 
 > **Steamworks Struct**: [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
 
-Called when an auth ticket has been validated.
+This struct holds the result of validating an auth ticket.
 
 This struct is referenced by the following functions:
 
-* [steam_user_begin_auth_session](user#steam_user_begin_auth_session)
+* [steam_user_set_callback_validate_auth_ticket_response](user#steam_user_set_callback_validate_auth_ticket_response)
 
 <br>
 
@@ -2243,11 +2307,15 @@ This struct is referenced by the following functions:
 
 This struct holds information about the reason the client has lost connection to the Steam servers.
 
+This struct is referenced by the following functions:
+
+* [steam_user_set_callback_steam_servers_disconnected](user#steam_user_set_callback_steam_servers_disconnected)
+
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|result|[SteamApiResult](api#steamapiresult)|The reason we were disconnected from Steam.|
+|result|[SteamApiResult](api#steamapiresult)|The reason the client was disconnected from Steam.|
 
 <br>
 
@@ -2262,12 +2330,16 @@ This struct holds information about the reason the client has lost connection to
 
 This struct holds information about a failed connection attempt.
 
+This struct is referenced by the following functions:
+
+* [steam_user_set_callback_steam_server_connect_failure](user#steam_user_set_callback_steam_server_connect_failure)
+
 <br>
 
 |Member|Type|Description|
 |----|----|----|
 |result|[SteamApiResult](api#steamapiresult)|The reason why the connection failed.|
-|still_retrying|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Is the Steam client still trying to connect to the server?|
+|still_retrying|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the Steam client is still trying to connect to the server.|
 
 <br>
 
@@ -2282,6 +2354,10 @@ This struct holds information about a failed connection attempt.
 
 This struct holds information Sent by the Steam server to the client telling it to disconnect from the specified game server, which it may be in the process of or already connected to.
 
+This struct is referenced by the following functions:
+
+* [steam_user_set_callback_client_game_server_deny](user#steam_user_set_callback_client_game_server_deny)
+
 <br>
 
 |Member|Type|Description|
@@ -2289,7 +2365,7 @@ This struct holds information Sent by the Steam server to the client telling it 
 |app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The App ID this call is for. Verify that it's the same as the current App ID with [steam_utils_get_app_id](utils#steam_utils_get_app_id).|
 |game_server_ip|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The IP of the game server that is telling us to disconnect, in host order, i.e 127.0.0.1 == 0x7f000001.|
 |game_server_port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The port of the game server that is telling us to disconnect, in host order.|
-|secure|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Is the game server VAC secure (`true`) or not (`false`)?|
+|secure|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the game server is VAC secure.|
 |reason|[SteamApiDenyReason](api#steamapidenyreason)|The deny reason.|
 
 <br>
@@ -2303,7 +2379,11 @@ This struct holds information Sent by the Steam server to the client telling it 
 
 > **Steamworks Struct**: [ISteamUser::MicroTxnAuthorizationResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#MicroTxnAuthorizationResponse_t)
 
-This struct holds information passed in a `ISteamUser::MicroTxnAuthorizationResponse_t` callback, which is called when a user has responded to a microtransaction authorization request.
+This struct holds information passed in a `ISteamUser::MicroTxnAuthorizationResponse_t` callback, which is called when a user has responded to a microtransaction authorisation request.
+
+This struct is referenced by the following functions:
+
+* [steam_user_set_callback_microtxn_authorization_response](user#steam_user_set_callback_microtxn_authorization_response)
 
 <br>
 
@@ -2311,7 +2391,7 @@ This struct holds information passed in a `ISteamUser::MicroTxnAuthorizationResp
 |----|----|----|
 |app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|App ID for this microtransaction.|
 |order_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Order ID provided for the microtransaction.|
-|authorized|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Did the user authorise the transaction (`true`) or not (`false`)?|
+|authorized|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the user authorised the transaction.|
 
 <br>
 
@@ -2487,7 +2567,6 @@ This struct holds information on the current number of players for the current a
 This struct is referenced by the following functions:
 
 * [steam_userstats_number_of_current_players](userstats#steam_userstats_number_of_current_players)
-* [steam_userstats_request_global_achievement_percentages](userstats#steam_userstats_request_global_achievement_percentages)
 
 <br>
 
@@ -2508,6 +2587,10 @@ This struct is referenced by the following functions:
 > **Steamworks Struct**: [ISteamUserStats::GlobalAchievementPercentagesReady_t](https://partner.steamgames.com/doc/api/ISteamUserStats#GlobalAchievementPercentagesReady_t)
 
 This struct holds global achievement unlock percentages that have been received from the server.
+
+This struct is referenced by the following functions:
+
+* [steam_userstats_request_global_achievement_percentages](userstats#steam_userstats_request_global_achievement_percentages)
 
 <br>
 
@@ -2579,7 +2662,7 @@ This struct holds the result of an achievement icon that has been fetched.
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_achievement_icon](userstats#steam_userstats_achievement_icon)
+* [steam_userstats_set_callback_user_achievement_icon_fetched](userstats#steam_userstats_set_callback_user_achievement_icon_fetched)
 
 <br>
 
@@ -2605,7 +2688,7 @@ This struct holds information passed in a `UserStatsUnloaded_t` callback, which 
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_request_user_stats](userstats#steam_userstats_request_user_stats)
+* [steam_userstats_set_callback_user_stats_unloaded](userstats#steam_userstats_set_callback_user_stats_unloaded)
 
 <br>
 
@@ -2629,6 +2712,7 @@ This struct holds the result of stats and achievements for a user having been re
 This struct is referenced by the following functions:
 
 * [steam_userstats_request_user_stats](userstats#steam_userstats_request_user_stats)
+* [steam_userstats_set_callback_user_stats_received](userstats#steam_userstats_set_callback_user_stats_received)
 
 <br>
 
@@ -2653,7 +2737,7 @@ This struct holds the result of a request to store the user stats.
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_indicate_achievement_progress](userstats#steam_userstats_indicate_achievement_progress)
+* [steam_userstats_set_callback_user_stats_stored](userstats#steam_userstats_set_callback_user_stats_stored)
 
 <br>
 
@@ -2677,7 +2761,7 @@ This struct holds the result of a request to store the achievements on the serve
 
 This struct is referenced by the following functions:
 
-* [steam_userstats_indicate_achievement_progress](userstats#steam_userstats_indicate_achievement_progress)
+* [steam_userstats_set_callback_user_achievement_stored](userstats#steam_userstats_set_callback_user_achievement_stored)
 
 <br>
 

@@ -527,9 +527,9 @@ This function is used to add a game phase tag.
 
 |Argument|Type|Description|
 |----|----|----|
-|tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A title-provided localized string in the language returned by [steam_utils_get_steam_ui_language](utils#steam_utils_get_steam_ui_language).|
+|tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A title-provided localised string in the language returned by [steam_utils_get_steam_ui_language](utils#steam_utils_get_steam_ui_language).|
 |tag_icon|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the icon to show when the tag is displayed in the UI; this can be a title-uploaded icon or one of the provided icons whose name begins with `"steam_"`.|
-|tag_group|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A title-provided localized string; tags within the same group will be shown together in the UI.|
+|tag_group|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A title-provided localised string; tags within the same group will be shown together in the UI.|
 |priority|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The priority used to decide which icons to show; tags with larger priority values are displayed more prominently, and the value must be between 0 and `STEAM_TIMELINE_MAX_TIMELINE_PRIORITY`.|
 
 <br>
@@ -582,7 +582,7 @@ This function is used to add a game phase attribute. Phase tags represent data w
 
 > **Steamworks Function**: [ISteamTimeline::SetTimelineGameMode](https://partner.steamgames.com/doc/api/ISteamTimeline#SetTimelineGameMode)
 
-This function changes the color of the timeline bar.
+This function changes the colour of the timeline bar.
 
 <br>
 
@@ -675,7 +675,7 @@ This function opens the Steam overlay to the section of the timeline represented
 
 > **Steamworks Enum**: [ISteamTimeline::ETimelineGameMode](https://partner.steamgames.com/doc/api/ISteamTimeline#ETimelineGameMode)
 
-This enum controls the color of the timeline bar segments.
+This enum controls the colour of the timeline bar segments.
 
 These constants are referenced by the following functions:
 

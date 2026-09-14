@@ -395,7 +395,7 @@ Whether the call was successful.
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamFriends::DownloadClanActivityCountsResult_t](https://partner.steamgames.com/doc/api/ISteamFriends#DownloadClanActivityCountsResult_t)
+> **Steamworks Callback**: [ISteamFriends::DownloadClanActivityCountsResult_t](https://partner.steamgames.com/doc/api/ISteamFriends#DownloadClanActivityCountsResult_t)
 
 |Key|Type|Description|
 |----|----|----|
@@ -466,9 +466,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 This function sets the function to be called when a large avatar is loaded if you have tried requesting it when it was unavailable.
 
-See: [ISteamFriends::AvatarImageLoaded_t](https://partner.steamgames.com/doc/api/ISteamFriends#AvatarImageLoaded_t)
-
-See: [SteamFriendsAvatarImageLoaded](friends#steamfriendsavatarimageloaded)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -487,6 +485,20 @@ See: [SteamFriendsAvatarImageLoaded](friends#steamfriendsavatarimageloaded)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::AvatarImageLoaded_t](https://partner.steamgames.com/doc/api/ISteamFriends#AvatarImageLoaded_t)
+
+Called when a large avatar image requested with [steam_friends_get_large_friend_avatar](friends#steam_friends_get_large_friend_avatar) has finished loading.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsAvatarImageLoaded](friends#steamfriendsavatarimageloaded)|The details of the loaded avatar image.|
 
 <br>
 
@@ -544,7 +556,7 @@ This function gets the Steam ID at the given index in a Steam group chat.
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_id_clan|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be the same source used in the previous call to [steam_friends_get_clan_chat_member_count](friends#steam_friends_get_clan_chat_member_count)!|
+|steam_id_clan|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam group; must be the same one used in the previous call to [steam_friends_get_clan_chat_member_count](friends#steam_friends_get_clan_chat_member_count).|
 |user|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An index between 0 and [steam_friends_get_clan_chat_member_count](friends#steam_friends_get_clan_chat_member_count).|
 
 <br>
@@ -564,7 +576,7 @@ This function gets the Steam ID at the given index in a Steam group chat.
 
 > **Steamworks Function**: [ISteamFriends::GetClanActivityCounts](https://partner.steamgames.com/doc/api/ISteamFriends#GetClanActivityCounts)
 
-This function gets the most recent information we have about what the users in a Steam Group are doing.
+This function gets the most recent information available about what the users in a Steam group are doing.
 
 This can only retrieve data that the local client knows about. To refresh the data or get data from a group other than one that the current user is a member of you must call [steam_friends_download_clan_activity_counts](friends#steam_friends_download_clan_activity_counts).
 
@@ -597,9 +609,11 @@ This can only retrieve data that the local client knows about. To refresh the da
 
 > **Steamworks Function**: [ISteamFriends::GetClanChatMemberCount](https://partner.steamgames.com/doc/api/ISteamFriends#GetClanChatMemberCount)
 
-**This API is deprecated.**
-
 This function gets the number of users in a Steam group chat.
+
+> [!IMPORTANT]
+>
+>  This function is deprecated.
 
 > [!NOTE]
 >
@@ -752,7 +766,7 @@ This function gets the Steam ID of the officer at the given index in a Steam gro
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_id_clan|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This must be the same steam group used in the previous call to [steam_friends_get_clan_officer_count](friends#steam_friends_get_clan_officer_count)!|
+|steam_id_clan|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam group; must be the same one used in the previous call to [steam_friends_get_clan_officer_count](friends#steam_friends_get_clan_officer_count).|
 |officer|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An index between 0 and [steam_friends_get_clan_officer_count](friends#steam_friends_get_clan_officer_count).|
 
 <br>
@@ -780,7 +794,7 @@ This is used for iteration, after calling this then [steam_friends_get_clan_offi
 
 > [!NOTE]
 >
->  You must call [steam_friends_request_clan_officer_list](friends#steam_friends_request_clan_officer_list) before this to get the required data!
+>  You must call [steam_friends_request_clan_officer_list](friends#steam_friends_request_clan_officer_list) before this to get the required data.
 
 <br>
 
@@ -815,7 +829,7 @@ This function gets the owner of a Steam Group.
 
 > [!NOTE]
 >
->  You must call [steam_friends_request_clan_officer_list](friends#steam_friends_request_clan_officer_list) before this to get the required data!
+>  You must call [steam_friends_request_clan_officer_list](friends#steam_friends_request_clan_officer_list) before this to get the required data.
 
 <br>
 
@@ -1179,7 +1193,7 @@ This function gets the Steam ID at the given index from a source (Steam group, c
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_id_source|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This MUST be the same source used in the previous call to [steam_friends_get_friend_count_from_source](friends#steam_friends_get_friend_count_from_source)!|
+|steam_id_source|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The source; must be the same one used in the previous call to [steam_friends_get_friend_count_from_source](friends#steam_friends_get_friend_count_from_source).|
 |friend_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An index between 0 and [steam_friends_get_friend_count_from_source](friends#steam_friends_get_friend_count_from_source).|
 
 <br>
@@ -1455,7 +1469,7 @@ This function gets a Rich Presence value from a specified friend using the index
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_id_friend|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This should be the same user provided to the previous call to [steam_friends_get_friend_rich_presence_key_count](friends#steam_friends_get_friend_rich_presence_key_count)!|
+|steam_id_friend|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user; must be the same one provided to the previous call to [steam_friends_get_friend_rich_presence_key_count](friends#steam_friends_get_friend_rich_presence_key_count).|
 |key|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|An index between 0 and [steam_friends_get_friend_rich_presence_key_count](friends#steam_friends_get_friend_rich_presence_key_count).|
 
 <br>
@@ -1652,7 +1666,7 @@ You can pass in [steam_user_get_steam_id](user#steam_user_get_steam_id) to get t
 
 See: [steam_friends_get_medium_friend_avatar](friends#steam_friends_get_medium_friend_avatar), [steam_friends_get_small_friend_avatar](friends#steam_friends_get_small_friend_avatar)
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that when the avatar is not yet available, it is delivered through the callback set with [steam_friends_set_callback_avatar_image_loaded](friends#steam_friends_set_callback_avatar_image_loaded) once it has loaded.
 
 <br>
 
@@ -1671,18 +1685,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamFriends::AvatarImageLoaded_t](https://partner.steamgames.com/doc/api/ISteamFriends#AvatarImageLoaded_t)
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamFriendsAvatarImageLoaded](friends#steamfriendsavatarimageloaded)|The result of the operation.|
 
 <br>
 
@@ -1965,7 +1967,7 @@ This function invites a friend or clan member to the current game using a specia
 If the target user accepts the invite then the `connect_string` gets added to the command-line when launching the game.
 If the game is already running for that user, then they will receive a [GameRichPresenceJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameRichPresenceJoinRequested_t) callback with the connect string.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that when the invited user accepts, their game receives the callback set with [steam_friends_set_callback_game_rich_presence_join_requested](friends#steam_friends_set_callback_game_rich_presence_join_requested) (or [steam_friends_set_callback_game_lobby_join_requested](friends#steam_friends_set_callback_game_lobby_join_requested) when the invite is for a lobby).
 
 <br>
 
@@ -1985,22 +1987,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamFriends::GameRichPresenceJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameRichPresenceJoinRequested_t)
-
-> [!NOTE]
->
->  This callback is made when joining a game. If the user is attempting to join a lobby, then the callback [GameLobbyJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameLobbyJoinRequested_t) will be made.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamFriendsGameRichPresenceJoinRequested](friends#steamfriendsgamerichpresencejoinrequested)|The result of the operation.|
 
 <br>
 
@@ -2152,7 +2138,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the check if we are following.|
+|steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user to check.|
 |callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
@@ -2244,7 +2230,7 @@ This is used to get the Rich Presence information from a user that is not a frie
 
 This function is rate limited, if you call this too frequently for a particular user then it will just immediately post a callback without requesting new data from the server.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the data is delivered through the callback set with [steam_friends_set_callback_friend_rich_presence_update](friends#steam_friends_set_callback_friend_rich_presence_update).
 
 <br>
 
@@ -2266,18 +2252,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamFriends::FriendRichPresenceUpdate_t](https://partner.steamgames.com/doc/api/ISteamFriends#FriendRichPresenceUpdate_t)
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamFriendsFriendRichPresenceUpdate](friends#steamfriendsfriendrichpresenceupdate)|The result of the operation.|
-
-<br>
-
 
 ---
 
@@ -2293,7 +2267,7 @@ This function requests the persona name and optionally the avatar of a specified
 >
 >  It's a lot slower to download avatars and churns the local cache, so if you don't need avatars, don't request them.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that when the information has to be downloaded, it is delivered through the callback set with [steam_friends_set_callback_persona_state_change](friends#steam_friends_set_callback_persona_state_change).
 
 <br>
 
@@ -2306,7 +2280,7 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |steam_id_user|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user to request the information of.|
-|require_name_only|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Retrieve the Persona name only (`true`)? Or both the name and the avatar (`false`)?|
+|require_name_only|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to retrieve the persona name only (`true`), or both the name and the avatar (`false`).|
 
 <br>
 
@@ -2314,19 +2288,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-`true` means that the data has being requested, and a [PersonaStateChange_t](https://partner.steamgames.com/doc/api/ISteamFriends#PersonaStateChange_t) callback ([SteamFriendsPersonaStateChange](friends#steamfriendspersonastatechange)) will be posted when it's retrieved. `false` means that we already have all the details about that user, and functions that require this information can be used immediately.
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamFriends::PersonaStateChange_t](https://partner.steamgames.com/doc/api/ISteamFriends#PersonaStateChange_t)
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamFriendsPersonaStateChange](friends#steamfriendspersonastatechange)|The result of the operation.|
+`true` means that the data has being requested, and a [PersonaStateChange_t](https://partner.steamgames.com/doc/api/ISteamFriends#PersonaStateChange_t) callback ([SteamFriendsPersonaStateChange](friends#steamfriendspersonastatechange)) will be posted when it's retrieved. `false` means that all the details about that user are already available, and functions that require this information can be used immediately.
 
 <br>
 
@@ -2354,7 +2316,7 @@ This will suppress the microphone for all voice communication in the Steam UI.
 |Argument|Type|Description|
 |----|----|----|
 |steam_id_user|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Unused.|
-|speaking|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Did the user start speaking in game (`true`) or stop speaking in game (`false`)?|
+|speaking|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the user started speaking in game (`true`) or stopped speaking in game (`false`).|
 
 <br>
 
@@ -2391,7 +2353,7 @@ You can view the players you have recently played with [here](http://steamcommun
 
 |Argument|Type|Description|
 |----|----|----|
-|steam_id_user_played_with|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The other user that we have played with.|
+|steam_id_user_played_with|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The other user that the current user has played with.|
 
 <br>
 
@@ -2452,9 +2414,7 @@ To get rich presence keys for friends see: [steam_friends_get_friend_rich_presen
 
 This function sets the callback function to use whenever a friend's status changes.
 
-See: [ISteamFriends::PersonaStateChange_t](https://partner.steamgames.com/doc/api/ISteamFriends#PersonaStateChange_t)
-
-See: [SteamFriendsPersonaStateChange](friends#steamfriendspersonastatechange)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2473,6 +2433,20 @@ See: [SteamFriendsPersonaStateChange](friends#steamfriendspersonastatechange)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::PersonaStateChange_t](https://partner.steamgames.com/doc/api/ISteamFriends#PersonaStateChange_t)
+
+Called whenever a friend's status changes, and after a call to [steam_friends_request_user_information](friends#steam_friends_request_user_information) completes.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsPersonaStateChange](friends#steamfriendspersonastatechange)|The details of the change.|
 
 <br>
 
@@ -2514,9 +2488,7 @@ This function clears the callback previously set using [steam_friends_set_callba
 
 This function sets the callback function to use when the [Steam overlay](https://partner.steamgames.com/doc/features/overlay) activates or deactivates.
 
-See: [ISteamFriends::GameOverlayActivated_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameOverlayActivated_t)
-
-See: [SteamFriendsGameOverlayActivated](friends#steamfriendsgameoverlayactivated)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2535,6 +2507,20 @@ See: [SteamFriendsGameOverlayActivated](friends#steamfriendsgameoverlayactivated
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::GameOverlayActivated_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameOverlayActivated_t)
+
+Called when the Steam overlay activates or deactivates.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsGameOverlayActivated](friends#steamfriendsgameoverlayactivated)|The details of the overlay state change.|
 
 <br>
 
@@ -2576,9 +2562,7 @@ This function clears the callback previously set using [steam_friends_set_callba
 
 This function sets the callback function to use when the user tries to join a game from their friends list or after a user accepts an invite by a friend with [steam_friends_invite_user_to_game](friends#steam_friends_invite_user_to_game).
 
-See: [ISteamFriends::GameRichPresenceJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameRichPresenceJoinRequested_t)
-
-See: [SteamFriendsGameRichPresenceJoinRequested](friends#steamfriendsgamerichpresencejoinrequested)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2597,6 +2581,20 @@ See: [SteamFriendsGameRichPresenceJoinRequested](friends#steamfriendsgamerichpre
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::GameRichPresenceJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameRichPresenceJoinRequested_t)
+
+Called when the user tries to join a game from their friends list, or accepts an invite sent with [steam_friends_invite_user_to_game](friends#steam_friends_invite_user_to_game).
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsGameRichPresenceJoinRequested](friends#steamfriendsgamerichpresencejoinrequested)|The details of the join request.|
 
 <br>
 
@@ -2638,9 +2636,7 @@ This function clears the callback previously set using [steam_friends_set_callba
 
 This function sets the callback function to use when the user tries to join a lobby from their friends list or from an invite.
 
-See: [ISteamFriends::GameLobbyJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameLobbyJoinRequested_t)
-
-See: [SteamFriendsGameLobbyJoinRequested](friends#steamfriendsgamelobbyjoinrequested)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2659,6 +2655,20 @@ See: [SteamFriendsGameLobbyJoinRequested](friends#steamfriendsgamelobbyjoinreque
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::GameLobbyJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameLobbyJoinRequested_t)
+
+Called when the user tries to join a lobby from their friends list or from an invite.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsGameLobbyJoinRequested](friends#steamfriendsgamelobbyjoinrequested)|The details of the lobby join request.|
 
 <br>
 
@@ -2700,9 +2710,7 @@ This function clears the callback previously set using [steam_friends_set_callba
 
 This function sets the callback function to use when Rich Presence data has been updated for a user, this can happen automatically when friends in the same game update their rich presence, or after a call to [steam_friends_request_friend_rich_presence](friends#steam_friends_request_friend_rich_presence).
 
-See: [ISteamFriends::FriendRichPresenceUpdate_t](https://partner.steamgames.com/doc/api/ISteamFriends#FriendRichPresenceUpdate_t)
-
-See: [SteamFriendsFriendRichPresenceUpdate](friends#steamfriendsfriendrichpresenceupdate)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2721,6 +2729,20 @@ See: [SteamFriendsFriendRichPresenceUpdate](friends#steamfriendsfriendrichpresen
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::FriendRichPresenceUpdate_t](https://partner.steamgames.com/doc/api/ISteamFriends#FriendRichPresenceUpdate_t)
+
+Called when Rich Presence data has been updated for a user, either automatically or after a call to [steam_friends_request_friend_rich_presence](friends#steam_friends_request_friend_rich_presence).
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsFriendRichPresenceUpdate](friends#steamfriendsfriendrichpresenceupdate)|The details of the update.|
 
 <br>
 
@@ -2762,9 +2784,7 @@ This function clears the callback previously set using [steam_friends_set_callba
 
 This function sets the callback function to use when the user tries to join a different game server from their friends list.
 
-See: [ISteamFriends::GameServerChangeRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameServerChangeRequested_t)
-
-See: [SteamFriendsGameServerChangeRequested](friends#steamfriendsgameserverchangerequested)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2783,6 +2803,20 @@ See: [SteamFriendsGameServerChangeRequested](friends#steamfriendsgameserverchang
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamFriends::GameServerChangeRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameServerChangeRequested_t)
+
+Called when the user tries to join a different game server from their friends list.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamFriendsGameServerChangeRequested](friends#steamfriendsgameserverchangerequested)|The details of the requested server.|
 
 <br>
 
@@ -2957,7 +2991,7 @@ These constants are referenced by the following functions:
 |----|----|
 |`Offline`|Friend is not currently logged on.|
 |`Online`|Friend is logged on.|
-|`Busy`|Friend is logged on, but set to "Do not disturb."|
+|`Busy`|Friend is logged on, but set to "Do not disturb".|
 |`Away`|Auto-away feature.|
 |`Snooze`|Auto-away for a long time.|
 |`LookingToTrade`|Online, trading.|
@@ -3055,7 +3089,7 @@ This struct is referenced by the following functions:
 |Member|Type|Description|
 |----|----|----|
 |result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
-|steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user we requested the follower count for.|
+|steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user the follower count was requested for.|
 |count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of followers the user has.|
 
 <br>
@@ -3081,7 +3115,7 @@ This struct is referenced by the following functions:
 |----|----|----|
 |result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
 |steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID that was checked.|
-|is_following|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Are we following the user? (`true`) or not? (`false`)|
+|is_following|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the current user is following the user.|
 
 <br>
 
@@ -3105,8 +3139,8 @@ This struct is referenced by the following functions:
 |Member|Type|Description|
 |----|----|----|
 |result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
-|steam_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The list of users that we are following.|
-|total_result_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of people we are following. If this is greater than `results_returned` then you should make a subsequent call to [steam_friends_enumerate_following_list](friends#steam_friends_enumerate_following_list) with `results_returned` as the index to get the next portion of followers.|
+|steam_ids|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The list of users that the current user is following.|
+|total_result_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of people the current user is following. If this is greater than `results_returned` then you should make a subsequent call to [steam_friends_enumerate_following_list](friends#steam_friends_enumerate_following_list) with `results_returned` as the index to get the next portion of followers.|
 
 <br>
 
@@ -3129,8 +3163,8 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Was the call successful? If it wasn't, this may indicate a temporary loss of connection to Steam. If this returns `true`, this does not necessarily mean that all of the info for this Steam group has been downloaded.|
-|clan_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam group that we just got the officer list for.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the call was successful. If it was not, this may indicate a temporary loss of connection to Steam. If this returns `true`, this does not necessarily mean that all of the info for this Steam group has been downloaded.|
+|clan_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam group that the officer list was retrieved for.|
 |officers|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of officers in the group. This is the same as [steam_friends_get_clan_officer_count](friends#steam_friends_get_clan_officer_count).|
 
 <br>
@@ -3144,7 +3178,7 @@ This struct is referenced by the following functions:
 
 > **Steamworks Struct**: [ISteamFriends::DownloadClanActivityCountsResult_t](https://partner.steamgames.com/doc/api/ISteamFriends#DownloadClanActivityCountsResult_t)
 
-Called when a Steam group activity has been received.
+This struct holds the result of a request for Steam group activity counts.
 
 This struct is referenced by the following functions:
 
@@ -3154,7 +3188,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
-|result|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Was the call successful?|
+|result|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the call was successful.|
 
 <br>
 
@@ -3171,7 +3205,7 @@ This struct holds the result of when a large avatar is loaded if you have tried 
 
 This struct is referenced by the following functions:
 
-* [steam_friends_get_large_friend_avatar](friends#steam_friends_get_large_friend_avatar)
+* [steam_friends_set_callback_avatar_image_loaded](friends#steam_friends_set_callback_avatar_image_loaded)
 
 <br>
 
@@ -3298,7 +3332,7 @@ This struct holds information related to a friend's status change.
 
 This struct is referenced by the following functions:
 
-* [steam_friends_request_user_information](friends#steam_friends_request_user_information)
+* [steam_friends_set_callback_persona_state_change](friends#steam_friends_set_callback_persona_state_change)
 
 <br>
 
@@ -3319,6 +3353,10 @@ This struct is referenced by the following functions:
 > **Steamworks Struct**: [ISteamFriends::GameOverlayActivated_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameOverlayActivated_t)
 
 This struct holds information posted when the [Steam Overlay](https://partner.steamgames.com/doc/features/overlay) activates or deactivates.
+
+This struct is referenced by the following functions:
+
+* [steam_friends_set_callback_game_overlay_activated](friends#steam_friends_set_callback_game_overlay_activated)
 
 <br>
 
@@ -3343,7 +3381,7 @@ This struct holds the data of the callback triggered when the user tries to join
 
 This struct is referenced by the following functions:
 
-* [steam_friends_invite_user_to_game](friends#steam_friends_invite_user_to_game)
+* [steam_friends_set_callback_game_rich_presence_join_requested](friends#steam_friends_set_callback_game_rich_presence_join_requested)
 
 <br>
 
@@ -3364,6 +3402,10 @@ This struct is referenced by the following functions:
 > **Steamworks Struct**: [ISteamFriends::GameLobbyJoinRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameLobbyJoinRequested_t)
 
 This struct holds information posted when the user tries to join a lobby from their friends list or from an invite.
+
+This struct is referenced by the following functions:
+
+* [steam_friends_set_callback_game_lobby_join_requested](friends#steam_friends_set_callback_game_lobby_join_requested)
 
 <br>
 
@@ -3387,7 +3429,7 @@ This struct holds the result of when Rich Presence data has been updated for a u
 
 This struct is referenced by the following functions:
 
-* [steam_friends_request_friend_rich_presence](friends#steam_friends_request_friend_rich_presence)
+* [steam_friends_set_callback_friend_rich_presence_update](friends#steam_friends_set_callback_friend_rich_presence_update)
 
 <br>
 
@@ -3408,6 +3450,10 @@ This struct is referenced by the following functions:
 > **Steamworks Struct**: [ISteamFriends::GameServerChangeRequested_t](https://partner.steamgames.com/doc/api/ISteamFriends#GameServerChangeRequested_t)
 
 This struct holds information provided when the user tries to join a different game server from their friends list.
+
+This struct is referenced by the following functions:
+
+* [steam_friends_set_callback_game_server_change_requested](friends#steam_friends_set_callback_game_server_change_requested)
 
 <br>
 

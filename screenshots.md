@@ -50,7 +50,7 @@ These are the structs of the Screenshots module:
 
 This function adds a screenshot to the user's Steam screenshot library from disk.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the result is delivered through the callback set with [steam_screenshots_set_callback_screenshot_ready](screenshots#steam_screenshots_set_callback_screenshot_ready).
 
 <br>
 
@@ -77,20 +77,6 @@ Screenshot handle, or `STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE` if the file 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamScreenshots::ScreenshotReady_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotReady_t)
-
-This is triggered when a screenshot has been successfully written or otherwise added to the library and can now be tagged.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)|The result of the operation.|
-
-<br>
-
 
 ---
 
@@ -102,7 +88,7 @@ This is triggered when a screenshot has been successfully written or otherwise a
 
 This function adds a VR screenshot to the user's Steam screenshot library from disk in the supported type.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the result is delivered through the callback set with [steam_screenshots_set_callback_screenshot_ready](screenshots#steam_screenshots_set_callback_screenshot_ready).
 
 <br>
 
@@ -128,20 +114,6 @@ Screenshot handle, or `STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE` if the file 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamScreenshots::ScreenshotReady_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotReady_t)
-
-This is triggered when a screenshot has been successfully written or otherwise added to the library and can now be tagged.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)|The result of the operation.|
-
-<br>
-
 
 ---
 
@@ -159,7 +131,7 @@ If the hooking is enabled, then the [ScreenshotRequested_t](https://partner.stea
 
 You can check if hooking is enabled with [steam_screenshots_is_screenshots_hooked](screenshots#steam_screenshots_is_screenshots_hooked).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that while hooked, each request is delivered through the callback set with [steam_screenshots_set_callback_screenshot_requested](screenshots#steam_screenshots_set_callback_screenshot_requested).
 
 <br>
 
@@ -171,25 +143,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|hook|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Enable (`true`) or disable (`false`) hooking?|
+|hook|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to enable (`true`) or disable (`false`) hooking.|
 
 <br>
 
 **Returns:**
 
 > N/A
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-**Steamworks Callback**: [ISteamScreenshots::ScreenshotRequested_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotRequested_t)
-
-Triggered when a screenshot has been requested by the user from the Steam screenshot hotkey. This will only be called if [steam_screenshots_hook_screenshots](screenshots#steam_screenshots_hook_screenshots) has been enabled, in which case Steam will not take the screenshot itself.
-
-This callback has no fields.
 
 <br>
 
@@ -345,7 +305,7 @@ You can get the handle to tag the screenshot once it has been successfully saved
 
 This function either causes the Steam Overlay to take a screenshot, or tells your screenshot manager that a screenshot needs to be taken. Depending on the value of [steam_screenshots_is_screenshots_hooked](screenshots#steam_screenshots_is_screenshots_hooked).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the outcome is delivered through the callback set with [steam_screenshots_set_callback_screenshot_ready](screenshots#steam_screenshots_set_callback_screenshot_ready), or, when screenshots are hooked, through the one set with [steam_screenshots_set_callback_screenshot_requested](screenshots#steam_screenshots_set_callback_screenshot_requested).
 
 <br>
 
@@ -363,30 +323,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamScreenshots::ScreenshotReady_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotReady_t)
-
-This is triggered when a screenshot has been successfully written or otherwise added to the library and can now be tagged.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)|The result of the operation.|
-
-<br>
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-**Steamworks Callback**: [ISteamScreenshots::ScreenshotRequested_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotRequested_t)
-
-Triggered when a screenshot has been requested by the user from the Steam screenshot hotkey. This will only be called if [steam_screenshots_hook_screenshots](screenshots#steam_screenshots_hook_screenshots) has been enabled, in which case Steam will not take the screenshot itself.
-
-This callback has no fields.
-
-<br>
-
 
 ---
 
@@ -398,7 +334,7 @@ This callback has no fields.
 
 This function writes a screenshot to the user's Steam screenshot library given the raw image data, which must be in RGB format.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the result is delivered through the callback set with [steam_screenshots_set_callback_screenshot_ready](screenshots#steam_screenshots_set_callback_screenshot_ready).
 
 <br>
 
@@ -426,20 +362,6 @@ Screenshot handle, or `STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE` if the file 
 
 <br>
 
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-> **Steamworks Callback**: [ISteamScreenshots::ScreenshotReady_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotReady_t)
-
-This is triggered when a screenshot has been successfully written or otherwise added to the library and can now be tagged.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)|The result of the operation.|
-
-<br>
-
 
 ---
 
@@ -451,9 +373,7 @@ This is triggered when a screenshot has been successfully written or otherwise a
 
 This function sets the callback function to be triggered after a screenshot has been successfully written or otherwise added to the library and can now be tagged.
 
-See: [ISteamScreenshots::ScreenshotReady_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotReady_t)
-
-See: [SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -475,6 +395,20 @@ See: [SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotrea
 
 <br>
 
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamScreenshots::ScreenshotReady_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotReady_t)
+
+Called when a screenshot has been written or otherwise added to the library and can now be tagged.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)|The details of the screenshot.|
+
+<br>
+
 
 ---
 
@@ -486,9 +420,7 @@ See: [SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotrea
 
 This function sets the callback function to be triggered after a screenshot has been requested by the user from the Steam screenshot hotkey. This will only be called if [steam_screenshots_hook_screenshots](screenshots#steam_screenshots_hook_screenshots) has been enabled, in which case Steam will not take the screenshot itself.
 
-See: [ISteamScreenshots::ScreenshotRequested_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotRequested_t)
-
-This callback has no fields.
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -507,6 +439,18 @@ This callback has no fields.
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamScreenshots::ScreenshotRequested_t](https://partner.steamgames.com/doc/api/ISteamScreenshots#ScreenshotRequested_t)
+
+Called when the user presses the Steam screenshot hotkey while screenshots are hooked with [steam_screenshots_hook_screenshots](screenshots#steam_screenshots_hook_screenshots).
+
+This callback receives no arguments.
 
 <br>
 
@@ -605,10 +549,7 @@ This struct holds information received when a screenshot has been successfully w
 
 This struct is referenced by the following functions:
 
-* [steam_screenshots_add_screenshot_to_library](screenshots#steam_screenshots_add_screenshot_to_library)
-* [steam_screenshots_add_vr_screenshot_to_library](screenshots#steam_screenshots_add_vr_screenshot_to_library)
-* [steam_screenshots_trigger_screenshot](screenshots#steam_screenshots_trigger_screenshot)
-* [steam_screenshots_write_screenshot](screenshots#steam_screenshots_write_screenshot)
+* [steam_screenshots_set_callback_screenshot_ready](screenshots#steam_screenshots_set_callback_screenshot_ready)
 
 <br>
 

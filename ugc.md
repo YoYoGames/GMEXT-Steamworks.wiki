@@ -191,7 +191,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamUGC::AddAppDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#AddAppDependencyResult_t)
+> **Steamworks Callback**: [ISteamUGC::AddAppDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#AddAppDependencyResult_t)
 
 Triggered upon completion.
 
@@ -240,7 +240,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamUGC::AddUGCDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#AddUGCDependencyResult_t)
+> **Steamworks Callback**: [ISteamUGC::AddUGCDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#AddUGCDependencyResult_t)
 
 Triggered upon completion.
 
@@ -275,7 +275,7 @@ This function adds an excluded tag to a pending UGC Query. This will only return
 
 |Argument|Type|Description|
 |----|----|----|
-|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customize.|
+|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customise.|
 |tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag that must NOT be attached to the UGC for it to be received.|
 
 <br>
@@ -317,7 +317,7 @@ Key-value tags are searchable by exact match only.
 
 |Argument|Type|Description|
 |----|----|----|
-|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customize.|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key to set on the item.|
 |value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value to map to the key.|
 
@@ -356,7 +356,7 @@ Then the format of the image should be one that both the web and the application
 
 |Argument|Type|Description|
 |----|----|----|
-|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customize.|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
 |preview_file_path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute path to the local image.|
 |preview_type|[SteamUgcItemPreviewType](ugc#steamugcitempreviewtype)|The type of this preview.|
 
@@ -393,7 +393,7 @@ This function adds an additional video preview from YouTube for the item.
 
 |Argument|Type|Description|
 |----|----|----|
-|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customize.|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
 |video_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The YouTube video ID to add (e.g. "jHgZh4GV9G0").|
 
 <br>
@@ -413,7 +413,7 @@ This function adds an additional video preview from YouTube for the item.
 
 > **Steamworks Function**: [ISteamUGC::AddItemToFavorites](https://partner.steamgames.com/doc/api/ISteamUGC#AddItemToFavorites)
 
-This function adds a workshop item to the user's favorites list.
+This function adds a workshop item to the user's favourites list.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -428,7 +428,7 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID that this item belongs to.|
-|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to add to the user's favorites list.|
+|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to add to the user's favourites list.|
 |callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
@@ -445,7 +445,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > **Steamworks Callback**: [ISteamUGC::UserFavoriteItemsListChanged_t](https://partner.steamgames.com/doc/api/ISteamUGC#UserFavoriteItemsListChanged_t)
 
-Called when an item is added to or removed from the user's list of favorite workshop items.
+Called when an item is added to or removed from the user's list of favourite workshop items.
 
 |Key|Type|Description|
 |----|----|----|
@@ -478,7 +478,7 @@ This function adds a required key-value tag to a pending UGC Query. This will on
 
 |Argument|Type|Description|
 |----|----|----|
-|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customize.|
+|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customise.|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key-value key that must be attached to the UGC for it to be received.|
 |value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The key-value value associated with the key that must be attached to the UGC for it to be received.|
 
@@ -515,7 +515,7 @@ This function adds a required tag to a pending UGC Query.
 
 |Argument|Type|Description|
 |----|----|----|
-|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customize.|
+|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customise.|
 |tag_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag that must be attached to the UGC for it to be received.|
 
 <br>
@@ -551,7 +551,7 @@ This function adds the requirement that the returned items from the pending UGC 
 
 |Argument|Type|Description|
 |----|----|----|
-|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customize.|
+|query_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC query handle to customise.|
 |tags_csv|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A set of tags where at least one of the tags must be attached to the UGC.|
 
 <br>
@@ -660,11 +660,11 @@ This will return up to 50 results as declared by `STEAM_UGC_NUM_RESULTS_PER_PAGE
 
 > [!NOTE]
 >
->  Either `consumer_app_id` or `creator_app_id` must have a valid app ID!
+>  Either `consumer_app_id` or `creator_app_id` must have a valid app ID.
 
 > [!NOTE]
 >
->  You must release the handle returned by this function by calling [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request) when you are done with it!
+>  You must release the handle returned by this function by calling [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request) when you are done with it.
 
 To query for the UGC associated with a single user you can use [steam_ugc_create_query_user_ugc_request](ugc#steam_ugc_create_query_user_ugc_request).
 
@@ -705,11 +705,11 @@ This function queries for the details of specific UGC items. There is currently 
 
 > [!NOTE]
 >
->  Either `consumer_app_id` or `creator_app_id` must have a valid app ID!
+>  Either `consumer_app_id` or `creator_app_id` must have a valid app ID.
 
 > [!NOTE]
 >
->  You must release the handle returned by this function by calling [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request) when you are done with it!
+>  You must release the handle returned by this function by calling [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request) when you are done with it.
 
 To query all the UGC for your app you can use [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request) instead.
 
@@ -748,11 +748,11 @@ This will return up to 50 results as declared by `STEAM_UGC_NUM_RESULTS_PER_PAGE
 
 > [!NOTE]
 >
->  Either `consumer_app_id` or `creator_app_id` must have a valid app ID!
+>  Either `consumer_app_id` or `creator_app_id` must have a valid app ID.
 
 > [!NOTE]
 >
->  You must release the handle returned by this function by calling [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request) when you are done with it!
+>  You must release the handle returned by this function by calling [steam_ugc_release_query_ugc_request](ugc#steam_ugc_release_query_ugc_request) when you are done with it.
 
 To query all the UGC for your app you can use [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request) instead.
 
@@ -847,7 +847,7 @@ If the workshop item has an item state of `SteamUgcItemState.NeedsUpdate`, then 
 
 The `DownloadItemResult_t` callback contains the app ID associated with the workshop item. It should be compared against the running app ID as the handler will be called for all item downloads regardless of the running application.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+Note that the result is delivered through the callback set with [steam_ugc_set_callback_download_item_result](ugc#steam_ugc_set_callback_download_item_result).
 
 <br>
 
@@ -867,24 +867,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
-
-**Steamworks Callback**: [ISteamUGC::DownloadItemResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#DownloadItemResult_t)
-
-Triggered when a workshop item has been downloaded.
-
-> [!NOTE]
->
->  This callback goes out to all running applications, ensure that the app ID associated with the item matches what you expect.
-
-|Key|Type|Description|
-|----|----|----|
-|result|[SteamUgcDownloadItemResult](ugc#steamugcdownloaditemresult)|The result of the operation.|
 
 <br>
 
@@ -1710,7 +1692,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamUGC::RemoveAppDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveAppDependencyResult_t)
+> **Steamworks Callback**: [ISteamUGC::RemoveAppDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveAppDependencyResult_t)
 
 Triggered upon completion.
 
@@ -1759,7 +1741,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamUGC::RemoveUGCDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveUGCDependencyResult_t)
+> **Steamworks Callback**: [ISteamUGC::RemoveUGCDependencyResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveUGCDependencyResult_t)
 
 Triggered upon completion.
 
@@ -1778,7 +1760,7 @@ Triggered upon completion.
 
 > **Steamworks Function**: [ISteamUGC::RemoveItemFromFavorites](https://partner.steamgames.com/doc/api/ISteamUGC#RemoveItemFromFavorites)
 
-This function removes a workshop item from the user's favorites list.
+This function removes a workshop item from the user's favourites list.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -1793,7 +1775,7 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID that this item belongs to.|
-|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to remove from the user's favorites list.|
+|published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item to remove from the user's favourites list.|
 |callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
 <br>
@@ -1810,7 +1792,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > **Steamworks Callback**: [ISteamUGC::UserFavoriteItemsListChanged_t](https://partner.steamgames.com/doc/api/ISteamUGC#UserFavoriteItemsListChanged_t)
 
-Called when an item is added to or removed from the user's list of favorite workshop items.
+Called when an item is added to or removed from the user's list of favourite workshop items.
 
 |Key|Type|Description|
 |----|----|----|
@@ -1944,7 +1926,7 @@ This function sets the given [SteamUgcContentDescriptorId](ugc#steamugccontentde
 
 |Argument|Type|Description|
 |----|----|----|
-|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customize.|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
 |descriptor_id|[SteamUgcContentDescriptorId](ugc#steamugccontentdescriptorid)|The content descriptor to set on the item.|
 
 <br>
@@ -1976,7 +1958,7 @@ This function removes the given [SteamUgcContentDescriptorId](ugc#steamugcconten
 
 |Argument|Type|Description|
 |----|----|----|
-|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customize.|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
 |descriptor_id|[SteamUgcContentDescriptorId](ugc#steamugccontentdescriptorid)|The content descriptor to remove from the item.|
 
 <br>
@@ -2008,7 +1990,7 @@ This function sets what Steam (beta) branches this item is valid for. An empty s
 
 |Argument|Type|Description|
 |----|----|----|
-|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customize.|
+|update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
 |game_branch_min|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the minimum Steam branch this item is valid for.|
 |game_branch_max|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the maximum Steam branch this item is valid for.|
 
@@ -2118,9 +2100,7 @@ This function sets the function to be called when a workshop item has been insta
 >
 >  This callback goes out to all running applications, ensure that the app ID associated with the item matches what you expect.
 
-See: [ISteamUGC::ItemInstalled_t](https://partner.steamgames.com/doc/api/ISteamUGC#ItemInstalled_t)
-
-See: [SteamUgcItemInstalled](ugc#steamugciteminstalled)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2139,6 +2119,20 @@ See: [SteamUgcItemInstalled](ugc#steamugciteminstalled)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUGC::ItemInstalled_t](https://partner.steamgames.com/doc/api/ISteamUGC#ItemInstalled_t)
+
+Called when a workshop item has been installed or updated.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUgcItemInstalled](ugc#steamugciteminstalled)|The details of the installed item.|
 
 <br>
 
@@ -2180,9 +2174,7 @@ This function clears the callback function previously set using [steam_ugc_set_c
 
 This function sets the function to be called when a workshop item download initiated by [steam_ugc_download_item](ugc#steam_ugc_download_item) has finished (successfully or not).
 
-See: [ISteamUGC::DownloadItemResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#DownloadItemResult_t)
-
-See: [SteamUgcDownloadItemResult](ugc#steamugcdownloaditemresult)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -2201,6 +2193,20 @@ See: [SteamUgcDownloadItemResult](ugc#steamugcdownloaditemresult)
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUGC::DownloadItemResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#DownloadItemResult_t)
+
+Called when a workshop item download started with [steam_ugc_download_item](ugc#steam_ugc_download_item) has finished.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUgcDownloadItemResult](ugc#steamugcdownloaditemresult)|The details of the download.|
 
 <br>
 
@@ -2280,7 +2286,7 @@ This function sets to only return items that have a specific filename on a pendi
 
 > [!NOTE]
 >
->  This can only be used with [steam_ugc_create_query_user_ugc_request](ugc#steam_ugc_create_query_user_ugc_request)!
+>  This can only be used with [steam_ugc_create_query_user_ugc_request](ugc#steam_ugc_create_query_user_ugc_request).
 
 > [!NOTE]
 >
@@ -2721,7 +2727,7 @@ This function sets whether workshop items will be returned if they have one or m
 
 > [!NOTE]
 >
->  This can only be used with [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request)!
+>  This can only be used with [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request).
 
 > [!NOTE]
 >
@@ -2761,7 +2767,7 @@ This function sets whether the order of the results will be updated based on the
 
 > [!NOTE]
 >
->  This can only be used with [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request)!
+>  This can only be used with [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request).
 
 > [!NOTE]
 >
@@ -2981,7 +2987,7 @@ This function sets whether to return the developer-specified metadata for the it
 
 This function sets whether to only return IDs instead of all the details on a pending UGC Query.
 
-This is useful for when you don't need all the information (e.g. you just want to get the IDs of the items a user has in their favorites list.)
+This is useful for when you don't need all the information (e.g. you just want to get the IDs of the items a user has in their favourites list.)
 
 > [!NOTE]
 >
@@ -3095,7 +3101,7 @@ This function sets a string that items need to match in either the title or the 
 
 > [!NOTE]
 >
->  This can only be used with [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request)!
+>  This can only be used with [steam_ugc_create_query_all_ugc_request](ugc#steam_ugc_create_query_all_ugc_request).
 
 > [!NOTE]
 >
@@ -3326,7 +3332,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-**Steamworks Callback**: [ISteamUGC::StartPlaytimeTrackingResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#StartPlaytimeTrackingResult_t)
+> **Steamworks Callback**: [ISteamUGC::StartPlaytimeTrackingResult_t](https://partner.steamgames.com/doc/api/ISteamUGC#StartPlaytimeTrackingResult_t)
 
 Called when workshop item playtime tracking has started.
 
@@ -3626,9 +3632,7 @@ Called when the user has unsubscribed from a piece of UGC.
 
 This function sets the function to be called when the user has added or removed an item to/from their subscriptions for the returned app ID.
 
-See: [ISteamUGC::UserSubscribedItemsListChanged_t](https://partner.steamgames.com/doc/api/ISteamUGC#UserSubscribedItemsListChanged_t)
-
-See: [SteamUgcUserSubscribedItemsListChanged](ugc#steamugcusersubscribeditemslistchanged)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
@@ -3647,6 +3651,20 @@ See: [SteamUgcUserSubscribedItemsListChanged](ugc#steamugcusersubscribeditemslis
 **Returns:**
 
 > N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [ISteamUGC::UserSubscribedItemsListChanged_t](https://partner.steamgames.com/doc/api/ISteamUGC#UserSubscribedItemsListChanged_t)
+
+Called when the user adds an item to, or removes an item from, their subscriptions.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamUgcUserSubscribedItemsListChanged](ugc#steamugcusersubscribeditemslistchanged)|The app ID whose subscriptions changed.|
 
 <br>
 
@@ -4083,10 +4101,10 @@ These constants are referenced by the following functions:
 |Member|Description|
 |----|----|
 |`NumSubscriptions`|Gets the number of subscriptions.|
-|`NumFavorites`|Gets the number of favorites.|
+|`NumFavorites`|Gets the number of favourites.|
 |`NumFollowers`|Gets the number of followers.|
 |`NumUniqueSubscriptions`|Gets the number of unique subscriptions.|
-|`NumUniqueFavorites`|Gets the number of unique favorites.|
+|`NumUniqueFavorites`|Gets the number of unique favourites.|
 |`NumUniqueFollowers`|Gets the number of unique followers.|
 |`NumUniqueWebsiteViews`|Gets the number of unique views the item has on its Steam Workshop page.|
 |`ReportScore`|Gets the number of times the item has been reported.|
@@ -4285,6 +4303,10 @@ This struct holds information passed to a `ISteamUGC::ItemInstalled_t` callback,
 >
 >  This callback goes out to all running applications, ensure that the app ID associated with the item matches what you expect.
 
+This struct is referenced by the following functions:
+
+* [steam_ugc_set_callback_item_installed](ugc#steam_ugc_set_callback_item_installed)
+
 <br>
 
 |Member|Type|Description|
@@ -4304,6 +4326,10 @@ This struct holds information passed to a `ISteamUGC::ItemInstalled_t` callback,
 > **Steamworks Struct**: [ISteamUGC::UserSubscribedItemsListChanged_t](https://partner.steamgames.com/doc/api/ISteamUGC#UserSubscribedItemsListChanged_t)
 
 This struct holds information about when the user has added or removed an item to/from their subscriptions for the returned app ID.
+
+This struct is referenced by the following functions:
+
+* [steam_ugc_set_callback_user_subscribed_items_list_changed](ugc#steam_ugc_set_callback_user_subscribed_items_list_changed)
 
 <br>
 
@@ -4459,7 +4485,7 @@ This struct is referenced by the following functions:
 |----|----|----|
 |result|[SteamApiResult](api#steamapiresult)|The result of the operation.|
 |published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item which was added/removed.|
-|was_add_request|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Was it added (`true`) or removed (`false`) from the user's favorites?|
+|was_add_request|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the item was added to (`true`) or removed from (`false`) the user's favourites.|
 
 <br>
 
@@ -4750,7 +4776,7 @@ This struct holds info on the download of a workshop item.
 
 This struct is referenced by the following functions:
 
-* [steam_ugc_download_item](ugc#steam_ugc_download_item)
+* [steam_ugc_set_callback_download_item_result](ugc#steam_ugc_set_callback_download_item_result)
 
 <br>
 
