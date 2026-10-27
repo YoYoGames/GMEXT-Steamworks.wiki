@@ -6,7 +6,7 @@
 
 This module contains general management functions.
 
-See: https://partner.steamgames.com/doc/api/steam_api
+See: [Steam API](https://partner.steamgames.com/doc/api/steam_api)
 
 ## Functions
 

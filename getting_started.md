@@ -2,23 +2,23 @@
 
 To use the Steamworks extension, follow these steps:
 
-1. Import this Steamworks extension into your project, if you haven't done that already.
-2. The Steam client needs to be **installed**, **running** and with an account **logged in** ([official site](https://store.steampowered.com/)) while testing from the IDE.
-3. Download the Steamworks SDK (version 1.63) from the [Steamworks partner site](https://partner.steamgames.com/dashboard) and extract the contents of the zip into a directory of your choice (e.g. `C:\steamworks\sdk`).
+* Import this Steamworks extension into your project, if you haven't done that already. Download the .yymps file from the [Releases](https://github.com/YoYoGames/GMEXT-Steamworks/releases) page and drag it into your GameMaker window, or use the Tools -> Import Local Package option. Import all files.
+* The Steam client needs to be **installed**, **running** and with an account **logged in** ([official site](https://store.steampowered.com/)) while testing from the IDE.
+* Download the Steamworks SDK (version 1.65) from the [Steamworks partner site](https://partner.steamgames.com/dashboard) and extract the contents of the zip into a directory of your choice (e.g. `C:\steamworks\sdk`).
 
    ![](assets/steamworks_setup_sdk.jpg)
 
-4. To configure the extension, double-click on the Steamworks extension in your Asset Browser in the IDE.
+* To configure the extension, double-click on the Steamworks extension in your Asset Browser in the IDE.
 
    ![](assets/steamworks_setup_asset_browser.jpg)
 
-5. At the bottom of the extension window you will find the configurable options, grouped into **Build Options**, **App Options** and **Extra Options**.
+* At the bottom of the extension window you will find the configurable options, grouped into **Build Options**, **App Options** and **Extra Options**.
 
    ![](assets/steamworks_setup_ext_options.png)
 
    The **Steam SDK** build option must point at the folder you extracted in step 3, and the **Application ID** app option must hold your game's app ID from the [Steamworks dashboard](https://partner.steamgames.com/dashboard). Full details on every option: [Extension Options](extension_options).
 
-> [!NOTE]
+   > [!NOTE]
 >
 >  While developing from the IDE, set **Debug** to `Enabled`. With `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.
 
@@ -92,6 +92,26 @@ The above code registers a callback with [steam_friends_set_callback_game_overla
 # Shutting down
 
 There is nothing to call: the extension shuts the Steamworks API down when the game ends, clearing every registered callback. [steam_api_shutdown](api#steam_api_shutdown) exists only for the rare case where you want to stop using Steam earlier.
+
+# Building for macOS
+
+A macOS build signed with the Hardened Runtime - which notarisation, and so any release outside the Mac App Store, requires - cannot initialise Steam without two entitlements. `SteamAPI_Init` loads `steamclient.dylib` out of the Steam client's own bundle, and the overlay is injected through `DYLD_INSERT_LIBRARIES`; both are signed by Valve, and the Hardened Runtime refuses code from another Team ID unless the app declares that it allows it:
+
+```xml
+<key>com.apple.security.cs.disable-library-validation</key>
+<true/>
+<key>com.apple.security.cs.allow-dyld-environment-variables</key>
+<true/>
+```
+
+For a YYC build the extension's build step adds both keys to the entitlements file of the generated Xcode project before Xcode signs the app, so there is nothing to do. The same pair is in the `steamworksexample.entitlements` that ships with the Steamworks SDK. If you sign the app yourself, or with a workflow the build step does not reach - the VM export is signed by the IDE after the build step has run - add them to your entitlements; in Xcode that is **Signing & Capabilities** -> **Hardened Runtime** -> **Disable Library Validation** and **Allow DYLD Environment Variables**. `codesign -d --entitlements - "<Game>.app"` prints the entitlements a built app carries.
+
+Without them the only symptom in the game is [steam_api_is_initialized](api#steam_api_is_initialized) returning `false` for the whole run; the reason is printed only when the app is started from a terminal:
+
+```
+dlopen(.../Steam.AppBundle/Steam/Contents/MacOS/steamclient.dylib): code signature not valid for use in process: mapping process and mapped file (non-platform) have different Team IDs
+[S_API] SteamAPI_Init(): Failed to load module 'steamclient.dylib'
+```
 
 # Testing
 

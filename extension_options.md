@@ -1,12 +1,12 @@
 # Extension Options
 
-Open the Steamworks extension's options from the Asset Browser (double-click the extension, or right-click it and choose **Properties**) to configure it. See [Getting Started](getting_started) for the full setup walkthrough.
+Open the Steamworks extension's options from the Asset Browser (double-click the extension, or right-click it and choose **Edit**) to configure it. See [Getting Started](getting_started) for the full setup walkthrough.
 
 ## Build Options
 
 | Option | Required | What it does |
 |---|---|---|
-| **Steam SDK** | Yes | The path to the folder where you extracted the Steamworks SDK (version 1.63). It may be relative to the project folder. The build step copies the Steam runtime library for the target platform from here, and fails the build if the SDK version does not match. |
+| **Steam SDK** | Yes | The path to the folder where you extracted the Steamworks SDK (version 1.65). It may be relative to the project folder. The build step copies the Steam runtime library for the target platform from here, and fails the build if the SDK version does not match. |
 
 ## App Options
 
@@ -27,4 +27,4 @@ Open the Steamworks extension's options from the Asset Browser (double-click the
 
 ## Platform notes
 
-The extension supports Windows, macOS and Linux. The same options apply to every platform; the build step picks the right library from the **Steam SDK** folder for the target.
+The extension supports Windows, macOS and Linux. The same options apply to every platform; the build step picks the right library from the **Steam SDK** folder for the target. On macOS the build step also adds the Hardened Runtime entitlements Steam needs to a YYC build's Xcode project - see "Building for macOS" in [Getting Started](getting_started).

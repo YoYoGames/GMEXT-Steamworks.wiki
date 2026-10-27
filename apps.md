@@ -1239,6 +1239,7 @@ This struct is referenced by the following functions:
 |build_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Content BuildID set live on this branch.|
 |beta_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Beta branch name.|
 |description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Beta branch description.|
+|last_updated|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Unix time (in seconds) at which the branch was last updated.|
 
 <br>
 
