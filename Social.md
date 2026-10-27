@@ -39,8 +39,8 @@ This module offers a collection of structs, which serve as custom data models fo
 This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
 * [AvatarSize](social#avatarsize)
-* [steam_friends_flags](social#steam_friends_flags)
-* [steam_persona_state](social#steam_persona_state)
+* [STEAMWORKS_FRIENDS_FLAGS](social#steamworks_friends_flags)
+* [STEAMWORKS_PERSONA_STATE](social#steamworks_persona_state)
 
 <br>
 
@@ -67,6 +67,10 @@ This function sets a Rich Presence key/value for the current user that is automa
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -86,6 +90,7 @@ The code sample above uses sets a couple of values for the local user rich prese
 
 <br>
 
+<br>
 
 ---
 
@@ -102,6 +107,10 @@ Clears all of the current user's Rich Presence key/values.
 > ```gml
 > steam_clear_rich_presence()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -124,6 +133,7 @@ The code sample above uses [steam_set_rich_presence](social#steam_set_rich_prese
 
 <br>
 
+<br>
 
 ---
 
@@ -148,6 +158,10 @@ This is usually something to do on session start for all remote users.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -163,6 +177,7 @@ This code will add the specified user ID to the "recently played with" list, of 
 
 <br>
 
+<br>
 
 ---
 
@@ -179,12 +194,16 @@ An optional combination of flags can be provided to further specify which users 
 **Syntax:**
 
 > ```gml
-> steam_get_friends(flags=steam_friends_flags_immediate)
+> steam_get_friends(flags=STEAMWORKS_FRIENDS_FLAGS.IMMEDIATE)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|flags|[steam_friends_flags](social#steam_friends_flags)|A combination of friend flags (defaults to `steam_friends_flags_immediate`)|
+|flags|[STEAMWORKS_FRIENDS_FLAGS](social#steamworks_friends_flags)|A combination of friend flags (defaults to `STEAMWORKS_FRIENDS_FLAGS.IMMEDIATE`)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -204,6 +223,7 @@ The code above gets the current Steam user's friends list and outputs a debug me
 
 <br>
 
+<br>
 
 ---
 
@@ -221,6 +241,10 @@ Equivalent to what can be seen in Steam Friends UI.
 > ```gml
 > steam_get_friends_game_info()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -257,6 +281,7 @@ The above code will check all your friends to see if anyone of them is playing t
 
 <br>
 
+<br>
 
 ---
 
@@ -290,6 +315,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -299,8 +328,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -367,6 +394,7 @@ else {
 
 <br>
 
+<br>
 
 ---
 
@@ -388,6 +416,10 @@ If the call succeeds, the return value is a two-element array containing the wid
 |Argument|Type|Description|
 |----|----|----|
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Steam identifier of the image|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -420,6 +452,7 @@ The above code shows a code example.
 
 <br>
 
+<br>
 
 ---
 
@@ -447,6 +480,10 @@ Returns whether successful.
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
 |buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -491,6 +528,7 @@ For a more extensive example refer to the [steam_get_user_avatar](social#steam_g
 
 <br>
 
+<br>
 
 ---
 
@@ -518,6 +556,10 @@ Returns whether successful.
 |steam_image_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam image identifier|
 |buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer where data will be written|
 |size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the buffer supplied|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -562,6 +604,7 @@ For a more extensive example refer to the [steam_get_user_avatar](social#steam_g
 
 <br>
 
+<br>
 
 ---
 
@@ -595,6 +638,10 @@ Please see the related functions:
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -607,6 +654,7 @@ Please see examples for the related functions such as [steam_get_friend_rich_pre
 
 <br>
 
+<br>
 
 ---
 
@@ -632,6 +680,10 @@ Get a Rich Presence value from a specified friend.
 |----|----|----|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
 |key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Rich Presence string key, for example "status" or "connect"|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -663,6 +715,7 @@ The extended code example above shows how to properly request, wait for and read
 
 <br>
 
+<br>
 
 ---
 
@@ -687,6 +740,10 @@ Gets the number of Rich Presence keys that are set on the specified user. This i
 |Argument|Type|Description|
 |----|----|----|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user Steam unique identifier|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -724,6 +781,7 @@ The extended code example above shows how to properly request, wait for and iter
 
 <br>
 
+<br>
 
 ---
 
@@ -752,6 +810,10 @@ Obtains a Rich Presence key from an index between 0 and [steam_get_friend_rich_p
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -764,6 +826,7 @@ Please see [steam_get_friend_rich_presence_key_count](social#steam_get_friend_ri
 
 <br>
 
+<br>
 
 ---
 
@@ -787,20 +850,15 @@ These constants are referenced by the following functions:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_friends_flags
+# STEAMWORKS_FRIENDS_FLAGS
 
 > **Steamworks Enum**: [EFriendFlags](https://partner.steamgames.com/doc/api/ISteamFriends#EFriendFlags)
 
-This set of constants represent the different flags for enumerating the friends list, or quickly checking the relationship between users.
-
-> [!NOTE]
->
->  Alternatively, you can use the `STEAMWORKS_FRIENDS_FLAGS` enum.
+This enum contains the different flags for enumerating the friends list, or quickly checking the relationship between users.
 
 These constants are referenced by the following functions:
 
@@ -810,35 +868,30 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`steam_friends_flags_none`|None.|
-|`steam_friends_flags_blocked`|Users that the current user has blocked from contacting.|
-|`steam_friends_flags_friendship_requested`|Users that have sent a friend invite to the current user.|
-|`steam_friends_flags_immediate`|The current user's "regular" friends.|
-|`steam_friends_flags_clan_member`|Users that are in one of the same (small) Steam groups as the current user.|
-|`steam_friends_flags_on_game_server`|Users that are on the same game server; as set by [steam_user_set_played_with](social#steam_user_set_played_with).|
-|`steam_friends_flags_requesting_friendship`|Users that the current user has sent friend invites to.|
-|`steam_friends_flags_requesting_info`|Users that are currently sending additional info about themselves after a call to RequestUserInformation.|
-|`steam_friends_flags_ignored`|Users that the current user has ignored from contacting them.|
-|`steam_friends_flags_ignored_friend`|Users that have ignored the current user; but the current user still knows about them.|
-|`steam_friends_flags_chat_member`|Users in one of the same chats.|
-|`steam_friends_flags_all`|Returns all friend flags.|
+|`NONE`|None.|
+|`BLOCKED`|Users that the current user has blocked from contacting.|
+|`FRIENDSHIP_REQUESTED`|Users that have sent a friend invite to the current user.|
+|`IMMEDIATE`|The current user's "regular" friends.|
+|`CLAN_MEMBER`|Users that are in one of the same (small) Steam groups as the current user.|
+|`ON_GAME_SERVER`|Users that are on the same game server; as set by [steam_user_set_played_with](social#steam_user_set_played_with).|
+|`REQUESTING_FRIENDSHIP`|Users that the current user has sent friend invites to.|
+|`REQUESTING_INFO`|Users that are currently sending additional info about themselves after a call to RequestUserInformation.|
+|`IGNORED`|Users that the current user has ignored from contacting them.|
+|`IGNORED_FRIEND`|Users that have ignored the current user; but the current user still knows about them.|
+|`CHAT_MEMBER`|Users in one of the same chats.|
+|`ALL`|Returns all friend flags.|
 
 <br>
-
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# steam_persona_state
+# STEAMWORKS_PERSONA_STATE
 
 > **Steamworks Enum**: [EPersonaState](https://partner.steamgames.com/doc/api/ISteamFriends#EPersonaState)
 
-This set of constants represents the list of states a Steam friend can be in.
-
-> [!NOTE]
->
->  Alternatively, you can use the `STEAMWORKS_PERSONA_STATE` enum.
+This enum holds the list of states a Steam friend can be in.
 
 These constants are referenced by the following structs:
 
@@ -848,17 +901,16 @@ These constants are referenced by the following structs:
 
 |Member|Description|
 |----|----|
-|`steam_persona_state_offline`|Friend is not currently logged on.|
-|`steam_persona_state_online`|Friend is logged on.|
-|`steam_persona_state_busy`|Friend is logged on, but set to "Do not disturb."|
-|`steam_persona_state_away`|Auto-away feature.|
-|`steam_persona_state_snooze`|Auto-away for a long time.|
-|`steam_persona_state_looking_to_trade`|Online, trading.|
-|`steam_persona_state_looking_to_play`|Online, wanting to play.|
-|`steam_persona_state_invisible`|The total number of states. Only used for looping and validation.|
+|`OFFLINE`|Friend is not currently logged on.|
+|`ONLINE`|Friend is logged on.|
+|`BUSY`|Friend is logged on, but set to "Do not disturb."|
+|`AWAY`|Auto-away feature.|
+|`SNOOZE`|Auto-away for a long time.|
+|`LOOKING_TO_TRADE`|Online, trading.|
+|`LOOKING_TO_PLAY`|Online, wanting to play.|
+|`INVISIBLE`|The total number of states. Only used for looping and validation.|
 
 <br>
-
 
 ---
 
@@ -878,18 +930,15 @@ This struct is referenced by the following functions:
 |----|----|----|
 |friendId|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam user ID|
 |friendName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the friend|
-|state|[steam_persona_state](social#steam_persona_state)|The friend's state|
+|state|[STEAMWORKS_PERSONA_STATE](social#steamworks_persona_state)|The friend's state|
 
 <br>
-
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # FriendsGameInfo
-
-
 
 This struct is referenced by the following functions:
 
@@ -905,6 +954,3 @@ This struct is referenced by the following functions:
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The friend's user name|
 
 <br>
-
-
----

@@ -92,6 +92,10 @@ With this function you can tell the Steam API to award ("set") an achievement fo
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -114,6 +118,7 @@ The above code will reward the player an achievement if the global variable "Dea
 
 <br>
 
+<br>
 
 ---
 
@@ -134,6 +139,10 @@ With this function you can check the Steam API to see if a specific achievement 
 |Argument|Type|Description|
 |----|----|----|
 |ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to get.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -159,6 +168,7 @@ The above code will reward the player an achievement if the global variable "Dea
 
 <br>
 
+<br>
 
 ---
 
@@ -179,6 +189,10 @@ With this function you can tell the Steam API to clear (reset) a specific achiev
 |Argument|Type|Description|
 |----|----|----|
 |ach_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement to clear.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -203,6 +217,7 @@ The above code will reset the achievements of the game when the user clicks the 
 
 <br>
 
+<br>
 
 ---
 
@@ -227,6 +242,10 @@ With this function you can set a specific statistic to a new, signed integer, va
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -247,6 +266,7 @@ The above code sets a statistic and then checks the final value for it to decide
 
 <br>
 
+<br>
 
 ---
 
@@ -271,6 +291,10 @@ With this function you can set a specific statistic to a new, floating point, va
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -287,6 +311,7 @@ The above code calculates a percentage based on the distance travelled variable 
 
 <br>
 
+<br>
 
 ---
 
@@ -309,6 +334,10 @@ This function permits you to set an average statistic type with a "sliding windo
 |stat_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the statistic to set.|
 |session_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to get the average of.|
 |session_length|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time that has been taken since the last time the stat was set.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -339,6 +368,7 @@ Note that we divide time by 3600 since we want the time in *hours* and not in se
 
 <br>
 
+<br>
 
 ---
 
@@ -362,6 +392,10 @@ With this function you can get the value of a specific signed integer statistic.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -382,6 +416,7 @@ The above code sets a statistic and then checks the final value for it to decide
 
 <br>
 
+<br>
 
 ---
 
@@ -405,6 +440,10 @@ With this function you can get the value of a specific floating point statistic.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -424,6 +463,7 @@ The above code calculates a percentage based on the distance travelled variable 
 
 <br>
 
+<br>
 
 ---
 
@@ -447,6 +487,10 @@ With this function you can get the value of a specific average statistic. The st
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -463,6 +507,7 @@ The above code gets the current value for the average statistic "PointsPerHour" 
 
 <br>
 
+<br>
 
 ---
 
@@ -483,6 +528,10 @@ With this function you can reset all the statistics for the **current user** to 
 > ```gml
 > steam_reset_all_stats()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -507,6 +556,7 @@ The above code checks a stored value in an INI file against that of a global var
 
 <br>
 
+<br>
 
 ---
 
@@ -527,6 +577,10 @@ With this function you can reset all the statistics *and* achievements for the *
 > ```gml
 > steam_reset_all_stats_achievements()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -551,6 +605,7 @@ The above code checks a stored value in an INI file against that of a global var
 
 <br>
 
+<br>
 
 ---
 
@@ -576,6 +631,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -585,8 +644,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -612,6 +669,7 @@ if (_type == "steam_request_global_stats")
 
 <br>
 
+<br>
 
 ---
 
@@ -633,6 +691,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -642,8 +704,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -669,6 +729,7 @@ if (_type == "steam_request_global_achievement_percentages")
 
 <br>
 
+<br>
 
 ---
 
@@ -698,6 +759,10 @@ If anything went wrong the value 0 is returned.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -715,6 +780,7 @@ The code example above shows how to call the function `steam_get_achievement_ach
 
 <br>
 
+<br>
 
 ---
 
@@ -738,6 +804,10 @@ This function gets the info on the most achieved achievement for the game.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [AchievementInfo](achievements#achievementinfo)
@@ -758,6 +828,7 @@ The code example above shows how to loop through the most achieved achievements 
 
 <br>
 
+<br>
 
 ---
 
@@ -787,6 +858,10 @@ An iterator value of `-1` indicates that the previous item was the last one.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [AchievementInfo](achievements#achievementinfo)
@@ -806,6 +881,7 @@ The code example above shows how to loop through the most achieved achievements 
 
 <br>
 
+<br>
 
 ---
 
@@ -837,6 +913,10 @@ This function gets the lifetime totals for an aggregated integer stat.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -851,6 +931,7 @@ var _val = steam_get_global_stat_int("Eggs_Hatched");
 
 <br>
 
+<br>
 
 ---
 
@@ -882,6 +963,10 @@ This function gets the lifetime totals for an aggregated stat.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -896,6 +981,7 @@ var _val = steam_get_global_stat_real("Eggs_Hatched");
 
 <br>
 
+<br>
 
 ---
 
@@ -931,6 +1017,10 @@ This function gets the daily history for an aggregated stat.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -949,6 +1039,7 @@ The code example above shows how to get the global stat history and show it usin
 
 <br>
 
+<br>
 
 ---
 
@@ -984,6 +1075,10 @@ This function gets the daily history for an aggregated stat.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1002,6 +1097,7 @@ The code example above shows how to get the global stat history and show it usin
 
 <br>
 
+<br>
 
 ---
 
@@ -1031,6 +1127,10 @@ Shows the user a pop-up notification with the current progress of an achievement
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1050,6 +1150,7 @@ The code example above shows how to set and show the achievement progress to the
 
 <br>
 
+<br>
 
 ---
 
@@ -1075,6 +1176,10 @@ Returns `undefined` if Steam API was not initialized, given achievement does not
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [AchievementProgressLimitsInfo](achievements#achievementprogresslimitsinfo) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1094,6 +1199,7 @@ The code example above shows how to obtain the minimum and maximum progress valu
 
 <br>
 
+<br>
 
 ---
 
@@ -1119,6 +1225,10 @@ Returns `undefined` if Steam API was not initialized, given achievement does not
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [AchievementProgressLimitsInfo](achievements#achievementprogresslimitsinfo) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1138,6 +1248,7 @@ The code example above shows how to obtain the minimum and maximum progress valu
 
 <br>
 
+<br>
 
 ---
 
@@ -1158,6 +1269,10 @@ Asynchronously retrieves the total number of players currently playing the curre
 > ```gml
 > steam_get_number_of_current_players()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1190,6 +1305,7 @@ The extended code example above shows how to properly request and wait for the c
 
 <br>
 
+<br>
 
 ---
 
@@ -1215,7 +1331,6 @@ This struct is referenced by the following functions:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1237,6 +1352,3 @@ This struct is referenced by the following functions:
 |max_progress|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Maximum progress value|
 
 <br>
-
-
----

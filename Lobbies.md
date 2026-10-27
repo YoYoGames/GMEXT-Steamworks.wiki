@@ -40,14 +40,12 @@ The following functions allow retrieving and handling lists of public lobbies:
 * [steam_lobby_list_request](lobbies#steam_lobby_list_request)
 * [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)
 * [steam_lobby_list_get_data](lobbies#steam_lobby_list_get_data)
-* [steam_lobby_get_data_by_id](lobbies#steam_lobby_get_data_by_id)
 * [steam_lobby_list_get_lobby_id](lobbies#steam_lobby_list_get_lobby_id)
 * [steam_lobby_list_get_lobby_member_count](lobbies#steam_lobby_list_get_lobby_member_count)
 * [steam_lobby_list_get_lobby_member_id](lobbies#steam_lobby_list_get_lobby_member_id)
 * [steam_lobby_list_get_lobby_owner_id](lobbies#steam_lobby_list_get_lobby_owner_id)
 * [steam_lobby_list_is_loading](lobbies#steam_lobby_list_is_loading)
 * [steam_lobby_list_join](lobbies#steam_lobby_list_join)
-* [steam_lobby_request_data](lobbies#steam_lobby_request_data)
 
 ## Constants
 
@@ -65,8 +63,7 @@ These are the constants used by this API:
 
 # steam_lobby_activate_invite_overlay
 
-This function activates the [Steam-overlay](https://partner.steamgames.com/doc/features/overlay) to open the invite dialog. Invitations sent from this dialog will be for the current lobby.
-If you need to open the invite dialog for a specific lobby ID, use [steam_activate_overlay_invite_dialog](overlay#steam_activate_overlay_invite_dialog).
+This function activates the [Steam-overlay](https://partner.steamgames.com/doc/features/overlay) to open the invite dialog. Invitations sent from this dialog will be for the provided lobby.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -80,6 +77,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -90,13 +91,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
-This event is triggered when the user tries to join a lobby from their friends list or from an invite. The game client should attempt to connect to specified lobby when this is received.
+(when an invitation is accepted)
 
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_join_requested"`|
-|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the lobby to connect to.|
-|friend_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The friend they joined through. This will be invalid if not directly via a friend.|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
 
 <br>
 
@@ -109,6 +111,7 @@ The above code will show the Steam invite overlay.
 
 <br>
 
+<br>
 
 ---
 
@@ -135,6 +138,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -145,18 +152,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
-
-
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_created"`|
-|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the lobby|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The name of the lobby|
 |success|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the request was successful|
 |result|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The status code (descriptions can be found in Steam API documentation)|
 
 <br>
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 This event is triggered when someone enters or leaves a lobby.
 
@@ -186,6 +189,7 @@ in the example we are simply outputting the success of the lobby creation task.
 
 <br>
 
+<br>
 
 ---
 
@@ -210,6 +214,10 @@ This function returns the data of a message sent using [steam_lobby_send_chat_me
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -226,6 +234,7 @@ The code above will get the current message data and place it into a buffer (res
 
 <br>
 
+<br>
 
 ---
 
@@ -246,6 +255,10 @@ This function returns the size of a message.
 |Argument|Type|Description|
 |----|----|----|
 |message_index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The argument to be passed in|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -270,6 +283,7 @@ The code above will get the current message size in bytes.
 
 <br>
 
+<br>
 
 ---
 
@@ -290,6 +304,10 @@ This function returns the text of a message.
 |Argument|Type|Description|
 |----|----|----|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Message index|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -314,6 +332,7 @@ The code above will get the current message text.
 
 <br>
 
+<br>
 
 ---
 
@@ -337,6 +356,10 @@ This function returns a lobby field value, as set by [steam_lobby_set_data](lobb
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -352,109 +375,7 @@ The code above will return the data of the `title` field of the current value.
 
 <br>
 
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_lobby_request_data
-
-This function requests a metadata refresh for the given lobby ID. This is useful when you have a lobby ID from [steam_get_friends_game_info](social#steam_get_friends_game_info) or a previous lobby list and want to read its latest lobby fields without joining it.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
 <br>
-
-**Syntax:**
-
-> ```gml
-> steam_lobby_request_data(lobby_id)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby to refresh metadata for|
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
-
-|Key|Type|Description|
-|----|----|----|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_data_update"`|
-|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|member_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby ID again for lobby metadata updates, or a member Steam ID for member data updates|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the lobby data refresh was successful|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
-
-<br>
-
-**Example:**
-
-```gml
-var _friend_info = steam_get_friends_game_info(_friend_id);
-if (_friend_info.lobbyId != 0)
-{
-    steam_lobby_request_data(_friend_info.lobbyId);
-}
-```
-The code above requests the latest metadata for a friend's lobby. Handle the `"lobby_data_update"` Steam async event before reading the fields with [steam_lobby_get_data_by_id](lobbies#steam_lobby_get_data_by_id).
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_lobby_get_data_by_id
-
-This function returns a cached lobby field value for the given lobby ID, as set by [steam_lobby_set_data](lobbies#steam_lobby_set_data). Use [steam_lobby_request_data](lobbies#steam_lobby_request_data) first if you need to refresh metadata for a lobby you are not currently in.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_lobby_get_data_by_id(lobby_id, key)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby to read cached metadata from|
-|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|String representation of the data|
-
-<br>
-
-**Returns:**
-
-> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-**Example:**
-
-```gml
-if (async_load[? "event_type"] == "lobby_data_update" && async_load[? "success"])
-{
-    var _lobby_id = async_load[? "lobby_id"];
-    var _title = steam_lobby_get_data_by_id(_lobby_id, "title");
-}
-```
-The code above reads the cached `title` field after Steam reports that the lobby metadata was refreshed.
-
-<br>
-
 
 ---
 
@@ -474,6 +395,10 @@ This function returns the Steam ID of the current lobby.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -489,6 +414,7 @@ The code above will get the current lobby ID and store it in a variable.
 
 <br>
 
+<br>
 
 ---
 
@@ -506,6 +432,10 @@ If the lobby is not valid, it returns 0.
 > ```gml
 > steam_lobby_get_member_count()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -528,6 +458,7 @@ The code sample above will get the total number of member in the current lobby a
 
 <br>
 
+<br>
 
 ---
 
@@ -551,6 +482,10 @@ This function returns the user ID of the member at the given index in the curren
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -570,6 +505,7 @@ The code sample above will iterate over all of the members inside a lobby and ge
 
 <br>
 
+<br>
 
 ---
 
@@ -589,6 +525,10 @@ This function returns the lobby owner's Steam ID. If the lobby is not valid, ret
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -604,6 +544,7 @@ The code above will return the unique ID of the owner of the current lobby.
 
 <br>
 
+<br>
 
 ---
 
@@ -624,6 +565,10 @@ This function returns whether the local player is the lobby's owner.
 > ```gml
 > steam_lobby_is_owner()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -650,6 +595,7 @@ The code example will loop through all the members in a lobby and transfer owner
 
 <br>
 
+<br>
 
 ---
 
@@ -680,6 +626,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -690,19 +640,14 @@ This function operates asynchronously, which means that it does not immediately 
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
-
-
 |Key|Type|Description|
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_joined"`|
 |lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the lobby was entered successfully|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
 |result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
-|enter_response|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam `EChatRoomEnterResponse` value returned for the join attempt|
 
 <br>
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 This event is triggered when someone enters or leaves a lobby.
 
@@ -736,6 +681,7 @@ In the example we are simply caching the data into variables.
 
 <br>
 
+<br>
 
 ---
 
@@ -758,6 +704,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > steam_lobby_leave()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -792,6 +742,7 @@ The code sample above will make the user leave the current lobby.
 
 <br>
 
+<br>
 
 ---
 
@@ -817,6 +768,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -826,8 +781,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -861,6 +814,7 @@ In the example we are simply caching the data into variables. Notice that use us
 
 <br>
 
+<br>
 
 ---
 
@@ -887,6 +841,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -896,8 +854,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -935,6 +891,7 @@ In the example we are simply caching the data into variables notice that use use
 
 <br>
 
+<br>
 
 ---
 
@@ -964,6 +921,10 @@ Fields can then be used to filter lobbies via matchmaking functions.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -979,6 +940,7 @@ The code sample will set the `"LobbyName"` lobby field to the provided value `"G
 
 <br>
 
+<br>
 
 ---
 
@@ -1010,6 +972,10 @@ This function sets whether or not a lobby is joinable by other players. This alw
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1025,6 +991,7 @@ The code above will prevent user from joining the current lobby.
 
 <br>
 
+<br>
 
 ---
 
@@ -1052,6 +1019,10 @@ If you are a lobby owner, this function transfers the lobby ownership to the spe
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1075,6 +1046,7 @@ The code example will loop through all the members in a lobby and transfers owne
 
 <br>
 
+<br>
 
 ---
 
@@ -1102,6 +1074,10 @@ This function changes the lobby's type. Useful, if you don't allow mid-session j
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -1117,6 +1093,7 @@ The code above will change the lobby joining policy.
 
 <br>
 
+<br>
 
 ---
 
@@ -1140,6 +1117,10 @@ This function restricts results by region and sorts them based on geographical p
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1159,6 +1140,7 @@ The code above will apply some filters to be lobby list request before requestin
 
 <br>
 
+<br>
 
 ---
 
@@ -1187,6 +1169,10 @@ This function sorts the results based on how close their field's key's value is 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1206,6 +1192,7 @@ The code above will apply some filters to be lobby list request before requestin
 
 <br>
 
+<br>
 
 ---
 
@@ -1235,6 +1222,10 @@ This function sets up a numeric filter for the next lobby list request. That is,
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1254,6 +1245,7 @@ The code above will apply some filters to a lobby list request before requesting
 
 <br>
 
+<br>
 
 ---
 
@@ -1283,6 +1275,10 @@ This function sets up a string filter for the next lobby list request. That is, 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1302,6 +1298,7 @@ The code above will apply some filters to be lobby list request before requestin
 
 <br>
 
+<br>
 
 ---
 
@@ -1318,6 +1315,10 @@ This function returns the count of lobbies, after a successful call to [steam_lo
 > ```gml
 > steam_lobby_list_get_count()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1342,6 +1343,7 @@ After a successful [steam_lobby_list_request](lobbies#steam_lobby_list_request) 
 
 <br>
 
+<br>
 
 ---
 
@@ -1370,6 +1372,10 @@ This function gets the metadata associated with the specified key from the speci
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1391,6 +1397,7 @@ The above code shows a code example.
 
 <br>
 
+<br>
 
 ---
 
@@ -1418,6 +1425,10 @@ This function gets the lobby ID associated with the index.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1439,6 +1450,7 @@ The above code shows a code example.
 
 <br>
 
+<br>
 
 ---
 
@@ -1466,6 +1478,10 @@ This function gets the number of users in a lobby.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1481,6 +1497,7 @@ The above code shows a code example.
 
 <br>
 
+<br>
 
 ---
 
@@ -1509,6 +1526,10 @@ This function gets the Steam ID of the lobby member at the given index.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1529,6 +1550,7 @@ The above code will show a code example.
 
 <br>
 
+<br>
 
 ---
 
@@ -1556,6 +1578,10 @@ This function returns the current lobby owner.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1571,6 +1597,7 @@ The above code will show a code example.
 
 <br>
 
+<br>
 
 ---
 
@@ -1587,6 +1614,10 @@ This function returns whether a lobby list request is currently underway.
 > ```gml
 > steam_lobby_list_is_loading()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -1611,6 +1642,7 @@ The above will code will check to see if the lobby list request is still loading
 
 <br>
 
+<br>
 
 ---
 
@@ -1636,6 +1668,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -1645,8 +1681,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -1666,6 +1700,7 @@ The code sample above can be used to join a lobby with the given index after a [
 
 <br>
 
+<br>
 
 ---
 
@@ -1695,6 +1730,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -1704,8 +1743,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -1749,6 +1786,7 @@ This code will loop through all the loobies and respective members on the query 
 
 <br>
 
+<br>
 
 ---
 
@@ -1776,7 +1814,6 @@ These constants are referenced by the following functions:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1799,7 +1836,6 @@ These constants are referenced by the following functions:
 |`steam_lobby_list_distance_filter_worldwide`|Allows any lobbies. May result in very high latencies, so use with care|
 
 <br>
-
 
 ---
 
@@ -1825,6 +1861,3 @@ These constants are referenced by the following functions:
 |`steam_lobby_type_private_unique`|Private, unique and does not delete when empty - only one of these may exist per unique keypair set. can only create from web API|
 
 <br>
-
-
----

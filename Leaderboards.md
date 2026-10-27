@@ -13,7 +13,6 @@ Each leaderboard entry contains a name, a score and a rank for the leaderboard, 
 * [steam_upload_score_ext](leaderboards#steam_upload_score_ext)
 * [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer)
 * [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext)
-* [steam_attach_leaderboard_ugc](leaderboards#steam_attach_leaderboard_ugc)
 * [steam_download_scores](leaderboards#steam_download_scores)
 * [steam_download_scores_around_user](leaderboards#steam_download_scores_around_user)
 * [steam_download_friends_scores](leaderboards#steam_download_friends_scores)
@@ -65,6 +64,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -74,8 +77,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -95,6 +96,7 @@ The above code will create a leaderboard called "Game Times", and set it to disp
 
 <br>
 
+<br>
 
 ---
 
@@ -125,6 +127,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -134,8 +140,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -192,6 +196,7 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
+<br>
 
 ---
 
@@ -223,6 +228,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -232,8 +241,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -290,6 +297,7 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
+<br>
 
 ---
 
@@ -321,6 +329,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -330,8 +342,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -394,6 +404,7 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
+<br>
 
 ---
 
@@ -426,6 +437,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -435,8 +450,6 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
 
 |Key|Type|Description|
 |----|----|----|
@@ -499,102 +512,7 @@ In the example we are simply outputting the return values to the compiler window
 
 <br>
 
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_attach_leaderboard_ugc
-
-> **Steamworks Function**: [ISteamUserStats::AttachLeaderboardUGC](https://partner.steamgames.com/doc/api/ISteamUserStats#AttachLeaderboardUGC)
-
-With this function you can attach a piece of shared user generated content, such as a replay or a ghost, to the current user's entry on a leaderboard. The content must first be shared with [steam_file_share](cloud#steam_file_share), which gives you the UGC handle to pass to this function. The leaderboard name is a string that was defined when you created the leaderboard using the function [steam_create_leaderboard](leaderboards#steam_create_leaderboard).
-
-Other players can get the attached handle from the entries returned by [steam_download_scores](leaderboards#steam_download_scores), [steam_download_scores_around_user](leaderboards#steam_download_scores_around_user) and [steam_download_friends_scores](leaderboards#steam_download_friends_scores) (see [LeaderboardEntry](leaderboards#leaderboardentry)) and then download the content with [steam_ugc_download](ugc#steam_ugc_download).
-
-> [!NOTE]
->
->  Attach the content after the score has been uploaded, as the content is attached to the user's existing entry on the leaderboard.
-
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished. It returns 0 if the request couldn't be made, for example because the user isn't logged on to Steam or the UGC handle is not valid.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
-
 <br>
-
-**Syntax:**
-
-> ```gml
-> steam_attach_leaderboard_ugc(lb_name, ugc_handle)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard that the entry is on|
-|ugc_handle|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC handle of the shared file to attach|
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
-
-|Key|Type|Description|
-|----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"leaderboard_attach_ugc"`|
-|lb_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api) under **EResult** for more details). It is 0 if the request failed because of an IO failure.|
-
-<br>
-
-**Example:**
-
-In this example we first upload a score. Once the score has been uploaded we share the replay file, and once the file has been shared we attach it to the leaderboard entry. We start by uploading the score and storing the async ID value in a variable:
-
-```gml
-upload_id = steam_upload_score("Game Scores", score);
-```
-Each step is then handled in the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm):
-
-```gml
-var _type = async_load[? "event_type"];
-if (_type == "leaderboard_upload" && async_load[? "post_id"] == upload_id)
-{
-    // The score is on the leaderboard, so we can share the replay file
-    if (async_load[? "success"])
-    {
-        share_id = steam_file_share("Replay.dat");
-    }
-}
-else if (_type == "file_share" && async_load[? "id"] == share_id)
-{
-    // The replay has been shared, so we can attach its UGC handle to the entry
-    if (async_load[? "result"] == ugc_result_success)
-    {
-        attach_id = steam_attach_leaderboard_ugc("Game Scores", async_load[? "ugc_handle"]);
-    }
-}
-else if (_type == "leaderboard_attach_ugc" && async_load[? "id"] == attach_id)
-{
-    if (async_load[? "result"] == ugc_result_success)
-    {
-        show_debug_message("Replay attached to " + async_load[? "lb_name"]);
-    }
-}
-```
-The code above waits for each step to finish before starting the next one, and reports when the replay has been attached.
-
-<br>
-
 
 ---
 
@@ -626,6 +544,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -648,8 +570,6 @@ Triggered if a leaderboard with the given name is found:
 |entries|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON-formatted string with all the downloaded entries (see [LeaderboardEntry](leaderboards#leaderboardentry) for details)|
 
 <br>
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
 
 Triggered if no leaderboard could be found:
 
@@ -729,6 +649,7 @@ The code above draws the leaderboard in the Draw GUI event. If the message turns
 
 <br>
 
+<br>
 
 ---
 
@@ -760,6 +681,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -783,8 +708,6 @@ Triggered if a leaderboard with the given name is found:
 
 <br>
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
 Triggered if no leaderboard with the given name could be found:
 
 |Key|Type|Description|
@@ -805,6 +728,7 @@ This will send off a request to the Steam Server for a range of 10 scores from t
 
 <br>
 
+<br>
 
 ---
 
@@ -834,6 +758,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -857,8 +785,6 @@ Triggered if a leaderboard with the given name is found:
 
 <br>
 
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
 Triggered if no leaderboard with the given name could be found:
 
 |Key|Type|Description|
@@ -879,6 +805,7 @@ This will send off a request to the Steam Server for the users friends scores fr
 
 <br>
 
+<br>
 
 ---
 
@@ -904,12 +831,17 @@ The function returns -1 in case something went wrong.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
+<br>
 
 ---
 
@@ -935,12 +867,17 @@ The function returns -1 in case something went wrong.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [LeaderboardDisplayType](leaderboards#leaderboarddisplaytype)
 
 <br>
 
+<br>
 
 ---
 
@@ -966,7 +903,6 @@ These constants are referenced by the following functions:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -989,7 +925,6 @@ These constants are referenced by the following functions:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1009,9 +944,5 @@ This string can be decoded into a [DSMap](https://manual.gamemaker.io/monthly/en
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score attributed to this entry|
 |name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player for this entry|
 |userID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique user ID of the player for this entry<br><br>> [!NOTE]<br>><br>>  If [steam_upload_score_buffer](leaderboards#steam_upload_score_buffer) or [steam_upload_score_buffer_ext](leaderboards#steam_upload_score_buffer_ext) were used to upload the score, the decoded entry will now have a `"data"` key so you can retrieve the data of the uploaded buffer (see the [steam_download_scores](leaderboards#steam_download_scores) extended code example for further details). This data will be base64-encoded and so you will need to use the function [buffer_base64_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.|
-|ugc_handle|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC handle of the content attached to this entry with [steam_attach_leaderboard_ugc](leaderboards#steam_attach_leaderboard_ugc), which can be passed to [steam_ugc_download](ugc#steam_ugc_download) :eight_pointed_black_star: OPTIONAL|
 
 <br>
-
-
----

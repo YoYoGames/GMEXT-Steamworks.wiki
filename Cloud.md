@@ -68,6 +68,10 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -86,6 +90,7 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 <br>
 
+<br>
 
 ---
 
@@ -109,6 +114,10 @@ With this function you can check to make sure that the Steam Cloud service is en
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -123,10 +132,11 @@ if (steam_is_cloud_enabled_for_account())
     steam_file_share("Save.txt");
 }
 ```
-The above code checks to see if the user has the Steam Cloud enabled and if it returns `true`, it will then upload and share the given file right away.
+The above code checks to see if the user has the Steam Cloud enabled and if it returns `true`, it will then synchronize the given file.
 
 <br>
 
+<br>
 
 ---
 
@@ -150,6 +160,10 @@ When using the Steam Cloud to store and synchronize files, you must set up the *
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -168,6 +182,7 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 <br>
 
+<br>
 
 ---
 
@@ -184,6 +199,10 @@ With this function you can find out how much free space is left for the user of 
 > ```gml
 > steam_get_quota_free()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -205,6 +224,7 @@ The above code checks to see if the Steam Cloud is enabled for the game and if s
 
 <br>
 
+<br>
 
 ---
 
@@ -228,6 +248,10 @@ With this function you can check to see if a file from the Steam Cloud exists or
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -246,6 +270,7 @@ The above code checks to see if a file exists on the Steam Cloud and if it does,
 
 <br>
 
+<br>
 
 ---
 
@@ -269,6 +294,10 @@ With this function you can check the size of a file stored on the Steam Cloud. T
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -284,6 +313,7 @@ The above code stores the size of a file from the Steam Cloud in the variable "f
 
 <br>
 
+<br>
 
 ---
 
@@ -307,6 +337,10 @@ With this function you can check the given file to see if it has been synchroniz
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -321,10 +355,11 @@ if (!steam_file_persisted("Save.txt"))
     steam_file_share("Save.txt");
 }
 ```
-The above code will check to see if a file has been stored to the Steam Cloud, and if it has not it will then upload and share it right away.
+The above code will check to see if a file has been stored to the Steam Cloud, and if it has not it will then synchronize it.
 
 <br>
 
+<br>
 
 ---
 
@@ -350,6 +385,10 @@ You can use this function to write data to a file, which will then be synchroniz
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -368,6 +407,7 @@ The above code will prepare a number of local variables and then use them to wri
 
 <br>
 
+<br>
 
 ---
 
@@ -392,6 +432,10 @@ With this function you can copy the contents of a locally saved file to a file t
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -407,6 +451,7 @@ The above code will copy the contents of the file "Koala2.png" to the Steam Clou
 
 <br>
 
+<br>
 
 ---
 
@@ -430,6 +475,10 @@ This function will read the contents of the given file into a string which can l
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -448,6 +497,7 @@ The above code checks to see if a file exists on the Steam Cloud and if it does,
 
 <br>
 
+<br>
 
 ---
 
@@ -477,6 +527,10 @@ This function will read the contents of the given file into a buffer. You can re
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -498,6 +552,7 @@ The above code reads the file "Save.bin" into a buffer and then deletes it.
 
 <br>
 
+<br>
 
 ---
 
@@ -526,6 +581,10 @@ You can use this function to write data to a file, which will then be synchroniz
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -545,6 +604,7 @@ The above code creates a buffer, writes some random data, saves the buffer into 
 
 <br>
 
+<br>
 
 ---
 
@@ -552,17 +612,7 @@ The above code creates a buffer, writes some random data, saves the buffer into 
 
 # steam_file_share
 
-> **Steamworks Function**: [ISteamRemoteStorage::FileShare](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#FileShare)
-
-With this function you can share a file that is stored in the Steam Cloud. Steam uploads the file right away and gives back a UGC handle for it. You can pass this handle to functions that work with shared content, such as [steam_ugc_download](ugc#steam_ugc_download). The file must already have been written to the Steam Cloud (for example with [steam_file_write](cloud#steam_file_write)).
-
-> [!NOTE]
->
->  You don't need this function to save normal game files. Steam synchronizes Cloud files automatically at the end of the player's session.
-
-This is an asynchronous function that will return an asynchronous ID and trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm) when the task is finished. It returns 0 if the request couldn't be made, for example because the user isn't logged on to Steam or the file doesn't exist.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+With this function you can force your game to synchronize the given file with the Steam Cloud. This is not normally necessary due to the fact that the game will synchronize automatically at the end of the player's session, nor is it recommended by Steam, but it can be useful to ensure sensitive information is synchronized immediately. The function will return a value of 0 if it fails for whatever reason and a value greater than 0 if it succeeds.
 
 <br>
 
@@ -574,7 +624,11 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the Steam Cloud file to share.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file synchronize.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -584,48 +638,19 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
-**Triggers:**
-
-> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
-
-
-
-|Key|Type|Description|
-|----|----|----|
-|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The asynchronous request ID|
-|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"file_share"`|
-|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will either be the GML constant `ugc_result_success` or some other real number (see the [Steam docs](https://partner.steamgames.com/doc/api/steam_api) under **EResult** for more details). It is 0 if the request failed because of an IO failure.|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file you passed in|
-|ugc_handle|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The UGC handle of the shared file. This is only valid if `result` is `ugc_result_success`.|
-
-<br>
-
 **Example:**
 
-In this example we first share a file and store the async ID value in a variable:
-
 ```gml
-share_id = steam_file_share("Replay.dat");
-```
-This sends the request to the Steam API, which will trigger an async event that we can handle as follows:
-
-```gml
-if (async_load[? "id"] == share_id && async_load[? "event_type"] == "file_share")
+if (!steam_file_persisted("Save.txt"))
 {
-    if (async_load[? "result"] == ugc_result_success)
-    {
-        replay_handle = async_load[? "ugc_handle"];
-    }
-    else
-    {
-        show_debug_message("Could not share " + async_load[? "filename"]);
-    }
+    steam_file_share("Save.txt");
 }
 ```
-The above code checks the result of the share and, if it worked, stores the UGC handle of the file so it can be used later.
+The above code will check to see if a file has been stored to the Steam Cloud, and if it has not it will then synchronize it.
 
 <br>
 
+<br>
 
 ---
 
@@ -649,6 +674,10 @@ This function will delete the given file from the Steam Cloud. The function will
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -667,6 +696,7 @@ The above code will check to see if a file exists, and if it does, it deletes th
 
 <br>
 
+<br>
 
 ---
 
@@ -686,12 +716,17 @@ This function gets the changes in a local file.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [SteamLocalFileChange](cloud#steamlocalfilechange)
 
 <br>
 
+<br>
 
 ---
 
@@ -711,12 +746,17 @@ This function gets the number of changes in a local file change event.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
+<br>
 
 ---
 
@@ -733,6 +773,10 @@ This function returns a list of all currently stored files in the user's cloud s
 > ```gml
 > steam_file_get_list()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -758,14 +802,13 @@ The above code will enumerate through all cloud files and draw their information
 
 <br>
 
+<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_local_file_change
-
-
 
 These constants are referenced by the following structs:
 
@@ -781,14 +824,11 @@ These constants are referenced by the following structs:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # steam_local_file_path_type
-
-
 
 These constants are referenced by the following structs:
 
@@ -803,7 +843,6 @@ These constants are referenced by the following structs:
 |`steam_local_file_path_type_api_filename`|A file for the steam_file_* functions. Pass `name` to the steam_file_* functions.|
 
 <br>
-
 
 ---
 
@@ -827,7 +866,6 @@ This struct is referenced by the following functions:
 
 <br>
 
-
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -848,6 +886,3 @@ This struct is referenced by the following functions:
 |file_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the file in bytes|
 
 <br>
-
-
----
