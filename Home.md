@@ -31,6 +31,7 @@ There are a great number of different functions related to the Steam API. We've 
 * [DLC](dlc)
 * [UGC](ugc)
 * [Lobbies and Matchmaking](lobbies)
+* [Parties](parties)
 * [Social](social)
 * [Inventory](inventory)
 * [Networking](networking)

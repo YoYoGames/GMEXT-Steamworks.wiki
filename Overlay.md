@@ -13,6 +13,7 @@ The extension provides you with the following functions:
 * [steam_activate_overlay](overlay#steam_activate_overlay)
 * [steam_activate_overlay_browser](overlay#steam_activate_overlay_browser)
 * [steam_activate_overlay_store](overlay#steam_activate_overlay_store)
+* [steam_activate_overlay_invite_dialog](overlay#steam_activate_overlay_invite_dialog)
 * [steam_activate_overlay_user](overlay#steam_activate_overlay_user)
 * [steam_set_overlay_notification_inset](overlay#steam_set_overlay_notification_inset)
 * [steam_set_overlay_notification_position](overlay#steam_set_overlay_notification_position)
@@ -229,6 +230,49 @@ if keyboard_check_pressed(vk_f1)
 }
 ```
 The above code polls the keyboard for the F1 key and if it is then Steam overlay will be opened on the page for the game content using the app ID stored in the global variable.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_activate_overlay_invite_dialog
+
+With this function you can open the Steam overlay to the invite dialog for the specified lobby ID. This lets the user invite friends directly to that lobby.
+Note that Steam IDs can be large numbers and so you may need to cast your lobby ID value as an [Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) before supplying it to the function.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_activate_overlay_invite_dialog(lobby_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam lobby ID to invite users to.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _lobby_id = steam_lobby_get_lobby_id();
+if (_lobby_id != 0)
+{
+    steam_activate_overlay_invite_dialog(_lobby_id);
+}
+```
+The above code opens the Steam invite dialog for the current lobby.
 
 <br>
 

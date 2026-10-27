@@ -40,12 +40,14 @@ The following functions allow retrieving and handling lists of public lobbies:
 * [steam_lobby_list_request](lobbies#steam_lobby_list_request)
 * [steam_lobby_list_get_count](lobbies#steam_lobby_list_get_count)
 * [steam_lobby_list_get_data](lobbies#steam_lobby_list_get_data)
+* [steam_lobby_get_data_by_id](lobbies#steam_lobby_get_data_by_id)
 * [steam_lobby_list_get_lobby_id](lobbies#steam_lobby_list_get_lobby_id)
 * [steam_lobby_list_get_lobby_member_count](lobbies#steam_lobby_list_get_lobby_member_count)
 * [steam_lobby_list_get_lobby_member_id](lobbies#steam_lobby_list_get_lobby_member_id)
 * [steam_lobby_list_get_lobby_owner_id](lobbies#steam_lobby_list_get_lobby_owner_id)
 * [steam_lobby_list_is_loading](lobbies#steam_lobby_list_is_loading)
 * [steam_lobby_list_join](lobbies#steam_lobby_list_join)
+* [steam_lobby_request_data](lobbies#steam_lobby_request_data)
 
 ## Constants
 
@@ -63,7 +65,8 @@ These are the constants used by this API:
 
 # steam_lobby_activate_invite_overlay
 
-This function activates the [Steam-overlay](https://partner.steamgames.com/doc/features/overlay) to open the invite dialog. Invitations sent from this dialog will be for the provided lobby.
+This function activates the [Steam-overlay](https://partner.steamgames.com/doc/features/overlay) to open the invite dialog. Invitations sent from this dialog will be for the current lobby.
+If you need to open the invite dialog for a specific lobby ID, use [steam_activate_overlay_invite_dialog](overlay#steam_activate_overlay_invite_dialog).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
 
@@ -354,6 +357,109 @@ The code above will return the data of the `title` field of the current value.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_lobby_request_data
+
+This function requests a metadata refresh for the given lobby ID. This is useful when you have a lobby ID from [steam_get_friends_game_info](social#steam_get_friends_game_info) or a previous lobby list and want to read its latest lobby fields without joining it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_lobby_request_data(lobby_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby to refresh metadata for|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Triggers:**
+
+> [Steam Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Steam.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_data_update"`|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
+|member_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby ID again for lobby metadata updates, or a member Steam ID for member data updates|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the lobby data refresh was successful|
+|result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
+
+<br>
+
+**Example:**
+
+```gml
+var _friend_info = steam_get_friends_game_info(_friend_id);
+if (_friend_info.lobbyId != 0)
+{
+    steam_lobby_request_data(_friend_info.lobbyId);
+}
+```
+The code above requests the latest metadata for a friend's lobby. Handle the `"lobby_data_update"` Steam async event before reading the fields with [steam_lobby_get_data_by_id](lobbies#steam_lobby_get_data_by_id).
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_lobby_get_data_by_id
+
+This function returns a cached lobby field value for the given lobby ID, as set by [steam_lobby_set_data](lobbies#steam_lobby_set_data). Use [steam_lobby_request_data](lobbies#steam_lobby_request_data) first if you need to refresh metadata for a lobby you are not currently in.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_lobby_get_data_by_id(lobby_id, key)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Identifier of the lobby to read cached metadata from|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|String representation of the data|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+if (async_load[? "event_type"] == "lobby_data_update" && async_load[? "success"])
+{
+    var _lobby_id = async_load[? "lobby_id"];
+    var _title = steam_lobby_get_data_by_id(_lobby_id, "title");
+}
+```
+The code above reads the cached `title` field after Steam reports that the lobby metadata was refreshed.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_lobby_get_lobby_id
 
 This function returns the Steam ID of the current lobby.
@@ -590,8 +696,9 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string value `"lobby_joined"`|
 |lobby_id|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lobby unique identifier|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the task was successful|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the lobby was entered successfully|
 |result|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The code of the result|
+|enter_response|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam `EChatRoomEnterResponse` value returned for the join attempt|
 
 <br>
 

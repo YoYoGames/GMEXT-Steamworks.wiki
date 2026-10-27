@@ -17,6 +17,7 @@
  * [Cloud](cloud)
  * [DLC](dlc)
  * [UGC](ugc)
+ * [Parties](parties)
  * [Social](social)
  * [Inventory](inventory)
  * [Networking](networking)
