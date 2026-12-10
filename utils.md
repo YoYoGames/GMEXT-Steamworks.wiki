@@ -1122,6 +1122,8 @@ This function returns whether the current launcher is a Steam China launcher. Yo
 
 This function checks if an API Call is completed. Provides the backend of the CallResult wrapper.
 
+It returns `true` once the call has completed, whether it succeeded or failed ([steam_utils_get_api_call_failure_reason](utils#steam_utils_get_api_call_failure_reason) says why it failed), and `false` while it's still running or if the handle isn't a valid call.
+
 <br>
 
 **Syntax:**

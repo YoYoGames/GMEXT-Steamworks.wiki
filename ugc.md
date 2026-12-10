@@ -357,7 +357,7 @@ Then the format of the image should be one that both the web and the application
 |Argument|Type|Description|
 |----|----|----|
 |update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The workshop item update handle to customise.|
-|preview_file_path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute path to the local image.|
+|preview_file_path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the local image. A relative path is looked for in the game's save area, then in its included files.|
 |preview_type|[SteamUgcItemPreviewType](ugc#steamugcitempreviewtype)|The type of this preview.|
 
 <br>
@@ -1067,7 +1067,7 @@ This function gets the total number of items the current user is subscribed to f
 
 |Argument|Type|Description|
 |----|----|----|
-|include_locally_disabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to include locally disabled items in the return value or not. Defaults to `false`.|
+|include_locally_disabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to include locally disabled items in the return value or not. This argument is required: pass `false` to leave them out.|
 
 <br>
 
@@ -1101,7 +1101,7 @@ By default, the items are returned in the order that the user subscribed to them
 |Argument|Type|Description|
 |----|----|----|
 |max_entries|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of items to return. This typically matches the value returned by [steam_ugc_get_num_subscribed_items](ugc#steam_ugc_get_num_subscribed_items).|
-|include_locally_disabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to include locally disabled items in the return value or not. Defaults to `false`.|
+|include_locally_disabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to include locally disabled items in the return value or not. This argument is required: pass `false` to leave them out.|
 
 <br>
 
@@ -2341,7 +2341,7 @@ For efficient upload and download, files should not be merged or compressed into
 |Argument|Type|Description|
 |----|----|----|
 |update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item update handle, as returned by [steam_ugc_start_item_update](ugc#steam_ugc_start_item_update).|
-|content_folder|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute path to a local folder containing the content for the item.|
+|content_folder|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to a local folder containing the content for the item. A relative path is looked for in the game's save area, then in its included files.|
 
 <br>
 
@@ -2457,7 +2457,7 @@ The format should be one that both the web and the application (if necessary) ca
 |Argument|Type|Description|
 |----|----|----|
 |update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item update handle, as returned by [steam_ugc_start_item_update](ugc#steam_ugc_start_item_update).|
-|preview_file|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute path to a local preview file (image) to use as the primary preview for the item.|
+|preview_file|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to a local preview file (image) to use as the primary preview for the item. A relative path is looked for in the game's save area, then in its included files.|
 
 <br>
 
@@ -3454,6 +3454,10 @@ This function uploads the changes made to an item to the Steam Workshop.
 
 You can track the progress of an item update with [steam_ugc_get_item_update_progress](ugc#steam_ugc_get_item_update_progress).
 
+> [!NOTE]
+>
+>  Steam only reads the folder set with [steam_ugc_set_item_content](ugc#steam_ugc_set_item_content) and the file set with [steam_ugc_set_item_preview](ugc#steam_ugc_set_item_preview) when the update is submitted. If either can't be found, those functions still return `true`, and the callback's `result` is `SteamApiResult.Fail`. Write the item's files with relative names (GameMaker puts them in the save area) and pass the same relative names.
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -3724,7 +3728,7 @@ If the preview type is an image then the format should be one that both the web 
 |----|----|----|
 |update_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The item update handle, as returned by [steam_ugc_start_item_update](ugc#steam_ugc_start_item_update).|
 |index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The (zero-based) index of the preview file to update.|
-|preview_file|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute path to the local image file that will replace the existing preview.|
+|preview_file|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the local image file that will replace the existing preview. A relative path is looked for in the game's save area, then in its included files.|
 
 <br>
 

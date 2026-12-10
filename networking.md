@@ -20,6 +20,10 @@ These are the functions available when using the Messages module:
 * [steam_networking_messages_clear_callback_session_failed](networking#steam_networking_messages_clear_callback_session_failed)
 * [steam_networking_messages_send_message_to_user](networking#steam_networking_messages_send_message_to_user)
 * [steam_networking_messages_receive_messages_on_channel](networking#steam_networking_messages_receive_messages_on_channel)
+* [steam_networking_messages_receive_message_on_channel](networking#steam_networking_messages_receive_message_on_channel)
+* [steam_networking_messages_discard_held_message](networking#steam_networking_messages_discard_held_message)
+* [steam_networking_messages_get_last_message_steam_id](networking#steam_networking_messages_get_last_message_steam_id)
+* [steam_networking_messages_get_last_message_size](networking#steam_networking_messages_get_last_message_size)
 * [steam_networking_messages_accept_session_with_user](networking#steam_networking_messages_accept_session_with_user)
 * [steam_networking_messages_close_session_with_user](networking#steam_networking_messages_close_session_with_user)
 * [steam_networking_messages_close_channel_with_user](networking#steam_networking_messages_close_channel_with_user)
@@ -40,6 +44,9 @@ These are the functions available when using the Sockets module:
 * [steam_networking_sockets_set_connection_name](networking#steam_networking_sockets_set_connection_name)
 * [steam_networking_sockets_get_connection_name](networking#steam_networking_sockets_get_connection_name)
 * [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection)
+* [steam_networking_sockets_send_messages](networking#steam_networking_sockets_send_messages)
+* [steam_networking_sockets_configure_connection_lanes](networking#steam_networking_sockets_configure_connection_lanes)
+* [steam_networking_sockets_get_connection_real_time_status](networking#steam_networking_sockets_get_connection_real_time_status)
 * [steam_networking_sockets_flush_messages_on_connection](networking#steam_networking_sockets_flush_messages_on_connection)
 * [steam_networking_sockets_receive_messages_on_connection](networking#steam_networking_sockets_receive_messages_on_connection)
 * [steam_networking_sockets_get_connection_info](networking#steam_networking_sockets_get_connection_info)
@@ -48,6 +55,9 @@ These are the functions available when using the Sockets module:
 * [steam_networking_sockets_create_socket_pair](networking#steam_networking_sockets_create_socket_pair)
 * [steam_networking_sockets_create_listen_socket_p2p](networking#steam_networking_sockets_create_listen_socket_p2p)
 * [steam_networking_sockets_connect_p2p](networking#steam_networking_sockets_connect_p2p)
+* [steam_networking_sockets_init_authentication](networking#steam_networking_sockets_init_authentication)
+* [steam_networking_sockets_get_authentication_status](networking#steam_networking_sockets_get_authentication_status)
+* [steam_networking_sockets_get_identity](networking#steam_networking_sockets_get_identity)
 * [steam_networking_sockets_get_listen_socket_address](networking#steam_networking_sockets_get_listen_socket_address)
 * [steam_networking_sockets_create_poll_group](networking#steam_networking_sockets_create_poll_group)
 * [steam_networking_sockets_destroy_poll_group](networking#steam_networking_sockets_destroy_poll_group)
@@ -58,6 +68,7 @@ These are the functions available when using the Sockets module:
 
 These are the constants and enums of the Networking module:
 
+* [SteamNetworkingAvailability](networking#steamnetworkingavailability)
 * [SteamNetworkingIdentityType](networking#steamnetworkingidentitytype)
 * [SteamNetworkingConnectionEnd](networking#steamnetworkingconnectionend)
 * [SteamNetworkingConnectionState](networking#steamnetworkingconnectionstate)
@@ -73,7 +84,12 @@ These are the structs of the Networking module:
 * [SteamNetworkingMessagesSessionFailed](networking#steamnetworkingmessagessessionfailed)
 * [SteamNetworkingMessage](networking#steamnetworkingmessage)
 * [SteamNetworkingSocketsConnectionInfo](networking#steamnetworkingsocketsconnectioninfo)
+* [SteamNetworkingAuthenticationStatus](networking#steamnetworkingauthenticationstatus)
+* [SteamNetworkingIdentity](networking#steamnetworkingidentity)
+* [SteamNetworkingSendResult](networking#steamnetworkingsendresult)
+* [SteamNetworkingRealTimeLaneStatus](networking#steamnetworkingrealtimelanestatus)
 * [SteamNetworkingSocketsStatusChanged](networking#steamnetworkingsocketsstatuschanged)
+* [SteamNetworkingRealTimeStatus](networking#steamnetworkingrealtimestatus)
 
 <br>
 
@@ -281,6 +297,8 @@ This function reads the next messages that have been sent from another user via 
 
 The function returns an array of structs, where each struct contains an offset into the buffer and a size.
 
+The messages are written one after another from the start of the buffer, up to `count` of them. A message that doesn't fit in what's left of the buffer isn't lost: it's kept, with any after it, and the next receive on this channel returns it first, whether that's this function or [steam_networking_messages_receive_message_on_channel](networking#steam_networking_messages_receive_message_on_channel). If a message is bigger than the whole buffer, [steam_api_last_error](api#steam_api_last_error) gives the size needed and the message stays kept, with any after it; when it's the next message, the function returns an empty array and takes nothing more from Steam. The message stays kept, until a receive with a big enough buffer or [steam_networking_messages_discard_held_message](networking#steam_networking_messages_discard_held_message) releases it.
+
 <br>
 
 **Syntax:**
@@ -300,6 +318,153 @@ The function returns an array of structs, where each struct contains an offset i
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamNetworkingMessage](networking#steamnetworkingmessage)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_messages_receive_message_on_channel
+
+> **Steamworks Function**: [ISteamNetworkingMessages::ReceiveMessagesOnChannel](https://partner.steamgames.com/doc/api/ISteamNetworkingMessages#ReceiveMessagesOnChannel)
+
+This function reads the next message sent to you on the given channel via [steam_networking_messages_send_message_to_user](networking#steam_networking_messages_send_message_to_user), and writes its data into a buffer at the given offset. Unlike [steam_networking_messages_receive_messages_on_channel](networking#steam_networking_messages_receive_messages_on_channel), it creates no array or struct, so it suits games that receive every frame: call it in a loop until it returns 0.
+
+The function returns one of the following:
+
+* greater than 0 - The message's size in bytes, written to the buffer at `buffer_offset`.
+* 0 - No message is waiting on that channel (or the Steam API isn't initialised; see [steam_api_last_error](api#steam_api_last_error)).
+* `STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT` - The message doesn't fit in the buffer from `buffer_offset`. Nothing is written and the message isn't lost: it's held, and the next call on this channel returns it. Make room (handle what you've already read and read again at offset 0, or resize the buffer) or release it with [steam_networking_messages_discard_held_message](networking#steam_networking_messages_discard_held_message).
+
+In either of the last two cases, the sender and full size of the message are available from [steam_networking_messages_get_last_message_steam_id](networking#steam_networking_messages_get_last_message_steam_id) and [steam_networking_messages_get_last_message_size](networking#steam_networking_messages_get_last_message_size). Messages with no data are skipped.
+
+> [!NOTE]
+>
+>  Size the buffer to `STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND` and read at offset 0 to make sure every message fits.
+
+A held message is returned first by the next receive on the channel, whether that's this function or [steam_networking_messages_receive_messages_on_channel](networking#steam_networking_messages_receive_messages_on_channel), so the two can be mixed on a channel without changing the order.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_messages_receive_message_on_channel(local_channel, out_data, buffer_offset=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel to read messages from (must match the channel used when sending).|
+|out_data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer that receives the message data.|
+|buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes, at which to write the message. Defaults to 0.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+/// Step Event
+var _size = steam_networking_messages_receive_message_on_channel(0, receive_buffer);
+while (_size > 0)
+{
+    handle_message(receive_buffer, _size, steam_networking_messages_get_last_message_steam_id());
+    _size = steam_networking_messages_receive_message_on_channel(0, receive_buffer);
+}
+```
+The above code handles every message waiting on channel 0, each read to the start of `receive_buffer` along with the Steam ID of its sender.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_messages_discard_held_message
+
+> **Steamworks Function**: N / A
+
+This function releases the oldest message held on a channel: one that didn't fit an earlier receive on that channel, by [steam_networking_messages_receive_message_on_channel](networking#steam_networking_messages_receive_message_on_channel) (after it returned `STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT`) or [steam_networking_messages_receive_messages_on_channel](networking#steam_networking_messages_receive_messages_on_channel). Use it for a message too big for any buffer you're willing to give it. There can be more than one held message on a channel; this releases only the oldest. It returns whether a message was held.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_messages_discard_held_message(local_channel)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|local_channel|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The channel whose held message to release.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_messages_get_last_message_steam_id
+
+> **Steamworks Function**: N / A
+
+This function returns the Steam ID of the sender of the last message [steam_networking_messages_receive_message_on_channel](networking#steam_networking_messages_receive_message_on_channel) read or held.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_messages_get_last_message_steam_id()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_messages_get_last_message_size
+
+> **Steamworks Function**: N / A
+
+This function returns the full size, in bytes, of the last message [steam_networking_messages_receive_message_on_channel](networking#steam_networking_messages_receive_message_on_channel) read or held.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_messages_get_last_message_size()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -496,17 +661,24 @@ When a client attempts to connect, a [SteamNetConnectionStatusChangedCallback_t]
 
 Note that incoming connection attempts are reported through the callback set with [steam_networking_sockets_set_callback_connection_status_changed](networking#steam_networking_sockets_set_callback_connection_status_changed).
 
+> [!NOTE]
+>
+>  Call [steam_networking_sockets_init_authentication](networking#steam_networking_sockets_init_authentication) first, on both ends, and wait for [steam_networking_sockets_get_authentication_status](networking#steam_networking_sockets_get_authentication_status) to report `SteamNetworkingAvailability.Current`. Until Steam has its certificates, a connection can fail during the handshake with an `end_debug` message like "Bad cert: CA key ... is not known to us".
+
+By default the socket listens on all local addresses. Pass `address` to listen on one of them only, for example `"127.0.0.1"` for connections from this machine, or a LAN address. The address is an IPv4 or IPv6 address without a port. If it can't be parsed, or it has a port (such as `"127.0.0.1:1234"`), the function returns 0 and [steam_api_last_error](api#steam_api_last_error) says why.
+
 <br>
 
 **Syntax:**
 
 > ```gml
-> steam_networking_sockets_create_listen_socket_ip(port)
+> steam_networking_sockets_create_listen_socket_ip(port, address=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
 |port|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The local port to bind the listen socket to.|
+|address|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local IPv4 or IPv6 address to bind to, without a port. Omit it, or pass `""`, to listen on all local addresses.|
 
 <br>
 
@@ -514,7 +686,7 @@ Note that incoming connection attempts are reported through the callback set wit
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-The handle to the listen socket
+The handle to the listen socket, or 0 if it couldn't be created
 
 <br>
 
@@ -563,6 +735,10 @@ This function creates a connection and begins talking to a "server" over UDP at 
 A [SteamNetConnectionStatusChangedCallback_t](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SteamNetConnectionStatusChangedCallback_t) callback is triggered when the connection attempt starts, and another one on either timeout or successful connection.
 
 Note that the progress of the connection is reported through the callback set with [steam_networking_sockets_set_callback_connection_status_changed](networking#steam_networking_sockets_set_callback_connection_status_changed).
+
+> [!NOTE]
+>
+>  Call [steam_networking_sockets_init_authentication](networking#steam_networking_sockets_init_authentication) first, on both ends, and wait for [steam_networking_sockets_get_authentication_status](networking#steam_networking_sockets_get_authentication_status) to report `SteamNetworkingAvailability.Current`. Until Steam has its certificates, a connection can fail during the handshake with an `end_debug` message like "Bad cert: CA key ... is not known to us".
 
 <br>
 
@@ -826,6 +1002,164 @@ This function sends a message to the remote host on the specified connection.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_networking_sockets_send_messages
+
+> **Steamworks Function**: [ISteamNetworkingSockets::SendMessages](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SendMessages)
+
+This function sends the same message to each of several connections in one call, for example a game state update to every player connected to a host.
+
+It returns one [SteamNetworkingSendResult](networking#steamnetworkingsendresult) per connection, in the order of `conns`. A message that is sent gets a message number, which is the `message_number` of the [SteamNetworkingMessage](networking#steamnetworkingmessage) the other end receives. A connection that fails, for example one that is closed, doesn't stop the message going to the others. A connection can be given more than once, and gets the message once for each time; once a send to it fails, the later ones to it aren't attempted and get the same result.
+
+If `buffer_offset` and `buffer_count` are outside the buffer, nothing is sent, and every result is `SteamApiResult.InvalidParam`.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_sockets_send_messages(conns, data, send_flags, buffer_offset=undefined, buffer_count=undefined, lane=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|conns|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connections to send the message on.|
+|data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer holding the message data to send.|
+|send_flags|[SteamNetworkingSendFlags](networking#steamnetworkingsendflags)|The send flags that determine the delivery guarantees, buffering behaviour, etc., for the message.|
+|buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes. Defaults to 0.|
+|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to send. Defaults to the buffer size minus the offset.|
+|lane|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lane to send the message on, set up with [steam_networking_sockets_configure_connection_lanes](networking#steam_networking_sockets_configure_connection_lanes). Defaults to 0. A lane the connection doesn't have fails with `SteamApiResult.InvalidParam`.|
+
+<br>
+
+**Returns:**
+
+> [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamNetworkingSendResult](networking#steamnetworkingsendresult)
+
+<br>
+
+**Example:**
+
+```gml
+var _results = steam_networking_sockets_send_messages(clients, state_buffer, SteamNetworkingSendFlags.Unreliable, 0, state_size);
+for (var i = 0; i < array_length(_results); i++)
+{
+    if (_results[i].result != SteamApiResult.OK)
+    {
+        show_debug_message($"Couldn't send to connection {_results[i].conn}: {_results[i].result}");
+    }
+}
+```
+The above code sends the first `state_size` bytes of a buffer to every connection in the `clients` array and reports any connection the message couldn't be sent to.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_sockets_configure_connection_lanes
+
+> **Steamworks Function**: [ISteamNetworkingSockets::ConfigureConnectionLanes](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#ConfigureConnectionLanes)
+
+This function sets up lanes on a connection, so that some messages can go ahead of others. Each lane has a priority: messages on a lane with a lower priority value are sent before messages on lanes with higher values. Lanes with the same priority share the bandwidth in proportion to their weights.
+
+A connection has one lane, lane 0, until this function is called. Send on a lane with the `lane` argument of [steam_networking_sockets_send_messages](networking#steam_networking_sockets_send_messages); a received [SteamNetworkingMessage](networking#steamnetworkingmessage) says which lane it came on.
+
+Reliable messages on the same lane are received in the order they were sent. There's no guarantee of order between lanes. Lanes are set up by each end for the messages it sends.
+
+> [!NOTE]
+>
+>  Keep to a few lanes. Messages on lanes other than 0 cost a little more on the wire, so use lane 0 for the most common messages. You can add lanes later, but not take them away.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_sockets_configure_connection_lanes(conn, priorities, weights=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|conn|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection to set up the lanes of.|
+|priorities|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The priority of each lane, from lane 0. The number of lanes is the length of this array (1 to 255).|
+|weights|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The weight of each lane, from 1 to 65535, one per lane. Omit it to share bandwidth equally between lanes of the same priority.|
+
+<br>
+
+**Returns:**
+
+> [SteamApiResult](api#steamapiresult)
+
+`SteamApiResult.InvalidParam` for a bad number of lanes or weights, or fewer lanes than before
+
+<br>
+
+**Example:**
+
+```gml
+// Lane 0 for game state, sent first; lanes 1 and 2 share the rest 4:1
+steam_networking_sockets_configure_connection_lanes(conn, [0, 10, 10], [1, 4, 1]);
+steam_networking_sockets_send_messages([conn], chat_buffer, SteamNetworkingSendFlags.Reliable, 0, chat_size, 2);
+```
+The above code sets up three lanes on a connection and sends a chat message on the third.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_sockets_get_connection_real_time_status
+
+> **Steamworks Function**: [ISteamNetworkingSockets::GetConnectionRealTimeStatus](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetConnectionRealTimeStatus)
+
+This function returns the real-time state of a connection: its ping, quality, send and receive rates, and how much data is waiting to be sent. Pass `lane_count` to also get the queue of each of the first `lane_count` lanes.
+
+It returns `undefined` if the connection is invalid or closed, or if `lane_count` is more than the lanes the connection has; [steam_api_last_error](api#steam_api_last_error) says which.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_sockets_get_connection_real_time_status(conn, lane_count=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|conn|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection to get the status of.|
+|lane_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of lanes to get the queues of, from lane 0. Defaults to 0.|
+
+<br>
+
+**Returns:**
+
+> [SteamNetworkingRealTimeStatus](networking#steamnetworkingrealtimestatus)
+
+<br>
+
+**Example:**
+
+```gml
+var _status = steam_networking_sockets_get_connection_real_time_status(conn);
+if (_status != undefined)
+{
+    var _quality = (_status.connection_quality_local < 0) ? "unknown" : $"{_status.connection_quality_local * 100}%";
+    draw_text(10, 10, $"Ping: {_status.ping} ms, quality: {_quality}");
+}
+```
+The above code draws a connection's ping and the share of packets that arrive, which is negative until Steam knows it.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_networking_sockets_flush_messages_on_connection
 
 > **Steamworks Function**: [ISteamNetworkingSockets::FlushMessagesOnConnection](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#FlushMessagesOnConnection)
@@ -868,6 +1202,12 @@ This function fetches the next available messages from the connection, if any.
 The order of the messages returned in the array is relevant. Reliable messages will be received in the order they were sent.
 
 Unreliable messages may be dropped, or delivered out of order with respect to each other or with respect to reliable messages.
+
+The messages are written one after another from the start of the buffer, up to `count` of them. A message that doesn't fit in what's left of the buffer isn't lost: it's kept, with any after it, and the next receive on this connection (or on its poll group) returns it first. If a message is bigger than the whole buffer, [steam_api_last_error](api#steam_api_last_error) gives the size needed and the message stays kept, with any after it; when it's the next message, the function returns an empty array and takes nothing more from Steam.
+
+> [!NOTE]
+>
+>  Size the buffer to `STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND` to make sure any single message fits.
 
 <br>
 
@@ -1089,6 +1429,115 @@ This function begins connecting to a peer that is identified using a platform-sp
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_networking_sockets_init_authentication
+
+> **Steamworks Function**: [ISteamNetworkingSockets::InitAuthentication](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#InitAuthentication)
+
+This function tells Steam to get ready for authenticated connections: connections by IP address ([steam_networking_sockets_create_listen_socket_ip](networking#steam_networking_sockets_create_listen_socket_ip) and [steam_networking_sockets_connect_by_ip_address](networking#steam_networking_sockets_connect_by_ip_address)) and P2P connections. Steam fetches the certificates they need in the background.
+
+Call it early, for example once Steam is initialised, on both ends of a connection. It returns straight away with the status at that moment, which is usually not `SteamNetworkingAvailability.Current` yet. Use [steam_networking_sockets_get_authentication_status](networking#steam_networking_sockets_get_authentication_status) to see when it's ready. Connecting before then can fail during the handshake.
+
+Calling it again is harmless. If an earlier attempt failed, it tries again.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_sockets_init_authentication()
+> ```
+
+<br>
+
+**Returns:**
+
+> [SteamNetworkingAvailability](networking#steamnetworkingavailability)
+
+The status now
+
+<br>
+
+**Example:**
+
+```gml
+// Create event
+steam_networking_sockets_init_authentication();
+
+// Step event
+var _auth = steam_networking_sockets_get_authentication_status();
+if (_auth.availability == SteamNetworkingAvailability.Current && !connected)
+{
+    conn = steam_networking_sockets_connect_by_ip_address("192.168.1.10", 27020);
+    connected = true;
+}
+```
+The above code starts authentication in the Create event, and connects to a server by IP address once this machine is ready.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_sockets_get_authentication_status
+
+> **Steamworks Function**: [ISteamNetworkingSockets::GetAuthenticationStatus](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetAuthenticationStatus)
+
+This function returns whether this machine is ready for authenticated connections. See [steam_networking_sockets_init_authentication](networking#steam_networking_sockets_init_authentication).
+
+The `availability` is `SteamNetworkingAvailability.Current` when ready. A negative value means a problem; calling [steam_networking_sockets_init_authentication](networking#steam_networking_sockets_init_authentication) again tries again.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_sockets_get_authentication_status()
+> ```
+
+<br>
+
+**Returns:**
+
+> [SteamNetworkingAuthenticationStatus](networking#steamnetworkingauthenticationstatus)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_networking_sockets_get_identity
+
+> **Steamworks Function**: [ISteamNetworkingSockets::GetIdentity](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetIdentity)
+
+This function returns the identity this machine has on the network, which is the identity the other end of a connection sees. For a signed-in Steam user it's their Steam ID.
+
+It returns `undefined` if the identity isn't known yet, for example right after start-up while Steam is still signing in.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_networking_sockets_get_identity()
+> ```
+
+<br>
+
+**Returns:**
+
+> [SteamNetworkingIdentity](networking#steamnetworkingidentity)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_networking_sockets_get_listen_socket_address
 
 > **Steamworks Function**: [ISteamNetworkingSockets::GetListenSocketAddress](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetListenSocketAddress)
@@ -1220,7 +1669,7 @@ This function assigns a connection to a poll group. Note that a connection may o
 
 > **Steamworks Function**: [ISteamNetworkingSockets::ReceiveMessagesOnPollGroup](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#ReceiveMessagesOnPollGroup)
 
-This function works like [steam_networking_sockets_receive_messages_on_connection](networking#steam_networking_sockets_receive_messages_on_connection), but it returns messages from any connection in the poll group.
+This function works like [steam_networking_sockets_receive_messages_on_connection](networking#steam_networking_sockets_receive_messages_on_connection), but it returns messages from any connection in the poll group. Messages that didn't fit an earlier receive are returned first, whether that receive was on the poll group or on one of its connections, in the order they arrived. A message that doesn't fit stops only its own connection: that connection's later messages stay behind it, and messages from the group's other connections are still returned. If a connection's next message is bigger than the whole buffer, every receive sets [steam_api_last_error](api#steam_api_last_error) with the size needed (the largest, if several connections are stuck) until you receive with a buffer that big. Once such a connection has 256 or more messages held, no more messages are taken from Steam for the group until a big enough buffer frees it (the check is made before each fetch, so the held count can go over 256 by up to `count`). Size the buffer to `STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND` if peers can send messages that large.
 
 The function returns an array of structs, where each struct contains an offset into the buffer and a size.
 
@@ -1257,6 +1706,41 @@ Returns `false` if the connection handle is invalid, or if the poll group handle
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# SteamNetworkingAvailability
+
+> **Steamworks Enum**: [ESteamNetworkingAvailability](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingAvailability)
+
+This enum says whether a networking resource, such as the certificates for authenticated connections, is ready. Negative values are problems.
+
+These constants are referenced by the following functions:
+
+* [steam_networking_sockets_init_authentication](networking#steam_networking_sockets_init_authentication)
+
+These constants are referenced by the following structs:
+
+* [SteamNetworkingAuthenticationStatus](networking#steamnetworkingauthenticationstatus)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`CannotTry`|Something it depends on is missing, for example there's no internet connection, so it can't be tried.|
+|`Failed`|It has been tried for long enough that it should have worked by now, and it never has.|
+|`Previously`|It worked before, but now there's a problem.|
+|`Retrying`|It failed before and is being tried again.|
+|`Unknown`|The status couldn't be read, for example because Steam isn't initialised.|
+|`NeverTried`|It hasn't been tried yet.|
+|`Waiting`|It's waiting for something it depends on, for example for Steam to sign in.|
+|`Attempting`|It's being tried now.|
+|`Current`|It's ready.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamNetworkingIdentityType
 
 > **Steamworks Enum**: [ESteamNetworkingIdentityType](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingIdentityType)
@@ -1266,6 +1750,10 @@ This enum holds the types needed to describe network hosts.
 These constants are referenced by the following functions:
 
 * [steam_user_get_auth_session_ticket](user#steam_user_get_auth_session_ticket)
+
+These constants are referenced by the following structs:
+
+* [SteamNetworkingIdentity](networking#steamnetworkingidentity)
 
 <br>
 
@@ -1353,6 +1841,7 @@ These constants are referenced by the following structs:
 
 * [SteamNetworkingSocketsConnectionInfo](networking#steamnetworkingsocketsconnectioninfo)
 * [SteamNetworkingSocketsStatusChanged](networking#steamnetworkingsocketsstatuschanged)
+* [SteamNetworkingRealTimeStatus](networking#steamnetworkingrealtimestatus)
 
 <br>
 
@@ -1385,6 +1874,7 @@ These constants are referenced by the following functions:
 
 * [steam_networking_messages_send_message_to_user](networking#steam_networking_messages_send_message_to_user)
 * [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection)
+* [steam_networking_sockets_send_messages](networking#steam_networking_sockets_send_messages)
 
 These constants are referenced by the following structs:
 
@@ -1546,6 +2036,7 @@ This struct is referenced by the following functions:
 |usec_time_received|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Local timestamp when the message was received.|
 |message_number|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The message number assigned by the sender. This is not used for outbound messages.|
 |conn_user_data|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Arbitrary user data that you can use when sending messages using [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection).|
+|lane|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lane the message was sent on (see [steam_networking_sockets_configure_connection_lanes](networking#steam_networking_sockets_configure_connection_lanes)). Always 0 for Networking Messages.|
 
 <br>
 
@@ -1588,6 +2079,104 @@ This struct is referenced by the following structs:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# SteamNetworkingAuthenticationStatus
+
+> **Steamworks Struct**: [SteamNetAuthenticationStatus_t](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SteamNetAuthenticationStatus_t)
+
+This struct says whether this machine is ready for authenticated connections, as returned by [steam_networking_sockets_get_authentication_status](networking#steam_networking_sockets_get_authentication_status).
+
+This struct is referenced by the following functions:
+
+* [steam_networking_sockets_get_authentication_status](networking#steam_networking_sockets_get_authentication_status)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|availability|[SteamNetworkingAvailability](networking#steamnetworkingavailability)|`SteamNetworkingAvailability.Current` when ready.|
+|debug_message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|What Steam is doing, or what went wrong, in English. For debugging only.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamNetworkingIdentity
+
+> **Steamworks Struct**: [SteamNetworkingIdentity](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingIdentity)
+
+This struct describes an identity on the network, as returned by [steam_networking_sockets_get_identity](networking#steam_networking_sockets_get_identity).
+
+This struct is referenced by the following functions:
+
+* [steam_networking_sockets_get_identity](networking#steam_networking_sockets_get_identity)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|identity_type|[SteamNetworkingIdentityType](networking#steamnetworkingidentitytype)|The kind of identity.|
+|steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID, or 0 if the identity isn't a Steam ID.|
+|identity_string|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The identity as text, for example `"steamid:76561197960287930"`.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamNetworkingSendResult
+
+This struct holds the result of sending a message to one connection with [steam_networking_sockets_send_messages](networking#steam_networking_sockets_send_messages).
+
+This struct is referenced by the following functions:
+
+* [steam_networking_sockets_send_messages](networking#steam_networking_sockets_send_messages)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|conn|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection the message was sent on.|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.OK` if the message was sent, otherwise why it wasn't (see [SendMessageToConnection](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SendMessageToConnection) for the possible results).|
+|message_number|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number given to the message if it was sent, 0 if it wasn't. Each lane of a connection numbers its messages separately.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamNetworkingRealTimeLaneStatus
+
+> **Steamworks Struct**: [SteamNetConnectionRealTimeLaneStatus_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionRealTimeLaneStatus_t)
+
+This struct holds the queue of one lane of a connection, in [SteamNetworkingRealTimeStatus](networking#steamnetworkingrealtimestatus).
+
+This struct is referenced by the following structs:
+
+* [SteamNetworkingRealTimeStatus](networking#steamnetworkingrealtimestatus)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|pending_unreliable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes of unreliable messages waiting to be sent on this lane.|
+|pending_reliable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes of reliable messages waiting to be sent on this lane.|
+|sent_unacked_reliable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes of reliable messages sent on this lane but not yet acknowledged.|
+|queue_time_usec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|About how long a message sent on this lane now would wait before being sent, in microseconds.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamNetworkingSocketsStatusChanged
 
 > **Steamworks Struct**: [ISteamNetworkingSockets::SteamNetConnectionStatusChangedCallback_t](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SteamNetConnectionStatusChangedCallback_t)
@@ -1605,6 +2194,42 @@ This struct is referenced by the following functions:
 |conn|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The connection handle.|
 |old_state|[SteamNetworkingConnectionState](networking#steamnetworkingconnectionstate)|The prevoius state. (current state is in `info.state`)|
 |info|[SteamNetworkingSocketsConnectionInfo](networking#steamnetworkingsocketsconnectioninfo)|Full connection info.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamNetworkingRealTimeStatus
+
+> **Steamworks Struct**: [SteamNetConnectionRealTimeStatus_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionRealTimeStatus_t)
+
+This struct holds the real-time state of a connection, returned by [steam_networking_sockets_get_connection_real_time_status](networking#steam_networking_sockets_get_connection_real_time_status).
+
+This struct is referenced by the following functions:
+
+* [steam_networking_sockets_get_connection_real_time_status](networking#steam_networking_sockets_get_connection_real_time_status)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|state|[SteamNetworkingConnectionState](networking#steamnetworkingconnectionstate)|The state of the connection.|
+|ping|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current ping, in milliseconds.|
+|connection_quality_local|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The share of packets from the other end that arrived, from 0 to 1, or a negative value if not known.|
+|connection_quality_remote|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The share of packets to the other end that arrived, as the other end reports it, from 0 to 1, or a negative value if not known.|
+|out_packets_per_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current rate of packets sent.|
+|out_bytes_per_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current rate of bytes sent.|
+|in_packets_per_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current rate of packets received.|
+|in_bytes_per_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The current rate of bytes received.|
+|send_rate_bytes_per_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The estimated rate the connection can send at, in bytes per second.|
+|pending_unreliable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes of unreliable messages waiting to be sent.|
+|pending_reliable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes of reliable messages waiting to be sent.|
+|sent_unacked_reliable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bytes of reliable messages sent but not yet acknowledged, which may need to be sent again.|
+|queue_time_usec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|About how long a message sent now would wait before being sent, in microseconds. With more than one lane, use each lane's value instead.|
+|lanes|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamNetworkingRealTimeLaneStatus](networking#steamnetworkingrealtimelanestatus)|The queues of the lanes asked for, from lane 0.|
 
 <br>
 

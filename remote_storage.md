@@ -18,6 +18,8 @@ These are the functions of the Remote Storage module:
 * [steam_remote_storage_clear_callback_published_file_unsubscribed](remote_storage#steam_remote_storage_clear_callback_published_file_unsubscribed)
 * [steam_remote_storage_set_callback_local_file_change](remote_storage#steam_remote_storage_set_callback_local_file_change)
 * [steam_remote_storage_clear_callback_local_file_change](remote_storage#steam_remote_storage_clear_callback_local_file_change)
+* [steam_remote_storage_get_local_file_change_count](remote_storage#steam_remote_storage_get_local_file_change_count)
+* [steam_remote_storage_get_local_file_change](remote_storage#steam_remote_storage_get_local_file_change)
 * [steam_remote_storage_is_cloud_enabled_for_account](remote_storage#steam_remote_storage_is_cloud_enabled_for_account)
 * [steam_remote_storage_is_cloud_enabled_for_app](remote_storage#steam_remote_storage_is_cloud_enabled_for_app)
 * [steam_remote_storage_set_cloud_enabled_for_app](remote_storage#steam_remote_storage_set_cloud_enabled_for_app)
@@ -55,6 +57,8 @@ These are the constants and enums of the Remote Storage module:
 * [SteamRemoteStoragePlatform](remote_storage#steamremotestorageplatform)
 * [SteamRemoteStorageUgcReadAction](remote_storage#steamremotestorageugcreadaction)
 * [SteamRemoteStorageWorkshopFileType](remote_storage#steamremotestorageworkshopfiletype)
+* [SteamRemoteStorageLocalFileChangeType](remote_storage#steamremotestoragelocalfilechangetype)
+* [SteamRemoteStorageFilePathType](remote_storage#steamremotestoragefilepathtype)
 
 ## Structs
 
@@ -68,6 +72,7 @@ These are the structs of the Remote Storage module:
 * [SteamRemoteStorageDownloadUgcResult](remote_storage#steamremotestoragedownloadugcresult)
 * [SteamRemoteStoragePublishedFileSubscribed](remote_storage#steamremotestoragepublishedfilesubscribed)
 * [SteamRemoteStoragePublishedFileUnsubscribed](remote_storage#steamremotestoragepublishedfileunsubscribed)
+* [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange)
 
 <br>
 
@@ -259,7 +264,29 @@ This function operates asynchronously, which means that it does not immediately 
 
 Called after a Steam Cloud sync changed one or more local files while the game was running.
 
-This callback receives no arguments.
+From 3.1.0 the callback receives an array of [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange), one for each file that changed. A callback that takes no arguments still works.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange)|The files that changed.|
+
+<br>
+
+**Example:**
+
+```gml
+steam_remote_storage_set_callback_local_file_change(function(_changes)
+{
+    for (var i = 0; i < array_length(_changes); i++)
+    {
+        if (_changes[i].change_type == SteamRemoteStorageLocalFileChangeType.FileUpdated)
+        {
+            reload_save(_changes[i].file);
+        }
+    }
+});
+```
+The above code reloads each file a Steam Cloud sync updated while the game was running.
 
 <br>
 
@@ -287,6 +314,64 @@ This function clears the callback function previously set using [steam_remote_st
 **Returns:**
 
 > N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_remote_storage_get_local_file_change_count
+
+> **Steamworks Function**: [ISteamRemoteStorage::GetLocalFileChangeCount](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#GetLocalFileChangeCount)
+
+This function gets the number of files that the last Steam Cloud sync changed while the game was running. Use it with [steam_remote_storage_get_local_file_change](remote_storage#steam_remote_storage_get_local_file_change) from the [steam_remote_storage_set_callback_local_file_change](remote_storage#steam_remote_storage_set_callback_local_file_change) callback; the callback also receives the changes as an array.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_remote_storage_get_local_file_change_count()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_remote_storage_get_local_file_change
+
+> **Steamworks Function**: [ISteamRemoteStorage::GetLocalFileChange](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#GetLocalFileChange)
+
+This function gets one of the files that the last Steam Cloud sync changed, by its index from 0 to [steam_remote_storage_get_local_file_change_count](remote_storage#steam_remote_storage_get_local_file_change_count) - 1. An index out of range returns `undefined`.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_remote_storage_get_local_file_change(index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the change.|
+
+<br>
+
+**Returns:**
+
+> [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange)
 
 <br>
 
@@ -415,7 +500,7 @@ This function creates a new file, writes the bytes to the file, and then closes 
 |file_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file to write to.|
 |data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer containing the bytes to write to the file.|
 |buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes. Defaults to 0.|
-|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write, starting at the offset. Defaults to the buffer size minus the offset.|
+|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write, starting at the offset. Defaults to the bytes written to the buffer past the offset (its [buffer_tell](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_tell.htm) position minus the offset), so a grow buffer writes only what you've written to it, not its whole allocated size. If the position isn't past the offset, as for a buffer from [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or one filled with [buffer_poke](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_poke.htm), it defaults to the buffer size minus the offset. Reading from the buffer moves its position too, so if you've read from it (for example a header after [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm)), pass `buffer_count` or seek back to 0 first.|
 
 <br>
 
@@ -452,7 +537,7 @@ This function operates asynchronously, which means that it does not immediately 
 |data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer holding the bytes to write to the file.|
 |callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function to call upon completion.|
 |buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes. Defaults to 0.|
-|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write. Defaults to the buffer size minus the offset.|
+|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write. Defaults to the bytes written to the buffer past the offset (its [buffer_tell](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_tell.htm) position minus the offset), so a grow buffer writes only what you've written to it, not its whole allocated size. If the position isn't past the offset, as for a buffer from [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or one filled with [buffer_poke](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_poke.htm), it defaults to the buffer size minus the offset. Reading from the buffer moves its position too, so if you've read from it (for example a header after [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm)), pass `buffer_count` or seek back to 0 first.|
 
 <br>
 
@@ -504,7 +589,7 @@ This function opens a binary file, reads the contents of the file into a buffer,
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-The number of bytes read, or 0 if the file doesn't exist or the read fails.
+The number of bytes read. It's 0 for an empty file, and also 0, with [steam_api_last_error](api#steam_api_last_error) saying why, if the buffer is empty or too small, the file doesn't exist, or the read fails.
 
 <br>
 
@@ -933,7 +1018,7 @@ This function writes a blob of data to the file write stream.
 |stream|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The file write stream to write to.|
 |data|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer containing the data to write to the stream.|
 |buffer_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset into the buffer, in bytes. Defaults to 0.|
-|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write, starting at the offset. Defaults to the buffer size minus the offset.|
+|buffer_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes to write, starting at the offset. Defaults to the bytes written to the buffer past the offset (its [buffer_tell](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_tell.htm) position minus the offset), so a grow buffer writes only what you've written to it, not its whole allocated size. If the position isn't past the offset, as for a buffer from [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm) or one filled with [buffer_poke](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_poke.htm), it defaults to the buffer size minus the offset. Reading from the buffer moves its position too, so if you've read from it (for example a header after [buffer_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_load.htm)), pass `buffer_count` or seek back to 0 first.|
 
 <br>
 
@@ -1255,7 +1340,7 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |ugc_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the UGC content to download.|
-|location|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute file path to download the content to.|
+|location|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file path to download the content to. A relative path is in the game's save area; an absolute path is used as it is.|
 |priority|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The download priority, where a lower value indicates a higher priority.|
 |callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call upon completion.|
 
@@ -1407,6 +1492,56 @@ These constants are referenced by the following structs:
 |`SteamworksAccessInvite`|Only used internally in Steam.|
 |`SteamVideo`|Steam video.|
 |`GameManagedItem`|Managed completely by the game, not the user, and not shown on the web.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamRemoteStorageLocalFileChangeType
+
+> **Steamworks Enum**: [ISteamRemoteStorage::ERemoteStorageLocalFileChange](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#ERemoteStorageLocalFileChange)
+
+This enum says how a Steam Cloud sync changed a local file.
+
+These constants are referenced by the following structs:
+
+* [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|The change is invalid.|
+|`FileUpdated`|The file was updated from another device.|
+|`FileDeleted`|The file was deleted by another device.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamRemoteStorageFilePathType
+
+> **Steamworks Enum**: [ISteamRemoteStorage::ERemoteStorageFilePathType](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#ERemoteStorageFilePathType)
+
+This enum says what kind of path a [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange) gives.
+
+These constants are referenced by the following structs:
+
+* [SteamRemoteStorageLocalFileChange](remote_storage#steamremotestoragelocalfilechange)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Invalid`|The path is invalid.|
+|`Absolute`|The file is an absolute path.|
+|`APIFilename`|The file is a Steam Cloud file name, as used with the `steam_remote_storage_file_*` functions.|
 
 <br>
 
@@ -1607,6 +1742,30 @@ This struct is referenced by the following functions:
 |----|----|----|
 |app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|ID of the app that will consume this file.|
 |published_file_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The published file ID.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamRemoteStorageLocalFileChange
+
+This struct describes a file that a Steam Cloud sync changed on disk.
+
+This struct is referenced by the following functions:
+
+* [steam_remote_storage_set_callback_local_file_change](remote_storage#steam_remote_storage_set_callback_local_file_change)
+* [steam_remote_storage_get_local_file_change](remote_storage#steam_remote_storage_get_local_file_change)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|file|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The file's name in the Steam Cloud, or its absolute path, as `path_type` says.|
+|change_type|[SteamRemoteStorageLocalFileChangeType](remote_storage#steamremotestoragelocalfilechangetype)|Whether the file was updated or deleted.|
+|path_type|[SteamRemoteStorageFilePathType](remote_storage#steamremotestoragefilepathtype)|Whether `file` is a Steam Cloud file name or an absolute path.|
 
 <br>
 

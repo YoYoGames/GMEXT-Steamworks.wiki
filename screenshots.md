@@ -62,8 +62,8 @@ Note that the result is delivered through the callback set with [steam_screensho
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute file path to the JPG, PNG, or TGA screenshot.|
-|thumbnail_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute file path to an optional thumbnail image. This must be 200px wide, as described by [k_ScreenshotThumbWidth](https://partner.steamgames.com/doc/api/ISteamScreenshots#k_ScreenshotThumbWidth) and the same aspect ratio. Pass an empty string `""` if there is no thumbnail, one will be created automatically.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the JPG, PNG, or TGA screenshot. A relative path is looked for in the game's save area, then in its included files.|
+|thumbnail_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to an optional thumbnail image. A relative path is looked for in the game's save area, then in its included files. This must be 200px wide, as described by [k_ScreenshotThumbWidth](https://partner.steamgames.com/doc/api/ISteamScreenshots#k_ScreenshotThumbWidth) and the same aspect ratio. Pass an empty string `""` if there is no thumbnail, one will be created automatically.|
 |width|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The width of the screenshot.|
 |height|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The height of the screenshot.|
 
@@ -101,8 +101,8 @@ Note that the result is delivered through the callback set with [steam_screensho
 |Argument|Type|Description|
 |----|----|----|
 |type|[SteamScreenshotsVrScreenshotType](screenshots#steamscreenshotsvrscreenshottype)|The type of VR screenshot that this is.|
-|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute file path to a 2D JPG, PNG, or TGA version of the screenshot for the library view.|
-|vr_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute file path to the VR screenshot, this should be the same type of screenshot specified in `type`.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to a 2D JPG, PNG, or TGA version of the screenshot for the library view. A relative path is looked for in the game's save area, then in its included files.|
+|vr_filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the VR screenshot, this should be the same type of screenshot specified in `type`. A relative path is looked for in the game's save area, then in its included files.|
 
 <br>
 

@@ -33,6 +33,15 @@ These are the functions of the Input module:
 * [steam_input_get_input_type_for_handle](input#steam_input_get_input_type_for_handle)
 * [steam_input_get_motion_data](input#steam_input_get_motion_data)
 * [steam_input_get_string_for_action_origin](input#steam_input_get_string_for_action_origin)
+* [steam_input_get_string_for_digital_action_name](input#steam_input_get_string_for_digital_action_name)
+* [steam_input_get_string_for_analog_action_name](input#steam_input_get_string_for_analog_action_name)
+* [steam_input_get_glyph_for_action_origin_legacy](input#steam_input_get_glyph_for_action_origin_legacy)
+* [steam_input_get_string_for_xbox_origin](input#steam_input_get_string_for_xbox_origin)
+* [steam_input_get_glyph_for_xbox_origin](input#steam_input_get_glyph_for_xbox_origin)
+* [steam_input_set_input_action_manifest_file_path](input#steam_input_set_input_action_manifest_file_path)
+* [steam_input_get_session_input_configuration_settings](input#steam_input_get_session_input_configuration_settings)
+* [steam_input_wait_for_data](input#steam_input_wait_for_data)
+* [steam_input_new_data_available](input#steam_input_new_data_available)
 * [steam_input_init](input#steam_input_init)
 * [steam_input_run_frame](input#steam_input_run_frame)
 * [steam_input_set_dualsense_trigger_effect](input#steam_input_set_dualsense_trigger_effect)
@@ -42,6 +51,9 @@ These are the functions of the Input module:
 * [steam_input_stop_analog_action_momentum](input#steam_input_stop_analog_action_momentum)
 * [steam_input_trigger_vibration](input#steam_input_trigger_vibration)
 * [steam_input_trigger_vibration_extended](input#steam_input_trigger_vibration_extended)
+* [steam_input_trigger_simple_haptic_event](input#steam_input_trigger_simple_haptic_event)
+* [steam_input_trigger_haptic_pulse_legacy](input#steam_input_trigger_haptic_pulse_legacy)
+* [steam_input_trigger_repeated_haptic_pulse_legacy](input#steam_input_trigger_repeated_haptic_pulse_legacy)
 * [steam_input_get_action_origin_from_xbox_origin](input#steam_input_get_action_origin_from_xbox_origin)
 * [steam_input_translate_action_origin](input#steam_input_translate_action_origin)
 * [steam_input_get_device_binding_revision](input#steam_input_get_device_binding_revision)
@@ -50,6 +62,12 @@ These are the functions of the Input module:
 * [steam_input_clear_callback_device_connected](input#steam_input_clear_callback_device_connected)
 * [steam_input_set_callback_device_disconnected](input#steam_input_set_callback_device_disconnected)
 * [steam_input_clear_callback_device_disconnected](input#steam_input_clear_callback_device_disconnected)
+* [steam_input_set_callback_configuration_loaded](input#steam_input_set_callback_configuration_loaded)
+* [steam_input_clear_callback_configuration_loaded](input#steam_input_clear_callback_configuration_loaded)
+* [steam_input_set_callback_gamepad_slot_change](input#steam_input_set_callback_gamepad_slot_change)
+* [steam_input_clear_callback_gamepad_slot_change](input#steam_input_clear_callback_gamepad_slot_change)
+* [steam_input_set_callback_action_event](input#steam_input_set_callback_action_event)
+* [steam_input_clear_callback_action_event](input#steam_input_clear_callback_action_event)
 
 ## Constants
 
@@ -59,9 +77,15 @@ These are the constants and enums of the Input module:
 * [SteamInputControllerLEDFlag](input#steaminputcontrollerledflag)
 * [SteamInputGlyphSize](input#steaminputglyphsize)
 * [SteamInputGlyphStyle](input#steaminputglyphstyle)
+* [SteamInputConfigurationEnable](input#steaminputconfigurationenable)
+* [SteamInputHapticLocation](input#steaminputhapticlocation)
+* [SteamInputControllerPad](input#steaminputcontrollerpad)
+* [SteamInputActionEventType](input#steaminputactioneventtype)
 * [SteamInputType](input#steaminputtype)
 * [SteamInputXboxOrigin](input#steaminputxboxorigin)
 * [SteamInputActionOrigin](input#steaminputactionorigin)
+* [SteamInputTriggerEffectTriggerMask](input#steaminputtriggereffecttriggermask)
+* [SteamInputTriggerEffectMode](input#steaminputtriggereffectmode)
 
 ## Structs
 
@@ -72,7 +96,19 @@ These are the structs of the Input module:
 * [SteamInputMotionData](input#steaminputmotiondata)
 * [SteamInputActionOrigins](input#steaminputactionorigins)
 * [SteamInputDeviceBindingRevision](input#steaminputdevicebindingrevision)
+* [SteamInputTriggerEffectFeedbackParam](input#steaminputtriggereffectfeedbackparam)
+* [SteamInputTriggerEffectWeaponParam](input#steaminputtriggereffectweaponparam)
+* [SteamInputTriggerEffectVibrationParam](input#steaminputtriggereffectvibrationparam)
+* [SteamInputTriggerEffectMultiplePositionFeedbackParam](input#steaminputtriggereffectmultiplepositionfeedbackparam)
+* [SteamInputTriggerEffectSlopeFeedbackParam](input#steaminputtriggereffectslopefeedbackparam)
+* [SteamInputTriggerEffectMultiplePositionVibrationParam](input#steaminputtriggereffectmultiplepositionvibrationparam)
 * [SteamInputDeviceEvent](input#steaminputdeviceevent)
+* [SteamInputConfigurationLoaded](input#steaminputconfigurationloaded)
+* [SteamInputGamepadSlotChange](input#steaminputgamepadslotchange)
+* [SteamInputActionEvent](input#steaminputactionevent)
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+* [SteamInputTriggerEffectCommand](input#steaminputtriggereffectcommand)
+* [SteamInputTriggerEffectParam](input#steaminputtriggereffectparam)
 
 <br>
 
@@ -749,11 +785,346 @@ This function returns a localised string (from Steam's language setting) for the
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_input_get_string_for_digital_action_name
+
+> **Steamworks Function**: [ISteamInput::GetStringForDigitalActionName](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForDigitalActionName)
+
+This function returns the localised name (in Steam's language) of a digital action, as the player sees it in the binding panel. It returns `undefined` if Steam isn't initialised. For a handle Steam doesn't know, it returns an empty string.
+
+> [!NOTE]
+>
+>  Action handles only resolve once a controller and a configuration for it are loaded. See [steam_input_get_digital_action_handle](input#steam_input_get_digital_action_handle).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_get_string_for_digital_action_name(digital_action_handle)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|digital_action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the digital action, from [steam_input_get_digital_action_handle](input#steam_input_get_digital_action_handle).|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_get_string_for_analog_action_name
+
+> **Steamworks Function**: [ISteamInput::GetStringForAnalogActionName](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForAnalogActionName)
+
+This function returns the localised name (in Steam's language) of an analog action, as the player sees it in the binding panel. It returns `undefined` if Steam isn't initialised. For a handle Steam doesn't know, it returns an empty string.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_get_string_for_analog_action_name(analog_action_handle)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|analog_action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the analog action, from [steam_input_get_analog_action_handle](input#steam_input_get_analog_action_handle).|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_get_glyph_for_action_origin_legacy
+
+> **Steamworks Function**: [ISteamInput::GetGlyphForActionOrigin_Legacy](https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphForActionOrigin_Legacy)
+
+This function returns the path to an older, Big Picture Mode-style PNG glyph for an action origin, or `undefined` if there is none. For current glyphs, use [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin) or [steam_input_get_glyph_svg_for_action_origin](input#steam_input_get_glyph_svg_for_action_origin).
+
+The path is a file in the Steam client's install folder. The extension adds it to the runner's file whitelist, read-only, so `sprite_add` and the `file_*` functions can open it. On macOS and Linux it's returned as a plain absolute path.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_get_glyph_for_action_origin_legacy(origin)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|origin|[SteamInputActionOrigin](input#steaminputactionorigin)|The action origin to get the glyph for.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _path = steam_input_get_glyph_for_action_origin_legacy(SteamInputActionOrigin.XBoxOne_A);
+if (!is_undefined(_path))
+{
+    glyph_sprite = sprite_add(_path, 1, false, false, 0, 0);
+}
+```
+The above code loads the legacy glyph for the Xbox One A button as a sprite.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_get_string_for_xbox_origin
+
+> **Steamworks Function**: [ISteamInput::GetStringForXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForXboxOrigin)
+
+This function returns the localised name (in Steam's language) of an Xbox controller origin, such as "A Button", or `undefined` if Steam isn't initialised. It's for games that read Xbox controllers directly rather than through Steam Input actions.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_get_string_for_xbox_origin(origin)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|origin|[SteamInputXboxOrigin](input#steaminputxboxorigin)|The Xbox controller origin to get the name of.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_get_glyph_for_xbox_origin
+
+> **Steamworks Function**: [ISteamInput::GetGlyphForXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphForXboxOrigin)
+
+This function returns the path to the on-screen glyph for an Xbox controller origin, or `undefined` if there is none. To show glyphs that follow the player's own controller and bindings, translate the origin with [steam_input_get_action_origin_from_xbox_origin](input#steam_input_get_action_origin_from_xbox_origin) and use [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin) instead.
+
+The path is a file in the Steam client's install folder. The extension adds it to the runner's file whitelist, read-only, so `sprite_add` and the `file_*` functions can open it. On macOS and Linux it's returned as a plain absolute path.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_get_glyph_for_xbox_origin(origin)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|origin|[SteamInputXboxOrigin](input#steaminputxboxorigin)|The Xbox controller origin to get the glyph for.|
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _name = steam_input_get_string_for_xbox_origin(SteamInputXboxOrigin.A);
+var _path = steam_input_get_glyph_for_xbox_origin(SteamInputXboxOrigin.A);
+if (!is_undefined(_path))
+{
+    a_sprite = sprite_add(_path, 1, false, false, 0, 0);
+}
+```
+The above code shows the A button's name and glyph, for a game that reads Xbox controllers directly.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_set_input_action_manifest_file_path
+
+> **Steamworks Function**: [ISteamInput::SetInputActionManifestFilePath](https://partner.steamgames.com/doc/api/ISteamInput#SetInputActionManifestFilePath)
+
+This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that have no official configuration published on the Steamworks partner site, or that ship their Steam Input configurations in the game's own files. Call it after [steam_input_init](input#steam_input_init).
+
+The path must be absolute. For a file in the game's included files, use `working_directory + "my_manifest.vdf"`. The function returns `true` if Steam accepted the file. If it returns `false`, [steam_api_last_error](api#steam_api_last_error) says why.
+
+> [!NOTE]
+>
+>  Steam Input only works with in-game actions: either an official configuration published for the game on the Steamworks partner site, or an action manifest given with this function. Without them, Steam loads a configuration with no actions for each controller, and [steam_input_set_callback_configuration_loaded](input#steam_input_set_callback_configuration_loaded) reports `uses_steam_input_api` as `false`. Action handles then don't resolve, the action-name functions return empty strings, action data never changes, no action events arrive, and DualSense trigger effects set with [steam_input_set_dualsense_trigger_effect](input#steam_input_set_dualsense_trigger_effect) aren't felt. This includes testing with the Spacewar app ID (480) on a desktop, which has no configuration for most controllers. Add the manifest and the configuration files it lists to the game's included files, and call this function once Steam Input is initialised: right after [steam_input_init](input#steam_input_init), or at the start of the game when the **Steam Input** extension option is on `Auto`.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_set_input_action_manifest_file_path(path)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The absolute path of the Input Action Manifest file.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_get_session_input_configuration_settings
+
+> **Steamworks Function**: [ISteamInput::GetSessionInputConfigurationSettings](https://partner.steamgames.com/doc/api/ISteamInput#GetSessionInputConfigurationSettings)
+
+This function returns which kinds of controller Steam Input is turned on for in this session, as a bitmask of [SteamInputConfigurationEnable](input#steaminputconfigurationenable) values. These come from the game's Steam Input settings on the Steamworks partner site, which the player can override, so they may not match the game's defaults.
+
+Use it to decide whether to read a controller through Steam Input or through GameMaker's `gamepad_*` functions.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_get_session_input_configuration_settings()
+> ```
+
+<br>
+
+**Returns:**
+
+> [SteamInputConfigurationEnable](input#steaminputconfigurationenable)
+
+<br>
+
+**Example:**
+
+```gml
+var _enabled = steam_input_get_session_input_configuration_settings();
+use_steam_input_for_playstation = (_enabled & SteamInputConfigurationEnable.Playstation) != 0;
+```
+The above code checks whether Steam Input is turned on for PlayStation controllers.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_wait_for_data
+
+> **Steamworks Function**: [ISteamInput::BWaitForData](https://partner.steamgames.com/doc/api/ISteamInput#BWaitForData)
+
+This function waits until Steam has new controller data, and returns `true` if it arrived before the timeout or `false` if it didn't. Steam meant it for games that read input on a thread of their own. A GameMaker game reads input in its events, so [steam_input_new_data_available](input#steam_input_new_data_available) is usually the better fit.
+
+> [!WARNING]
+>
+>  It blocks the game while it waits, so the game freezes for up to `timeout_ms` milliseconds, or until data arrives if `wait_forever` is `true`. Don't call it with `wait_forever` set to `true` from a normal event.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_wait_for_data(wait_forever, timeout_ms)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|wait_forever|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to wait with no time limit.|
+|timeout_ms|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The longest time to wait, in milliseconds, when `wait_forever` is `false`.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_new_data_available
+
+> **Steamworks Function**: [ISteamInput::BNewDataAvailable](https://partner.steamgames.com/doc/api/ISteamInput#BNewDataAvailable)
+
+This function returns `true` if Steam has received new controller data since the action data was last read with [steam_input_get_digital_action_data](input#steam_input_get_digital_action_data) or [steam_input_get_analog_action_data](input#steam_input_get_analog_action_data). The data is only updated by [steam_input_run_frame](input#steam_input_run_frame) or [steam_api_run_callbacks](api#steam_api_run_callbacks), so call one of those first.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_new_data_available()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_input_init
 
 > **Steamworks Function**: [ISteamInput::Init](https://partner.steamgames.com/doc/api/ISteamInput#Init)
 
 This function must be called when starting use of the [ISteamInput](https://partner.steamgames.com/doc/api/ISteamInput) interface.
+
+With the **Steam Input** extension option on `Auto`, the extension calls `steam_input_init(false)` for you as soon as the Steam API is initialised, so don't call it yourself. Once Steam Input is initialised, a further call does nothing and returns `true`, and its argument is ignored: the mode chosen by the first call stays. To change it, call [steam_input_shutdown](input#steam_input_shutdown) first.
+
+> [!NOTE]
+>
+>  If the game doesn't have an official configuration published on the Steamworks partner site, Steam has no in-game actions for the player's controller until the game gives it an action manifest. See [steam_input_set_input_action_manifest_file_path](input#steam_input_set_input_action_manifest_file_path).
 
 <br>
 
@@ -824,7 +1195,7 @@ This function sets the trigger effect for a DualSense controller.
 |Argument|Type|Description|
 |----|----|----|
 |input_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller to affect.|
-|param|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The trigger parameters, as defined in isteamdualsense.h.|
+|param|[SteamInputTriggerEffectParam](input#steaminputtriggereffectparam)|The trigger effect: its mode and the parameters for that mode, as in isteamdualsense.h.|
 
 <br>
 
@@ -1046,6 +1417,120 @@ This function triggers a vibration event on supported controllers, including Xbo
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_input_trigger_simple_haptic_event
+
+> **Steamworks Function**: [ISteamInput::TriggerSimpleHapticEvent](https://partner.steamgames.com/doc/api/ISteamInput#TriggerSimpleHapticEvent)
+
+This function sends a short haptic pulse to the left, right or both haptic actuators of a controller that has them: the Steam Deck and the Steam Controller. Other controllers ignore it; use [steam_input_trigger_vibration](input#steam_input_trigger_vibration) for rumble on those.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_trigger_simple_haptic_event(input_handle, location, intensity, gain_db, other_intensity, other_gain_db)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|input_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller to affect.|
+|location|[SteamInputHapticLocation](input#steaminputhapticlocation)|Which actuator to pulse: `Left`, `Right` or `Both`.|
+|intensity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The intensity of the pulse on the chosen side, from 0 to 255.|
+|gain_db|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The gain, in decibels, from -128 to 127. 0 leaves the intensity as it is.|
+|other_intensity|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The intensity on the other side, when `location` is `Both`, from 0 to 255.|
+|other_gain_db|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The gain on the other side, in decibels, from -128 to 127.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+steam_input_trigger_simple_haptic_event(controller, SteamInputHapticLocation.Both, 200, 0, 200, 0);
+```
+The above code sends a click to both actuators of a Steam Deck or Steam Controller.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_trigger_haptic_pulse_legacy
+
+> **Steamworks Function**: [ISteamInput::Legacy_TriggerHapticPulse](https://partner.steamgames.com/doc/api/ISteamInput#Legacy_TriggerHapticPulse)
+
+This function sends a single haptic pulse to one pad of a Steam Controller, using Steam's older haptics call. To approximate rumble, use [steam_input_trigger_vibration](input#steam_input_trigger_vibration) instead.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_trigger_haptic_pulse_legacy(input_handle, pad, duration_micro_sec)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|input_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller to affect.|
+|pad|[SteamInputControllerPad](input#steaminputcontrollerpad)|The pad or grip to pulse.|
+|duration_micro_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How long the pulse lasts, in microseconds, up to 65535.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_trigger_repeated_haptic_pulse_legacy
+
+> **Steamworks Function**: [ISteamInput::Legacy_TriggerRepeatedHapticPulse](https://partner.steamgames.com/doc/api/ISteamInput#Legacy_TriggerRepeatedHapticPulse)
+
+This function sends a repeated haptic pulse to one pad of a Steam Controller: on for `duration_micro_sec`, off for `off_micro_sec`, `repeat` times.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_trigger_repeated_haptic_pulse_legacy(input_handle, pad, duration_micro_sec, off_micro_sec, repeat, flags)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|input_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller to affect.|
+|pad|[SteamInputControllerPad](input#steaminputcontrollerpad)|The pad or grip to pulse.|
+|duration_micro_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How long each pulse lasts, in microseconds, up to 65535.|
+|off_micro_sec|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The gap between pulses, in microseconds, up to 65535.|
+|repeat|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How many times to pulse, up to 65535.|
+|flags|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Reserved by Steam; pass 0.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_input_get_action_origin_from_xbox_origin
 
 > **Steamworks Function**: [ISteamInput::GetActionOriginFromXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetActionOriginFromXboxOrigin)
@@ -1206,7 +1691,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 > **Steamworks Callback**: N / A
 
-Called once for every controller that connects, with its input handle.
+Called once for every controller that connects, with its input handle, during [steam_api_run_callbacks](api#steam_api_run_callbacks) (or [steam_input_run_frame](input#steam_input_run_frame)). [steam_input_init](input#steam_input_init) turns Steam's device events on, and Steam then queues this for each controller that is already connected. The queued events go to whichever callback is set when they're delivered, so set it before [steam_input_init](input#steam_input_init), or in the same step, to hear about those controllers. You don't need to call [steam_input_run_frame](input#steam_input_run_frame) for it.
 
 |Key|Type|Description|
 |----|----|----|
@@ -1320,6 +1805,243 @@ This function clears the callback function previously set using [steam_input_cle
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_input_set_callback_configuration_loaded
+
+> **Steamworks Callback**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+
+This function sets the function to be called when Steam loads a controller configuration for the game: once for each Steam Input controller, and again each time the game gets focus. It's called during [steam_api_run_callbacks](api#steam_api_run_callbacks) (or [steam_input_run_frame](input#steam_input_run_frame)). Call [steam_input_clear_callback_configuration_loaded](input#steam_input_clear_callback_configuration_loaded) to stop it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_set_callback_configuration_loaded(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+
+Called with the controller and the configuration's details, including whether it uses Steam Input actions, gamepad bindings, or both.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInputConfigurationLoaded](input#steaminputconfigurationloaded)|The event's details.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_clear_callback_configuration_loaded
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_input_set_callback_configuration_loaded](input#steam_input_set_callback_configuration_loaded).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_clear_callback_configuration_loaded()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_set_callback_gamepad_slot_change
+
+> **Steamworks Callback**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+
+This function sets the function to be called when a controller that emulates a gamepad (XInput or DirectInput) is given a gamepad slot: on its first input, and when the player reorders controllers in the Steam overlay. On macOS and Linux the slots are shared by every running game. It's called during [steam_api_run_callbacks](api#steam_api_run_callbacks) (or [steam_input_run_frame](input#steam_input_run_frame)). Call [steam_input_clear_callback_gamepad_slot_change](input#steam_input_clear_callback_gamepad_slot_change) to stop it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_set_callback_gamepad_slot_change(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+
+Called with the controller, its type, and its old and new gamepad slots (-1 when it doesn't use gamepad bindings).
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInputGamepadSlotChange](input#steaminputgamepadslotchange)|The event's details.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_clear_callback_gamepad_slot_change
+
+> **Steamworks Function**: N / A
+
+This function clears the callback function previously set using [steam_input_set_callback_gamepad_slot_change](input#steam_input_set_callback_gamepad_slot_change).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_clear_callback_gamepad_slot_change()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_set_callback_action_event
+
+> **Steamworks Function**: [ISteamInput::EnableActionEventCallbacks](https://partner.steamgames.com/doc/api/ISteamInput#EnableActionEventCallbacks)
+
+This function sets the function to be called each time the state of a digital or analog action changes, instead of polling [steam_input_get_digital_action_data](input#steam_input_get_digital_action_data) and [steam_input_get_analog_action_data](input#steam_input_get_analog_action_data). Steam calls it directly during [steam_api_run_callbacks](api#steam_api_run_callbacks) (or [steam_input_run_frame](input#steam_input_run_frame)), for lower latency than its other callbacks. Steam Input must be initialised ([steam_input_init](input#steam_input_init)); a callback set before that takes effect when it is. Call [steam_input_clear_callback_action_event](input#steam_input_clear_callback_action_event) to stop it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_set_callback_action_event(callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call.|
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+> **Steamworks Callback**: [SteamInputActionEvent_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputActionEvent_t)
+
+Called with the controller, the action's handle and its new state. `event_type` says whether it's a digital action (`state`, `active`) or an analog one (`mode`, `x`, `y`, `active`).
+
+|Key|Type|Description|
+|----|----|----|
+|result|[SteamInputActionEvent](input#steaminputactionevent)|The event's details.|
+
+<br>
+
+**Example:**
+
+```gml
+steam_input_set_callback_action_event(function(_e)
+{
+    if (_e.event_type == SteamInputActionEventType.DigitalAction && _e.action_handle == jump_action && _e.state)
+    {
+        player_jump(_e.controller_handle);
+    }
+});
+```
+The above code makes a player jump as soon as the jump action is pressed, without polling it each step.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_input_clear_callback_action_event
+
+> **Steamworks Function**: [ISteamInput::EnableActionEventCallbacks](https://partner.steamgames.com/doc/api/ISteamInput#EnableActionEventCallbacks)
+
+This function clears the callback function previously set using [steam_input_set_callback_action_event](input#steam_input_set_callback_action_event), and tells Steam to stop sending action events.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_input_clear_callback_action_event()
+> ```
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamInputControllerSourceMode
 
 > **Steamworks Enum**: [ISteamInput::EControllerSourceMode](https://partner.steamgames.com/doc/api/isteaminput#EControllerSourceMode)
@@ -1329,6 +2051,7 @@ This enum's members describe the virtual input mode imposed by the configurator 
 These constants are referenced by the following structs:
 
 * [SteamInputAnalogActionData](input#steaminputanalogactiondata)
+* [SteamInputActionEvent](input#steaminputactionevent)
 
 <br>
 
@@ -1437,6 +2160,111 @@ These constants are referenced by the following functions:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# SteamInputConfigurationEnable
+
+> **Steamworks Enum**: [ESteamInputConfigurationEnableType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputConfigurationEnableType)
+
+This enum holds the kinds of controller that Steam Input can be turned on for. [steam_input_get_session_input_configuration_settings](input#steam_input_get_session_input_configuration_settings) returns a bitmask of these values.
+
+These constants are referenced by the following functions:
+
+* [steam_input_get_session_input_configuration_settings](input#steam_input_get_session_input_configuration_settings)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`None`|Steam Input isn't turned on for any kind of controller.|
+|`Playstation`|PlayStation controllers.|
+|`Xbox`|Xbox controllers.|
+|`Generic`|Generic controllers.|
+|`Switch`|Nintendo Switch controllers.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputHapticLocation
+
+> **Steamworks Enum**: [EControllerHapticLocation](https://partner.steamgames.com/doc/api/ISteamInput#EControllerHapticLocation)
+
+This enum holds the haptic actuators [steam_input_trigger_simple_haptic_event](input#steam_input_trigger_simple_haptic_event) can pulse.
+
+These constants are referenced by the following functions:
+
+* [steam_input_trigger_simple_haptic_event](input#steam_input_trigger_simple_haptic_event)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Left`|The left actuator.|
+|`Right`|The right actuator.|
+|`Both`|Both actuators.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputControllerPad
+
+> **Steamworks Enum**: [ESteamControllerPad](https://partner.steamgames.com/doc/api/ISteamInput#ESteamControllerPad)
+
+This enum holds the pads and grips of a Steam Controller that the legacy haptic pulse functions can target.
+
+These constants are referenced by the following functions:
+
+* [steam_input_trigger_haptic_pulse_legacy](input#steam_input_trigger_haptic_pulse_legacy)
+* [steam_input_trigger_repeated_haptic_pulse_legacy](input#steam_input_trigger_repeated_haptic_pulse_legacy)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Left`|The left pad.|
+|`Right`|The right pad.|
+|`Both`|Both pads.|
+|`GripLeft`|The left grip.|
+|`GripRight`|The right grip.|
+|`GripBoth`|Both grips.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputActionEventType
+
+> **Steamworks Enum**: [ESteamInputActionEventType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputActionEventType)
+
+This enum holds the kinds of action event [steam_input_set_callback_action_event](input#steam_input_set_callback_action_event) reports.
+
+These constants are referenced by the following structs:
+
+* [SteamInputActionEvent](input#steaminputactionevent)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`DigitalAction`|A digital action changed state.|
+|`AnalogAction`|An analog action changed.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamInputType
 
 > **Steamworks Enum**: [ISteamInput::ESteamInputType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputType)
@@ -1447,6 +2275,10 @@ These constants are referenced by the following functions:
 
 * [steam_input_get_input_type_for_handle](input#steam_input_get_input_type_for_handle)
 * [steam_input_translate_action_origin](input#steam_input_translate_action_origin)
+
+These constants are referenced by the following structs:
+
+* [SteamInputGamepadSlotChange](input#steaminputgamepadslotchange)
 
 <br>
 
@@ -1485,6 +2317,8 @@ This enum holds Xbox action origins.
 
 These constants are referenced by the following functions:
 
+* [steam_input_get_string_for_xbox_origin](input#steam_input_get_string_for_xbox_origin)
+* [steam_input_get_glyph_for_xbox_origin](input#steam_input_get_glyph_for_xbox_origin)
 * [steam_input_get_action_origin_from_xbox_origin](input#steam_input_get_action_origin_from_xbox_origin)
 
 <br>
@@ -1539,6 +2373,7 @@ These constants are referenced by the following functions:
 * [steam_input_get_glyph_png_for_action_origin](input#steam_input_get_glyph_png_for_action_origin)
 * [steam_input_get_glyph_svg_for_action_origin](input#steam_input_get_glyph_svg_for_action_origin)
 * [steam_input_get_string_for_action_origin](input#steam_input_get_string_for_action_origin)
+* [steam_input_get_glyph_for_action_origin_legacy](input#steam_input_get_glyph_for_action_origin_legacy)
 * [steam_input_get_action_origin_from_xbox_origin](input#steam_input_get_action_origin_from_xbox_origin)
 * [steam_input_translate_action_origin](input#steam_input_translate_action_origin)
 
@@ -2055,6 +2890,51 @@ These constants are referenced by the following structs:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# SteamInputTriggerEffectTriggerMask
+
+
+
+<br>
+
+|Member|Description|
+|----|----|
+|`L2`||
+|`R2`||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectMode
+
+
+
+These constants are referenced by the following structs:
+
+* [SteamInputTriggerEffectCommand](input#steaminputtriggereffectcommand)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`OFF`||
+|`FEEDBACK`||
+|`WEAPON`||
+|`VIBRATION`||
+|`MULTIPLE_POSITION_FEEDBACK`||
+|`SLOPE_FEEDBACK`||
+|`MULTIPLE_POSITION_VIBRATION`||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamInputAnalogActionData
 
 > **Steamworks Struct**: [ISteamInput::InputAnalogActionData_t](https://partner.steamgames.com/doc/api/ISteamInput#InputAnalogActionData_t)
@@ -2185,6 +3065,141 @@ This struct is referenced by the following functions:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# SteamInputTriggerEffectFeedbackParam
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|position|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|strength|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectWeaponParam
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|start_position|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|end_position|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|strength|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectVibrationParam
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|position|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|amplitude|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|frequency|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectMultiplePositionFeedbackParam
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|strength|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectSlopeFeedbackParam
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|start_position|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|end_position|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|start_strength|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|end_strength|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectMultiplePositionVibrationParam
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|frequency|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|amplitude|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # SteamInputDeviceEvent
 
 > **Steamworks Struct**: N / A
@@ -2203,6 +3218,162 @@ This struct is referenced by the following functions:
 |Member|Type|Description|
 |----|----|----|
 |controller_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The controller handle.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputConfigurationLoaded
+
+> **Steamworks Struct**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+
+This struct is passed to the callback set with [steam_input_set_callback_configuration_loaded](input#steam_input_set_callback_configuration_loaded).
+
+This struct is referenced by the following functions:
+
+* [steam_input_set_callback_configuration_loaded](input#steam_input_set_callback_configuration_loaded)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID of the game.|
+|controller_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller the configuration is for.|
+|mapping_creator|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the configuration's author. It can be someone other than the player, for an unmodified community or official configuration.|
+|major_revision|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The binding revision from the game's In-Game Actions file, as [steam_input_get_device_binding_revision](input#steam_input_get_device_binding_revision) returns.|
+|minor_revision|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The minor binding revision.|
+|uses_steam_input_api|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the configuration has any analog or digital actions.|
+|uses_gamepad_api|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the configuration has any XInput bindings.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputGamepadSlotChange
+
+> **Steamworks Struct**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+
+This struct is passed to the callback set with [steam_input_set_callback_gamepad_slot_change](input#steam_input_set_callback_gamepad_slot_change).
+
+This struct is referenced by the following functions:
+
+* [steam_input_set_callback_gamepad_slot_change](input#steam_input_set_callback_gamepad_slot_change)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The app ID of the game.|
+|controller_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller.|
+|device_type|[SteamInputType](input#steaminputtype)|The type of controller, so the game can change its glyph set without another call.|
+|old_gamepad_slot|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The controller's previous gamepad slot, or -1 if it didn't use gamepad bindings.|
+|new_gamepad_slot|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The controller's new gamepad slot, or -1 if it doesn't use gamepad bindings.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputActionEvent
+
+> **Steamworks Struct**: [SteamInputActionEvent_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputActionEvent_t)
+
+This struct is passed to the callback set with [steam_input_set_callback_action_event](input#steam_input_set_callback_action_event).
+
+This struct is referenced by the following functions:
+
+* [steam_input_set_callback_action_event](input#steam_input_set_callback_action_event)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|controller_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the controller.|
+|event_type|[SteamInputActionEventType](input#steaminputactioneventtype)|Whether this is a digital or an analog action.|
+|action_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the digital or analog action.|
+|state|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Digital actions: whether the action is pressed.|
+|mode|[SteamInputControllerSourceMode](input#steaminputcontrollersourcemode)|Analog actions: the type of data, as set in the action set.|
+|x|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Analog actions: the x value.|
+|y|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Analog actions: the y value.|
+|active|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the action is available in the active action set.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectCommandData
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectCommand](input#steaminputtriggereffectcommand)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|feedback_param|[SteamInputTriggerEffectFeedbackParam](input#steaminputtriggereffectfeedbackparam)||
+|weapon_param|[SteamInputTriggerEffectWeaponParam](input#steaminputtriggereffectweaponparam)||
+|vibration_param|[SteamInputTriggerEffectVibrationParam](input#steaminputtriggereffectvibrationparam)||
+|multiple_position_feedback_param|[SteamInputTriggerEffectMultiplePositionFeedbackParam](input#steaminputtriggereffectmultiplepositionfeedbackparam)||
+|slope_feedback_param|[SteamInputTriggerEffectSlopeFeedbackParam](input#steaminputtriggereffectslopefeedbackparam)||
+|multiple_position_vibration_param|[SteamInputTriggerEffectMultiplePositionVibrationParam](input#steaminputtriggereffectmultiplepositionvibrationparam)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectCommand
+
+
+
+This struct is referenced by the following structs:
+
+* [SteamInputTriggerEffectParam](input#steaminputtriggereffectparam)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|mode|[SteamInputTriggerEffectMode](input#steaminputtriggereffectmode)||
+|command_data|[SteamInputTriggerEffectCommandData](input#steaminputtriggereffectcommanddata)||
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamInputTriggerEffectParam
+
+
+
+This struct is referenced by the following functions:
+
+* [steam_input_set_dualsense_trigger_effect](input#steam_input_set_dualsense_trigger_effect)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|trigger_mask|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|command|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [SteamInputTriggerEffectCommand](input#steaminputtriggereffectcommand)||
 
 <br>
 

@@ -20,7 +20,7 @@ To use the Steamworks extension, follow these steps:
 
    > [!NOTE]
 >
->  While developing from the IDE, set **Debug** to `Enabled`. With `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.
+>  `Auto` treats a game run from the IDE as a debug run, so it can use Steam without being relaunched through it. On GMRT this needs a version that tells extensions about IDE runs. With an older GMRT, set **Debug** to `Enabled` while developing: with `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.
 
 # Initialising
 
@@ -75,6 +75,8 @@ steam_userstats_find_leaderboard("HighScores", function(_result)
 
 The above code asks Steam for the handle of the leaderboard named "HighScores" with [steam_userstats_find_leaderboard](userstats#steam_userstats_find_leaderboard). The callback runs once, with a [SteamUserStatsLeaderboardFindResult](userstats#steamuserstatsleaderboardfindresult) struct: when `leaderboard_found` is `true` the handle is stored in an instance variable for later use, otherwise a message is printed. Each function's page lists the struct its callback receives.
 
+The callback runs even when the call fails, so a game waiting for it is never left waiting. If Steam isn't initialised, it runs on the next frame with `result` set to `SteamApiResult.Fail`. If Steam couldn't deliver the result, it runs with `result` set to `SteamApiResult.IoFailure`. In both cases the struct's other fields are empty, and a struct whose `result` is a success flag gets `false` instead. The one exception is [steam_utils_check_file_signature](utils#steam_utils_check_file_signature): its result is a signature-check outcome with no failure value, so its callback doesn't run when the check can't be made.
+
 # Handling Steam events
 
 Events that Steam raises on its own - the overlay opening, a friend's status changing, a lobby invite arriving - are delivered to a callback you register once with the matching `steam_*_set_callback_*` function, and stop when you call the matching `steam_*_clear_callback_*` function:
@@ -115,4 +117,17 @@ dlopen(.../Steam.AppBundle/Steam/Contents/MacOS/steamclient.dylib): code signatu
 
 # Testing
 
-Run the game from the IDE with **Debug** set to `Enabled` and the Steam client logged in. With the default **Application ID** of `480` (Valve's test app, Spacewar) the extension initialises without a Steamworks account of your own, which is enough to try the friends, overlay and inventory functions. Achievements, stats and leaderboards need your own app ID and their definitions set up on the Steamworks dashboard first.
+Run the game from the IDE with the Steam client running and logged in. With **Debug** on `Auto`, the extension treats an IDE run as a debug run, so the game uses Steam directly instead of being relaunched through it. On GMRT this needs a version that tells extensions about IDE runs, so with an older GMRT set **Debug** to `Enabled` while testing. With the default **Application ID** of `480` (Valve's test app, Spacewar) the extension initialises without a Steamworks account of your own, which is enough to try the friends, overlay and inventory functions (on macOS the overlay needs the extra step below). Achievements, stats and leaderboards need your own app ID and their definitions set up on the Steamworks dashboard first.
+
+# Testing the overlay on macOS
+
+On macOS the Steam overlay is not available when the game is run from the IDE. Steam loads the overlay into a game by setting `DYLD_INSERT_LIBRARIES` when it launches it, and the IDE starts the game itself, so [steam_utils_is_overlay_enabled](utils#steam_utils_is_overlay_enabled) returns `false`, **Shift+Tab** does nothing, and neither do [steam_friends_activate_game_overlay](friends#steam_friends_activate_game_overlay) and the other `steam_friends_activate_game_overlay_*` functions. Everything else, including achievements and DLC ownership, works as normal.
+
+To test the overlay without uploading a build to Steam, build the game from the IDE with **Debug** set to `Enabled` (a game started from Terminal isn't an IDE run, so `Auto` would relaunch it through Steam) and then start it from Terminal with the variable set, with the Steam client running:
+
+```sh
+cd "<Game>.app/Contents/Resources"
+DYLD_INSERT_LIBRARIES="$HOME/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/gameoverlayrenderer.dylib" "../MacOS/Mac_Runner"
+```
+
+The above code is for a VM build, whose executable is always `Mac_Runner`. For a YYC build, the executable has the game's name, so use `"../MacOS/<Game>"` instead. The code starts the game from its `Resources` folder, where the runner looks for the game's files, with Steam's overlay library loaded into it. The output that the IDE would show is printed in Terminal instead. With **Debug** set to `Auto` the game exits straight away and Steam relaunches its own copy of the app, so the overlay never shows in the build you started. A build signed with the Hardened Runtime ignores the variable unless it allows DYLD environment variables - see "Building for macOS" above.

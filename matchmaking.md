@@ -48,6 +48,8 @@ These are the functions of the Matchmaking module:
 * [steam_matchmaking_add_request_lobby_list_filter_slots_available](matchmaking#steam_matchmaking_add_request_lobby_list_filter_slots_available)
 * [steam_matchmaking_request_lobby_data](matchmaking#steam_matchmaking_request_lobby_data)
 * [steam_matchmaking_set_lobby_joinable](matchmaking#steam_matchmaking_set_lobby_joinable)
+* [steam_matchmaking_set_lobby_member_limit](matchmaking#steam_matchmaking_set_lobby_member_limit)
+* [steam_matchmaking_get_lobby_member_limit](matchmaking#steam_matchmaking_get_lobby_member_limit)
 * [steam_matchmaking_set_lobby_type](matchmaking#steam_matchmaking_set_lobby_type)
 * [steam_matchmaking_invite_user_to_lobby](matchmaking#steam_matchmaking_invite_user_to_lobby)
 * [steam_matchmaking_set_lobby_game_server](matchmaking#steam_matchmaking_set_lobby_game_server)
@@ -80,8 +82,8 @@ These are the structs of the Matchmaking module:
 * [SteamMatchmakingLobbyChatMsg](matchmaking#steammatchmakinglobbychatmsg)
 * [SteamMatchmakingLobbyGameCreated](matchmaking#steammatchmakinglobbygamecreated)
 * [SteamMatchmakingLobbyInvite](matchmaking#steammatchmakinglobbyinvite)
-* [SteamMatchmakingLobbyDataEntry](matchmaking#steammatchmakinglobbydataentry)
 * [SteamMatchmakingLobbyChatEntry](matchmaking#steammatchmakinglobbychatentry)
+* [SteamMatchmakingLobbyDataEntry](matchmaking#steammatchmakinglobbydataentry)
 * [SteamMatchmakingLobbyGameServer](matchmaking#steammatchmakinglobbygameserver)
 * [SteamMatchmakingFavoriteGame](matchmaking#steammatchmakingfavoritegame)
 
@@ -1436,6 +1438,73 @@ Lobbies with joining disabled will not be returned from a lobby search.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_matchmaking_set_lobby_member_limit
+
+> **Steamworks Function**: [ISteamMatchmaking::SetLobbyMemberLimit](https://partner.steamgames.com/doc/api/ISteamMatchmaking#SetLobbyMemberLimit)
+
+This function sets the maximum number of players that can join a lobby. Only the lobby's owner can set it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_matchmaking_set_lobby_member_limit(steam_id_lobby, max_members)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|steam_id_lobby|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the lobby.|
+|max_members|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of players.|
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+`false` if the local user isn't the lobby's owner, or the lobby isn't valid
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_matchmaking_get_lobby_member_limit
+
+> **Steamworks Function**: [ISteamMatchmaking::GetLobbyMemberLimit](https://partner.steamgames.com/doc/api/ISteamMatchmaking#GetLobbyMemberLimit)
+
+This function gets the maximum number of players that can join a lobby, as set when it was created or with [steam_matchmaking_set_lobby_member_limit](matchmaking#steam_matchmaking_set_lobby_member_limit).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_matchmaking_get_lobby_member_limit(steam_id_lobby)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|steam_id_lobby|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the lobby.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The limit, or 0 if there's no limit or the lobby's data isn't known
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_matchmaking_set_lobby_type
 
 > **Steamworks Function**: [ISteamMatchmaking::SetLobbyType](https://partner.steamgames.com/doc/api/ISteamMatchmaking#SetLobbyType)
@@ -1764,6 +1833,7 @@ These constants are referenced by the following functions:
 |`FriendsOnly`|Joinable by friends and invitees, but does not show up in the lobby list.|
 |`Public`|Returned by search and visible to friends.|
 |`Invisible`|Returned by search, but not visible to other friends. This is useful if you want a user in two lobbies, for example matching groups together. A user can be in only one regular lobby, and up to two invisible lobbies.|
+|`PrivateUnique`|Private, unique, and not deleted when empty. Only one of these can exist for each unique set of lobby data keys.|
 
 <br>
 
@@ -1926,6 +1996,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` if you entered the lobby; `SteamApiResult.Fail` if the join was refused, in which case `response` says why.|
 |lobby_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the lobby you have entered.|
 |chat_permissions|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Unused - always 0.|
 |locked|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, then only invited users may join.|
@@ -1952,6 +2023,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |lobbies_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Number of lobbies that matched the search criteria and are available via [steam_matchmaking_get_lobby_by_index](matchmaking#steam_matchmaking_get_lobby_by_index).|
 
 <br>
@@ -2089,30 +2161,6 @@ This struct is referenced by the following functions:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# SteamMatchmakingLobbyDataEntry
-
-> **Steamworks Struct**: N / A
-
-This struct holds a lobby metadata key/value pair, returned by [steam_matchmaking_get_lobby_data_by_index](matchmaking#steam_matchmaking_get_lobby_data_by_index).
-
-This struct is referenced by the following functions:
-
-* [steam_matchmaking_get_lobby_data_by_index](matchmaking#steam_matchmaking_get_lobby_data_by_index)
-
-<br>
-
-|Member|Type|Description|
-|----|----|----|
-|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The metadata key at the requested index.|
-|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The metadata value associated with `key`.|
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
 # SteamMatchmakingLobbyChatEntry
 
 > **Steamworks Struct**: N / A
@@ -2130,6 +2178,30 @@ This struct is referenced by the following functions:
 |bytes|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of bytes copied into the buffer.|
 |sender_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user who sent this message.|
 |entry_type|[SteamFriendsChatEntryType](friends#steamfriendschatentrytype)|This will always be `SteamFriendsChatEntryType.ChatMsg`.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamMatchmakingLobbyDataEntry
+
+> **Steamworks Struct**: N / A
+
+This struct holds a lobby metadata key/value pair, returned by [steam_matchmaking_get_lobby_data_by_index](matchmaking#steam_matchmaking_get_lobby_data_by_index).
+
+This struct is referenced by the following functions:
+
+* [steam_matchmaking_get_lobby_data_by_index](matchmaking#steam_matchmaking_get_lobby_data_by_index)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The metadata key at the requested index.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The metadata value associated with `key`.|
 
 <br>
 

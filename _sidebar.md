@@ -4,6 +4,7 @@
 
  * [Getting Started](getting_started)
  * [Extension Options](extension_options)
+ * [Migrating from 2.x](migration_guide)
 
 ### Modules
 

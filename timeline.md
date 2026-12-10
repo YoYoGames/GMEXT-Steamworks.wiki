@@ -741,6 +741,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |phase_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The phase ID that this result corresponds with.|
 |recording_ms|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total length of the recordings in this phase in milliseconds.|
 |longest_clip_ms|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total length of the longest clip in this phase in milliseconds.|
@@ -768,6 +769,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |event_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the event that was asked about.|
 |recording_exists|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This is `true` if a recording exists for the requested event handle.|
 

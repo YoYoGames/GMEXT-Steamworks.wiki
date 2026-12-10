@@ -2331,6 +2331,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |leaderboard_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the leaderboard that was found. Will be 0 if no leaderboard was found.|
 |leaderboard_found|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether a leaderboard was found; `true` if it was found.|
 
@@ -2356,6 +2357,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |leaderboard_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle to the leaderboard that these entries belong to.|
 |entries_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle used to retrieve each downloaded entry's data.|
 |entry_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of entries downloaded.|
@@ -2381,6 +2383,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` if Steam uploaded the score; `SteamApiResult.Fail` if it did not (as `success` reports).|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Was the call successful? `true` if the call was successful, `false` on failure.|
 |leaderboard_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle to the leaderboard that this score was uploaded to.|
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was attempted to set.|
@@ -2409,6 +2412,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` if Steam returned the player count; `SteamApiResult.Fail` if it did not (as `success` reports).|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the call was successful; `true` if the player count was retrieved.|
 |players|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of players currently playing the game.|
 

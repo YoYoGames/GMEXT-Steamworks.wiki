@@ -180,6 +180,10 @@ This function checks whether the executable was launched through Steam and, if i
 
 The extension performs this check itself as part of the automatic initialisation (unless the Debug extension option is enabled), so you do not normally need to call it.
 
+> [!WARNING]
+>
+>  This function doesn't look at the Debug extension option. Called from a game run from the IDE, or any other game not started by Steam, it makes Steam launch the app's installed copy, so the build you started isn't the one that runs. If Steam isn't running, it starts Steam to do so.
+
 See [Initialization and Shutdown](https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown) for additional information.
 
 > [!NOTE]
@@ -557,21 +561,42 @@ These constants are referenced by the following functions:
 * [steam_inventory_get_result_status](inventory#steam_inventory_get_result_status)
 * [steam_networking_sockets_accept_connection](networking#steam_networking_sockets_accept_connection)
 * [steam_networking_sockets_send_message_to_connection](networking#steam_networking_sockets_send_message_to_connection)
+* [steam_networking_sockets_configure_connection_lanes](networking#steam_networking_sockets_configure_connection_lanes)
 * [steam_networking_sockets_flush_messages_on_connection](networking#steam_networking_sockets_flush_messages_on_connection)
 
 These constants are referenced by the following structs:
 
 * [SteamAppsFileDetailsResult](apps#steamappsfiledetailsresult)
-* [SteamFriendsGetFollowerCountResult](friends#steamfriendsgetfollowercountresult)
-* [SteamFriendsIsFollowingResult](friends#steamfriendsisfollowingresult)
-* [SteamFriendsEnumerateFollowingListResult](friends#steamfriendsenumeratefollowinglistresult)
-* [SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)
+* [SteamUserStoreAuthUrlResponse](user#steamuserstoreauthurlresponse)
 * [SteamUserEncryptedAppTicketResponse](user#steamuserencryptedappticketresponse)
 * [SteamUserDurationControl](user#steamuserdurationcontrol)
+* [SteamUserMarketEligibilityResponse](user#steamusermarketeligibilityresponse)
 * [SteamUserGetAuthSessionTicketResponse](user#steamusergetauthsessionticketresponse)
 * [SteamUserGetTicketForWebApiResponse](user#steamusergetticketforwebapiresponse)
 * [SteamUserSteamServersDisconnected](user#steamusersteamserversdisconnected)
 * [SteamUserSteamServerConnectFailure](user#steamusersteamserverconnectfailure)
+* [SteamPartiesCreateBeaconResult](parties#steampartiescreatebeaconresult)
+* [SteamPartiesJoinPartyResult](parties#steampartiesjoinpartyresult)
+* [SteamPartiesChangeNumOpenSlotsResult](parties#steampartieschangenumopenslotsresult)
+* [SteamScreenshotsScreenshotReady](screenshots#steamscreenshotsscreenshotready)
+* [SteamUserStatsLeaderboardFindResult](userstats#steamuserstatsleaderboardfindresult)
+* [SteamUserStatsScoresDownloadedResult](userstats#steamuserstatsscoresdownloadedresult)
+* [SteamUserStatsScoreUploadedResult](userstats#steamuserstatsscoreuploadedresult)
+* [SteamUserStatsNumberOfCurrentPlayersResult](userstats#steamuserstatsnumberofcurrentplayersresult)
+* [SteamUserStatsGlobalAchievementPercentagesReadyResult](userstats#steamuserstatsglobalachievementpercentagesreadyresult)
+* [SteamUserStatsGlobalStatsReceivedResult](userstats#steamuserstatsglobalstatsreceivedresult)
+* [SteamUserStatsAttachLeaderboardUgcResult](userstats#steamuserstatsattachleaderboardugcresult)
+* [SteamUserStatsUserStatsReceived](userstats#steamuserstatsuserstatsreceived)
+* [SteamUserStatsUserStatsStored](userstats#steamuserstatsuserstatsstored)
+* [SteamMatchmakingLobbyCreated](matchmaking#steammatchmakinglobbycreated)
+* [SteamMatchmakingLobbyEnter](matchmaking#steammatchmakinglobbyenter)
+* [SteamMatchmakingLobbyMatchList](matchmaking#steammatchmakinglobbymatchlist)
+* [SteamTimelineGamePhaseRecordingExists](timeline#steamtimelinegamephaserecordingexists)
+* [SteamTimelineEventRecordingExists](timeline#steamtimelineeventrecordingexists)
+* [SteamFriendsGetFollowerCountResult](friends#steamfriendsgetfollowercountresult)
+* [SteamFriendsIsFollowingResult](friends#steamfriendsisfollowingresult)
+* [SteamFriendsEnumerateFollowingListResult](friends#steamfriendsenumeratefollowinglistresult)
+* [SteamFriendsRequestClanOfficerListResult](friends#steamfriendsrequestclanofficerlistresult)
 * [SteamUgcQueryResult](ugc#steamugcqueryresult)
 * [SteamUgcQueryCompleted](ugc#steamugcquerycompleted)
 * [SteamUgcCreateItemResult](ugc#steamugccreateitemresult)
@@ -591,11 +616,6 @@ These constants are referenced by the following structs:
 * [SteamUgcStopPlaytimeTrackingResult](ugc#steamugcstopplaytimetrackingresult)
 * [SteamUgcDownloadItemResult](ugc#steamugcdownloaditemresult)
 * [SteamUgcWorkshopEULAStatusResult](ugc#steamugcworkshopeulastatusresult)
-* [SteamUserStatsGlobalAchievementPercentagesReadyResult](userstats#steamuserstatsglobalachievementpercentagesreadyresult)
-* [SteamUserStatsGlobalStatsReceivedResult](userstats#steamuserstatsglobalstatsreceivedresult)
-* [SteamUserStatsAttachLeaderboardUgcResult](userstats#steamuserstatsattachleaderboardugcresult)
-* [SteamUserStatsUserStatsReceived](userstats#steamuserstatsuserstatsreceived)
-* [SteamUserStatsUserStatsStored](userstats#steamuserstatsuserstatsstored)
 * [SteamInventoryDeserializeResult](inventory#steaminventorydeserializeresult)
 * [SteamInventoryResultReady](inventory#steaminventoryresultready)
 * [SteamInventoryStartPurchaseResult](inventory#steaminventorystartpurchaseresult)
@@ -604,10 +624,7 @@ These constants are referenced by the following structs:
 * [SteamRemoteStorageFileShareResult](remote_storage#steamremotestoragefileshareresult)
 * [SteamRemoteStorageFileWriteAsyncResult](remote_storage#steamremotestoragefilewriteasyncresult)
 * [SteamRemoteStorageDownloadUgcResult](remote_storage#steamremotestoragedownloadugcresult)
-* [SteamMatchmakingLobbyCreated](matchmaking#steammatchmakinglobbycreated)
-* [SteamPartiesCreateBeaconResult](parties#steampartiescreatebeaconresult)
-* [SteamPartiesJoinPartyResult](parties#steampartiesjoinpartyresult)
-* [SteamPartiesChangeNumOpenSlotsResult](parties#steampartieschangenumopenslotsresult)
+* [SteamNetworkingSendResult](networking#steamnetworkingsendresult)
 
 <br>
 
@@ -752,39 +769,6 @@ These constants are referenced by the following structs:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# SteamAuthSessionResponse
-
-> **Steamworks Enum**: [EAuthSessionResponse](https://partner.steamgames.com/doc/api/steam_api#EAuthSessionResponse)
-
-This enum holds callback return values for the [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t) callback which is posted as a response to [steam_user_begin_auth_session](user#steam_user_begin_auth_session) and [ISteamGameServer::BeginAuthSession](https://partner.steamgames.com/doc/api/ISteamGameServer#BeginAuthSession).
-
-These constants are referenced by the following structs:
-
-* [SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)
-
-<br>
-
-|Member|Description|
-|----|----|
-|`OK`|Steam has verified the user is online, the ticket is valid and ticket has not been reused.|
-|`UserNotConnectedToSteam`|The user in question is not connected to Steam.|
-|`NoLicenseOrExpired`|The user doesn't have a licence for this App ID or the ticket has expired.|
-|`VACBanned`|The user is VAC banned for this game.|
-|`LoggedInElseWhere`|The user account has logged in elsewhere and the session containing the game instance has been disconnected.|
-|`VACCheckTimedOut`|VAC has been unable to perform anti-cheat checks on this user.|
-|`AuthTicketCanceled`|The ticket has been cancelled by the issuer.|
-|`AuthTicketInvalidAlreadyUsed`|This ticket has already been used, it is not valid.|
-|`AuthTicketInvalid`|This ticket is not from a user instance currently connected to Steam.|
-|`PublisherIssuedBan`|The user is banned for this game. The ban came via the web api and not VAC.|
-|`AuthTicketNetworkIdentityFailure`|The network identity in the ticket does not match the server authenticating the ticket.|
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
 # SteamMarketNotAllowedReasonFlags
 
 > **Steamworks Enum**: [EMarketNotAllowedReasonFlags]()
@@ -817,6 +801,39 @@ These constants are referenced by the following structs:
 |`NoRecentPurchases`|Not only is the account not trusted, but they have no recent purchases at all.|
 |`AcceptedWalletGift`|User accepted a wallet gift that was recently purchased.|
 |`TradeCooldown`|User did something that triggered a trade cooldown (like reversing trades).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamAuthSessionResponse
+
+> **Steamworks Enum**: [EAuthSessionResponse](https://partner.steamgames.com/doc/api/steam_api#EAuthSessionResponse)
+
+This enum holds callback return values for the [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t) callback which is posted as a response to [steam_user_begin_auth_session](user#steam_user_begin_auth_session) and [ISteamGameServer::BeginAuthSession](https://partner.steamgames.com/doc/api/ISteamGameServer#BeginAuthSession).
+
+These constants are referenced by the following structs:
+
+* [SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`OK`|Steam has verified the user is online, the ticket is valid and ticket has not been reused.|
+|`UserNotConnectedToSteam`|The user in question is not connected to Steam.|
+|`NoLicenseOrExpired`|The user doesn't have a licence for this App ID or the ticket has expired.|
+|`VACBanned`|The user is VAC banned for this game.|
+|`LoggedInElseWhere`|The user account has logged in elsewhere and the session containing the game instance has been disconnected.|
+|`VACCheckTimedOut`|VAC has been unable to perform anti-cheat checks on this user.|
+|`AuthTicketCanceled`|The ticket has been cancelled by the issuer.|
+|`AuthTicketInvalidAlreadyUsed`|This ticket has already been used, it is not valid.|
+|`AuthTicketInvalid`|This ticket is not from a user instance currently connected to Steam.|
+|`PublisherIssuedBan`|The user is banned for this game. The ban came via the web api and not VAC.|
+|`AuthTicketNetworkIdentityFailure`|The network identity in the ticket does not match the server authenticating the ticket.|
 
 <br>
 
@@ -899,6 +916,10 @@ These macros hold the constant values that the Steamworks SDK defines for the cl
 |`STEAM_INPUT_MAX_DIGITAL_ACTIONS`|(value: '256')|
 |`STEAM_INPUT_MAX_ORIGINS`|(value: '8')|
 |`STEAM_INPUT_MIN_ANALOG_ACTION_DATA`|(value: '-1.0')|
+|`STEAM_INPUT_TRIGGER_EFFECT_PARAM_INDEX_FOR_L2`|(value: '0')|
+|`STEAM_INPUT_TRIGGER_EFFECT_PARAM_INDEX_FOR_R2`|(value: '1')|
+|`STEAM_INPUT_TRIGGER_EFFECT_TRIGGER_NUM`|(value: '2')|
+|`STEAM_INPUT_TRIGGER_EFFECT_CONTROL_POINT_NUM`|(value: '10')|
 |`STEAM_USER_STATS_LEADERBOARD_NAME_MAX`|(value: '128')|
 |`STEAM_USER_STATS_STAT_NAME_MAX`|(value: '128')|
 |`STEAM_USER_STATS_LEADERBOARD_DETAILS_MAX`|(value: '64')|
@@ -928,6 +949,7 @@ These macros hold the constant values that the Steamworks SDK defines for the cl
 |`STEAM_MATCHMAKING_FAVORITE_FLAG_NONE`|(value: '0x00')|
 |`STEAM_MATCHMAKING_SERVERS_INTERFACE_VERSION`|(value: '"SteamMatchMakingServers002"')|
 |`STEAM_MATCHMAKING_INTERFACE_VERSION`|(value: '"SteamMatchMaking009"')|
+|`STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT`|(value: '-1')|
 |`STEAM_NETWORKING_POLL_GROUP_INVALID`|(value: '0')|
 |`STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND`|(value: '524288')|
 

@@ -85,8 +85,8 @@ These are the structs of the User module:
 * [SteamUserAvailableVoice](user#steamuseravailablevoice)
 * [SteamUserGetVoiceResult](user#steamusergetvoiceresult)
 * [SteamUserDecompressVoiceResult](user#steamuserdecompressvoiceresult)
-* [SteamUserGetTicketForWebApiResponse](user#steamusergetticketforwebapiresponse)
 * [SteamUserValidateAuthTicketResponse](user#steamuservalidateauthticketresponse)
+* [SteamUserGetTicketForWebApiResponse](user#steamusergetticketforwebapiresponse)
 * [SteamUserSteamServersDisconnected](user#steamusersteamserversdisconnected)
 * [SteamUserSteamServerConnectFailure](user#steamusersteamserverconnectfailure)
 * [SteamUserClientGameServerDeny](user#steamuserclientgameserverdeny)
@@ -2040,6 +2040,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The authenticated URL that was requested.|
 
 <br>
@@ -2116,6 +2117,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |allowed|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the user is allowed to use the Steam Community Market.|
 |not_allowed_reason|[SteamMarketNotAllowedReasonFlags](api#steammarketnotallowedreasonflags)|The reason the user is not allowed to use the market, if applicable (an [SteamMarketNotAllowedReasonFlags](api#steammarketnotallowedreasonflags) bitfield).|
 |allowed_at_time|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Unix timestamp of when the user will be allowed to use the market, if currently restricted.|
@@ -2251,31 +2253,6 @@ This struct is referenced by the following functions:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# SteamUserGetTicketForWebApiResponse
-
-> **Steamworks Struct**: [ISteamUser::GetTicketForWebApiResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#GetTicketForWebApiResponse_t)
-
-This struct holds information returned by [steam_user_request_auth_ticket_for_web_api](user#steam_user_request_auth_ticket_for_web_api).
-
-This struct is referenced by the following functions:
-
-* [steam_user_request_auth_ticket_for_web_api](user#steam_user_request_auth_ticket_for_web_api)
-
-<br>
-
-|Member|Type|Description|
-|----|----|----|
-|auth_ticket_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ticket handle whose bytes are ready to fetch with [steam_user_fetch_auth_ticket_for_web_api](user#steam_user_fetch_auth_ticket_for_web_api).|
-|result|[SteamApiResult](api#steamapiresult)|The result of the request.|
-|ticket_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of ticket bytes held and available to fetch. `0` on failure.|
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
 # SteamUserValidateAuthTicketResponse
 
 > **Steamworks Struct**: [ISteamUser::ValidateAuthTicketResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#ValidateAuthTicketResponse_t)
@@ -2293,6 +2270,31 @@ This struct is referenced by the following functions:
 |steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the entity that provided the auth ticket.|
 |owner_steam_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID that owns the game, this will be different from `steam_id` if the game is being accessed via Steam Family Sharing.|
 |auth_session_response|[SteamAuthSessionResponse](api#steamauthsessionresponse)|The result of the validation.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamUserGetTicketForWebApiResponse
+
+> **Steamworks Struct**: [ISteamUser::GetTicketForWebApiResponse_t](https://partner.steamgames.com/doc/api/ISteamUser#GetTicketForWebApiResponse_t)
+
+This struct holds information returned by [steam_user_request_auth_ticket_for_web_api](user#steam_user_request_auth_ticket_for_web_api).
+
+This struct is referenced by the following functions:
+
+* [steam_user_request_auth_ticket_for_web_api](user#steam_user_request_auth_ticket_for_web_api)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|auth_ticket_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ticket handle whose bytes are ready to fetch with [steam_user_fetch_auth_ticket_for_web_api](user#steam_user_fetch_auth_ticket_for_web_api).|
+|result|[SteamApiResult](api#steamapiresult)|The result of the request.|
+|ticket_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of ticket bytes held and available to fetch. `0` on failure.|
 
 <br>
 
@@ -2494,6 +2496,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |leaderboard_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle of the leaderboard that was found. Will be 0 if no leaderboard was found.|
 |leaderboard_found|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether a leaderboard was found; `true` if it was found.|
 
@@ -2519,6 +2522,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` when Steam delivered the result.|
 |leaderboard_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The handle to the leaderboard that these entries belong to.|
 |entries_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle used to retrieve each downloaded entry's data.|
 |entry_count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of entries downloaded.|
@@ -2544,6 +2548,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` if Steam uploaded the score; `SteamApiResult.Fail` if it did not (as `success` reports).|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Was the call successful? `true` if the call was successful, `false` on failure.|
 |leaderboard_handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Handle to the leaderboard that this score was uploaded to.|
 |score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score that was attempted to set.|
@@ -2572,6 +2577,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` if Steam returned the player count; `SteamApiResult.Fail` if it did not (as `success` reports).|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the call was successful; `true` if the player count was retrieved.|
 |players|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of players currently playing the game.|
 

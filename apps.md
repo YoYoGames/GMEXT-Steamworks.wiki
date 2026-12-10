@@ -32,6 +32,7 @@ These are the functions of the Apps module:
 * [steam_apps_get_dlc_count](apps#steam_apps_get_dlc_count)
 * [steam_apps_get_dlc_download_progress](apps#steam_apps_get_dlc_download_progress)
 * [steam_apps_get_app_ownership_ticket_data](apps#steam_apps_get_app_ownership_ticket_data)
+* [steam_apps_get_app_ownership_ticket](apps#steam_apps_get_app_ownership_ticket)
 * [steam_apps_get_earliest_purchase_unix_time](apps#steam_apps_get_earliest_purchase_unix_time)
 * [steam_apps_get_file_details](apps#steam_apps_get_file_details)
 * [steam_apps_get_installed_depots](apps#steam_apps_get_installed_depots)
@@ -53,6 +54,7 @@ These are the constants and enums of the Apps module:
 
 These are the structs of the Apps module:
 
+* [SteamAppsOwnershipTicket](apps#steamappsownershipticket)
 * [SteamAppsFileDetailsResult](apps#steamappsfiledetailsresult)
 * [SteamAppsDlcData](apps#steamappsdlcdata)
 * [SteamAppsIsTimedTrialResult](apps#steamappsistimedtrialresult)
@@ -739,6 +741,57 @@ This function gets the app ownership ticket data for the given app ID.
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
+The size of the ticket in bytes, or 0 if there's no ticket or the buffer is too small
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_apps_get_app_ownership_ticket
+
+> **Steamworks Function**: [ISteamAppTicket::GetAppOwnershipTicketData](https://partner.steamgames.com/doc/api/ISteamAppTicket)
+
+This function writes the app ownership ticket for the given app ID to the start of a buffer, like [steam_apps_get_app_ownership_ticket_data](apps#steam_apps_get_app_ownership_ticket_data), and also returns where the ticket's fields are, so you can read them or send the ticket to your server to check its signature.
+
+It returns `undefined` if Steam gives no ticket (your app must be allowed to read ownership tickets) or the buffer is too small; [steam_api_last_error](api#steam_api_last_error) says which.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_apps_get_app_ownership_ticket(app_id, ticket_buffer)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|app_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The App ID to get the ownership ticket for.|
+|ticket_buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|The buffer to write the ticket into, from offset 0. 4096 bytes is more than enough.|
+
+<br>
+
+**Returns:**
+
+> [SteamAppsOwnershipTicket](apps#steamappsownershipticket)
+
+<br>
+
+**Example:**
+
+```gml
+var _buffer = buffer_create(4096, buffer_fixed, 1);
+var _ticket = steam_apps_get_app_ownership_ticket(steam_utils_get_app_id(), _buffer);
+if (_ticket != undefined)
+{
+    var _app_id = buffer_peek(_buffer, _ticket.app_id_offset, buffer_u32);
+    show_debug_message($"Ticket of {_ticket.size} bytes for app {_app_id}");
+}
+```
+The above code gets the game's ownership ticket and reads the app ID from it.
+
 <br>
 
 
@@ -1113,6 +1166,31 @@ These constants are referenced by the following structs:
 |`Private`|This is a private branch (password protected).|
 |`Selected`|This is the currently selected branch (active).|
 |`Installed`|This is the currently installed branch (mounted).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# SteamAppsOwnershipTicket
+
+This struct says where the fields of an app ownership ticket are, in the buffer passed to [steam_apps_get_app_ownership_ticket](apps#steam_apps_get_app_ownership_ticket).
+
+This struct is referenced by the following functions:
+
+* [steam_apps_get_app_ownership_ticket](apps#steam_apps_get_app_ownership_ticket)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the ticket in bytes, from the start of the buffer.|
+|app_id_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset of the app ID, a `buffer_u32`.|
+|account_id_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset of the owner's account ID, a `buffer_u32` (the lower 32 bits of their Steam ID).|
+|signature_offset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The offset of the ticket's signature.|
+|signature_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The size of the signature in bytes.|
 
 <br>
 

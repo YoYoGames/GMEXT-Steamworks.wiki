@@ -26,6 +26,7 @@ These are the functions of the Friends module:
 * [steam_friends_get_clan_chat_member_count](friends#steam_friends_get_clan_chat_member_count)
 * [steam_friends_get_clan_chat_message](friends#steam_friends_get_clan_chat_message)
 * [steam_friends_get_clan_count](friends#steam_friends_get_clan_count)
+* [steam_friends_get_clan_by_index](friends#steam_friends_get_clan_by_index)
 * [steam_friends_get_clan_name](friends#steam_friends_get_clan_name)
 * [steam_friends_get_clan_officer_by_index](friends#steam_friends_get_clan_officer_by_index)
 * [steam_friends_get_clan_officer_count](friends#steam_friends_get_clan_officer_count)
@@ -55,12 +56,12 @@ These are the functions of the Friends module:
 * [steam_friends_get_friend_steam_level](friends#steam_friends_get_friend_steam_level)
 * [steam_friends_get_large_friend_avatar](friends#steam_friends_get_large_friend_avatar)
 * [steam_friends_get_medium_friend_avatar](friends#steam_friends_get_medium_friend_avatar)
+* [steam_friends_get_small_friend_avatar](friends#steam_friends_get_small_friend_avatar)
 * [steam_friends_get_friends_group_members_count](friends#steam_friends_get_friends_group_members_count)
 * [steam_friends_get_friends_group_members_list](friends#steam_friends_get_friends_group_members_list)
 * [steam_friends_get_persona_name](friends#steam_friends_get_persona_name)
 * [steam_friends_get_persona_state](friends#steam_friends_get_persona_state)
 * [steam_friends_get_player_nickname](friends#steam_friends_get_player_nickname)
-* [steam_friends_get_small_friend_avatar](friends#steam_friends_get_small_friend_avatar)
 * [steam_friends_has_friend](friends#steam_friends_has_friend)
 * [steam_friends_invite_user_to_game](friends#steam_friends_invite_user_to_game)
 * [steam_friends_is_clan_chat_admin](friends#steam_friends_is_clan_chat_admin)
@@ -279,7 +280,7 @@ This function activates [Steam overlay](https://partner.steamgames.com/doc/featu
 **Syntax:**
 
 > ```gml
-> steam_friends_activate_game_overlay_to_web_page(url, mode)
+> steam_friends_activate_game_overlay_to_web_page(url, mode=undefined)
 > ```
 
 |Argument|Type|Description|
@@ -705,6 +706,52 @@ This is used for iteration.
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# steam_friends_get_clan_by_index
+
+> **Steamworks Function**: [ISteamFriends::GetClanByIndex](https://partner.steamgames.com/doc/api/ISteamFriends#GetClanByIndex)
+
+This function gets the Steam ID of one of the Steam groups the current user is a member of, by its index from 0 to [steam_friends_get_clan_count](friends#steam_friends_get_clan_count) - 1. An index out of range returns 0, and [steam_api_last_error](api#steam_api_last_error) says so.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_friends_get_clan_by_index(index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index of the group.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The group's Steam ID
+
+<br>
+
+**Example:**
+
+```gml
+for (var i = 0; i < steam_friends_get_clan_count(); i++)
+{
+    var _clan = steam_friends_get_clan_by_index(i);
+    show_debug_message(steam_friends_get_clan_name(_clan));
+}
+```
+The above code prints the name of every group the user is in.
 
 <br>
 
@@ -1732,6 +1779,45 @@ See: [steam_friends_get_large_friend_avatar](friends#steam_friends_get_large_fri
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# steam_friends_get_small_friend_avatar
+
+> **Steamworks Function**: [ISteamFriends::GetSmallFriendAvatar](https://partner.steamgames.com/doc/api/ISteamFriends#GetSmallFriendAvatar)
+
+This function gets a handle to the small (32*32px) avatar for the specified user.
+
+You can pass in [steam_user_get_steam_id](user#steam_user_get_steam_id) to get the current user's avatar.
+
+> [!NOTE]
+>
+>  This only works for users that the local user knows about. They will automatically know about their friends, people on leaderboards they've requested, or people in the same source as them (Steam group, chat room, lobby, or game server). If they don't know about them then you must call [steam_friends_request_user_information](friends#steam_friends_request_user_information) to cache the avatar locally.
+
+See: [steam_friends_get_large_friend_avatar](friends#steam_friends_get_large_friend_avatar), [steam_friends_get_medium_friend_avatar](friends#steam_friends_get_medium_friend_avatar)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> steam_friends_get_small_friend_avatar(steam_id_friend)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|steam_id_friend|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # steam_friends_get_friends_group_members_count
 
 > **Steamworks Function**: [ISteamFriends::GetFriendsGroupMembersCount](https://partner.steamgames.com/doc/api/ISteamFriends#GetFriendsGroupMembersCount)
@@ -1879,45 +1965,6 @@ This function gets the nickname that the current user has set for the specified 
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
-
-<br>
-
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# steam_friends_get_small_friend_avatar
-
-> **Steamworks Function**: [ISteamFriends::GetSmallFriendAvatar](https://partner.steamgames.com/doc/api/ISteamFriends#GetSmallFriendAvatar)
-
-This function gets a handle to the small (32*32px) avatar for the specified user.
-
-You can pass in [steam_user_get_steam_id](user#steam_user_get_steam_id) to get the current user's avatar.
-
-> [!NOTE]
->
->  This only works for users that the local user knows about. They will automatically know about their friends, people on leaderboards they've requested, or people in the same source as them (Steam group, chat room, lobby, or game server). If they don't know about them then you must call [steam_friends_request_user_information](friends#steam_friends_request_user_information) to cache the avatar locally.
-
-See: [steam_friends_get_large_friend_avatar](friends#steam_friends_get_large_friend_avatar), [steam_friends_get_medium_friend_avatar](friends#steam_friends_get_medium_friend_avatar)
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> steam_friends_get_small_friend_avatar(steam_id_friend)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|steam_id_friend|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam ID of the user.|
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -2636,6 +2683,15 @@ This function clears the callback previously set using [steam_friends_set_callba
 
 This function sets the callback function to use when the user tries to join a lobby from their friends list or from an invite.
 
+Steam shows **Join Game** in the friends list for a friend who is in a lobby of your game that isn't private (see [steam_matchmaking_create_lobby](matchmaking#steam_matchmaking_create_lobby)). When the user clicks it, or accepts a lobby invite:
+
+* If your game is running, Steam calls this callback, and your game joins the lobby with [steam_matchmaking_join_lobby](matchmaking#steam_matchmaking_join_lobby). Set the callback once, in a persistent object, so that it works in every room.
+* If your game isn't running, Steam starts it with `+connect_lobby <lobby ID>` on the command line instead, and this callback isn't called. Read it with `parameter_count()` and `parameter_string()` once [steam_api_init](api#steam_api_init) has succeeded.
+
+> [!NOTE]
+>
+>  Nothing happens when the user clicks **Join Game** unless your game handles both cases. The demo project's `obj_steam` shows how.
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -2669,6 +2725,34 @@ Called when the user tries to join a lobby from their friends list or from an in
 |Key|Type|Description|
 |----|----|----|
 |result|[SteamFriendsGameLobbyJoinRequested](friends#steamfriendsgamelobbyjoinrequested)|The details of the lobby join request.|
+
+<br>
+
+**Example:**
+
+```gml
+// Create event of a persistent object, after steam_api_init has succeeded
+steam_friends_set_callback_game_lobby_join_requested(function(_data)
+{
+    steam_matchmaking_join_lobby(_data.steam_id_lobby, function(_result)
+    {
+        if (_result.result == SteamApiResult.Ok) room_goto(rm_lobby);
+    });
+});
+
+// Started by Steam to join a lobby
+for (var i = 1; i < parameter_count() - 1; i++)
+{
+    if (parameter_string(i) == "+connect_lobby")
+    {
+        steam_matchmaking_join_lobby(int64(parameter_string(i + 1)), function(_result)
+        {
+            if (_result.result == SteamApiResult.Ok) room_goto(rm_lobby);
+        });
+    }
+}
+```
+The above code joins the lobby when the user clicks **Join Game** on a friend, whether or not the game is already running.
 
 <br>
 
@@ -2909,10 +2993,10 @@ This enum holds the possible chat entry types.
 
 These constants are referenced by the following structs:
 
-* [SteamFriendsClanChatMessage](friends#steamfriendsclanchatmessage)
-* [SteamFriendsFriendMessage](friends#steamfriendsfriendmessage)
 * [SteamMatchmakingLobbyChatMsg](matchmaking#steammatchmakinglobbychatmsg)
 * [SteamMatchmakingLobbyChatEntry](matchmaking#steammatchmakinglobbychatentry)
+* [SteamFriendsClanChatMessage](friends#steamfriendsclanchatmessage)
+* [SteamFriendsFriendMessage](friends#steamfriendsfriendmessage)
 
 <br>
 
@@ -3163,6 +3247,7 @@ This struct is referenced by the following functions:
 
 |Member|Type|Description|
 |----|----|----|
+|result|[SteamApiResult](api#steamapiresult)|`SteamApiResult.Ok` if Steam returned the officer list; `SteamApiResult.Fail` if it did not (as `success` reports).|
 |success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the call was successful. If it was not, this may indicate a temporary loss of connection to Steam. If this returns `true`, this does not necessarily mean that all of the info for this Steam group has been downloaded.|
 |clan_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The Steam group that the officer list was retrieved for.|
 |officers|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of officers in the group. This is the same as [steam_friends_get_clan_officer_count](friends#steam_friends_get_clan_officer_count).|
